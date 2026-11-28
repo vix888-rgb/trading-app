@@ -269915,7 +269915,7 @@
   "edge": false,
   "trail_stop": 1649.02,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "ETHUSD-5m-1795888200000",
@@ -270003,7 +270003,7 @@
    "TSMOM multi-lookback trend",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.0185683937429455,
@@ -270055,7 +270055,10 @@
   "edge": false,
   "trail_stop": 1646.16,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 0.74,
+  "exit": "time exit",
+  "closed_at": "2026-11-28T23:01+01:00"
  },
  {
   "id": "BTCUSD-5m-1795894500000",
@@ -270194,6 +270197,143 @@
   "edge": false,
   "trail_stop": 59325.43,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
+ },
+ {
+  "id": "ETHUSD-5m-1795902900000",
+  "logged": "2026-11-28T23:01+01:00",
+  "bar_t": 1795902900000,
+  "bar_time": "Sat 28 Nov 22:55",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -72,
+  "entry": 1644.11,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1647.327,
+  "tp": [
+   1640.893,
+   1637.677,
+   1634.46
+  ],
+  "inv": 1646.9,
+  "votes": [
+   0,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.54,
+   0.7,
+   1.16,
+   0.26,
+   0.56,
+   1.0,
+   1.58,
+   1.31,
+   0.99,
+   1.1,
+   0.74,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   0.99,
+   1.08,
+   0.0,
+   0.0,
+   0.33,
+   0.0,
+   0.3,
+   0.91,
+   0.67,
+   1.25,
+   1.46
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust",
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 2.144409141911631,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 27,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1637.82,
+    "hi": 1650.01,
+    "src": "5m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1651.49491093,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1647.57,
+    "dl": 1637.82,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
