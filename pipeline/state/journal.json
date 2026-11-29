@@ -274428,7 +274428,7 @@
   "edge": false,
   "trail_stop": 0.9368103408932816,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "ETHUSD-5m-1795986300000",
@@ -274567,7 +274567,7 @@
   "edge": false,
   "trail_stop": 1649.3560058389105,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "ETHUSD-15m-1795986900000",
@@ -275251,7 +275251,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 71.8298,
+  "tp1_hit": false,
+  "bars_open": 0
  },
  {
   "id": "XRPUSD-1h-1795986000000",
@@ -275374,6 +275377,142 @@
     "brk": 0,
     "sqz": "off",
     "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.944783,
+  "tp1_hit": false,
+  "bars_open": 0
+ },
+ {
+  "id": "BTCUSD-5m-1795989900000",
+  "logged": "2026-11-29T23:14+01:00",
+  "bar_t": 1795989900000,
+  "bar_time": "Sun 29 Nov 23:05",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -64,
+  "entry": 59412.98,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 59639.661,
+  "tp": [
+   59186.299,
+   58959.618,
+   58732.937
+  ],
+  "inv": 60283.63,
+  "votes": [
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.59,
+   0.94,
+   0.48,
+   0.32,
+   1.0,
+   1.04,
+   1.0,
+   0.82,
+   0.76,
+   0.07,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   1.69,
+   0.99,
+   0.73,
+   0.4,
+   0.0,
+   0.53,
+   0.07,
+   0.91,
+   0.67,
+   1.01,
+   1.35
+  ],
+  "strategies": [
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 151.1207347439014,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 86,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 59742.04690675,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 60350.0,
+    "dl": 59233.27,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
     "sess": false,
     "gate": false,
     "sgate": false,
