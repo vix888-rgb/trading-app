@@ -272558,7 +272558,7 @@
    1.91
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.20536504205754166,
@@ -272610,7 +272610,10 @@
   "edge": false,
   "trail_stop": 69.81,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-11-29T12:14+01:00"
  },
  {
   "id": "XRPUSD-5m-1795944300000",
@@ -272694,7 +272697,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.002043691105781819,
@@ -272746,7 +272749,10 @@
   "edge": false,
   "trail_stop": 0.9199,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-11-29T12:14+01:00"
  },
  {
   "id": "BTCUSD-5m-1795944900000",
@@ -272831,7 +272837,7 @@
    "Keltner volatility breakout",
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 117.2269920882332,
@@ -272886,7 +272892,10 @@
   "edge": false,
   "trail_stop": 58665.49,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-11-29T12:14+01:00"
  },
  {
   "id": "ETHUSD-5m-1795944900000",
@@ -272971,7 +272980,7 @@
    "Keltner volatility breakout",
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.146868248566249,
@@ -273023,6 +273032,9 @@
   "edge": false,
   "trail_stop": 1619.817472994265,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": 0.12,
+  "exit": "trailing stop",
+  "closed_at": "2026-11-29T12:14+01:00"
  }
 ]
