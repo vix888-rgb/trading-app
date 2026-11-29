@@ -265262,7 +265262,7 @@
   "strategies": [
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 5.4566830293470705,
@@ -265312,9 +265312,12 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3656.5390278826117,
+  "trail_stop": 3682.1513378826116,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 4.21,
+  "exit": "time exit",
+  "closed_at": "2026-11-30T00:35+01:00"
  },
  {
   "id": "SOLUSD-5m-1795807800000",
@@ -274428,7 +274431,7 @@
   "edge": false,
   "trail_stop": 0.9291103408932816,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 38
  },
  {
   "id": "ETHUSD-5m-1795986300000",
@@ -274704,7 +274707,7 @@
   "edge": false,
   "trail_stop": 1648.0374713042072,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "XRPUSD-15m-1795986900000",
@@ -274845,7 +274848,7 @@
   "edge": false,
   "trail_stop": 0.9348,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "BTCUSD-15m-1795987800000",
@@ -274984,7 +274987,7 @@
   "edge": false,
   "trail_stop": 59339.54,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "SOLUSD-15m-1795987800000",
@@ -275121,7 +275124,7 @@
   "edge": false,
   "trail_stop": 70.6,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "SOLUSD-1h-1795986000000",
@@ -275529,7 +275532,7 @@
   "edge": false,
   "trail_stop": 59368.5429389756,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "ETHUSD-1h-1795989600000",
@@ -275666,5 +275669,139 @@
   "trail_stop": 1661.832,
   "tp1_hit": false,
   "bars_open": 0
+ },
+ {
+  "id": "ETHUSD-5m-1795994700000",
+  "logged": "2026-11-30T00:35+01:00",
+  "bar_t": 1795994700000,
+  "bar_time": "Mon 30 Nov 00:25",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -74,
+  "entry": 1635.0,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1643.472,
+  "tp": [
+   1626.528,
+   1618.056,
+   1609.584
+  ],
+  "inv": 1641.77,
+  "votes": [
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.54,
+   0.7,
+   1.16,
+   0.26,
+   0.56,
+   1.0,
+   1.58,
+   1.31,
+   0.99,
+   1.1,
+   0.74,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   0.99,
+   1.08,
+   0.0,
+   0.0,
+   0.33,
+   0.0,
+   0.3,
+   0.91,
+   0.67,
+   1.25,
+   1.46
+  ],
+  "strategies": [
+   "Keltner volatility breakout",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 5.648091307119495,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 93,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1649.91913297,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1645.34,
+    "dl": 1620.0,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
