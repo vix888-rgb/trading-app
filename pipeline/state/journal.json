@@ -264212,7 +264212,7 @@
   "edge": false,
   "trail_stop": 1.309878,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 43
  },
  {
   "id": "XRPUSD-15m-1795796100000",
@@ -277927,7 +277927,7 @@
   "edge": true,
   "trail_stop": 1.092935,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "USDCHF-5m-1796006100000",
@@ -278013,7 +278013,7 @@
    "ICT/SMC sweep + CHoCH",
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003169005105372278,
@@ -278065,7 +278065,10 @@
   "edge": false,
   "trail_stop": 0.83733,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 21,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-11-30T05:36+01:00"
  },
  {
   "id": "SOLUSD-5m-1796006100000",
@@ -278338,7 +278341,7 @@
   "edge": false,
   "trail_stop": 60160.255,
   "tp1_hit": false,
-  "bars_open": 19
+  "bars_open": 21
  },
  {
   "id": "EURUSD-5m-1796006700000",
@@ -278702,7 +278705,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.2328159800407052,
@@ -278754,7 +278757,10 @@
   "edge": false,
   "trail_stop": 71.79,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 11,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-11-30T05:36+01:00"
  },
  {
   "id": "GBPUSD-4h-1795996800000",
@@ -278977,7 +278983,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0001934582284177319,
@@ -279032,6 +279038,9 @@
   "edge": false,
   "trail_stop": 1.308763,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-11-30T05:36+01:00"
  }
 ]
