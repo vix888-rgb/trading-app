@@ -279838,7 +279838,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002762744445462954,
@@ -279890,7 +279890,10 @@
   "edge": false,
   "trail_stop": 0.8384949288293283,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 20,
+  "R": 0.45,
+  "exit": "trailing stop",
+  "closed_at": "2026-11-30T08:56+01:00"
  },
  {
   "id": "USDJPY-5m-1796019000000",
@@ -280028,7 +280031,7 @@
   "edge": false,
   "trail_stop": 159.583,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "USDJPY-15m-1796018400000",
@@ -280593,7 +280596,7 @@
   "edge": false,
   "trail_stop": 1.307942,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "EURUSD-5m-1796023800000",
@@ -280734,7 +280737,7 @@
   "edge": false,
   "trail_stop": 1.092265,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "GBPUSD-15m-1796022900000",
@@ -281014,6 +281017,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 59961.551,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
