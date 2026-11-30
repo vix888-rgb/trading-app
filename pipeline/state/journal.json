@@ -264212,7 +264212,7 @@
   "edge": false,
   "trail_stop": 1.309878,
   "tp1_hit": true,
-  "bars_open": 45
+  "bars_open": 46
  },
  {
   "id": "XRPUSD-15m-1795796100000",
@@ -277927,7 +277927,7 @@
   "edge": true,
   "trail_stop": 1.092935,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "USDCHF-5m-1796006100000",
@@ -278341,7 +278341,7 @@
   "edge": false,
   "trail_stop": 60160.255,
   "tp1_hit": false,
-  "bars_open": 27
+  "bars_open": 29
  },
  {
   "id": "EURUSD-5m-1796006700000",
@@ -279125,7 +279125,7 @@
   "strategies": [
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.8092850155552385,
@@ -279170,6 +279170,146 @@
     "d1": -1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1682.88,
+  "R": 0.0,
+  "exit": "breakeven",
+  "tp1_hit": true,
+  "closed_at": "2026-11-30T06:16+01:00"
+ },
+ {
+  "id": "ETHUSD-5m-1796015400000",
+  "logged": "2026-11-30T06:16+01:00",
+  "bar_t": 1796015400000,
+  "bar_time": "Mon 30 Nov 06:10",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 84,
+  "entry": 1681.71,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1675.281,
+  "tp": [
+   1688.139,
+   1694.568,
+   1700.997
+  ],
+  "inv": 1671.4,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "weights": [
+   1.54,
+   0.7,
+   1.16,
+   0.26,
+   0.56,
+   1.0,
+   1.58,
+   1.31,
+   0.99,
+   1.1,
+   0.74,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   0.99,
+   1.08,
+   0.0,
+   0.0,
+   0.33,
+   0.0,
+   0.3,
+   0.91,
+   0.67,
+   1.25,
+   1.46
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 4.285965140963453,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 30,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1658.44501588,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1691.27,
+    "dl": 1666.72,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
