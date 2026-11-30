@@ -279408,7 +279408,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.030456070154559,
@@ -279460,7 +279460,10 @@
   "edge": false,
   "trail_stop": 1669.234,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-11-30T07:26+01:00"
  },
  {
   "id": "USDJPY-5m-1796017200000",
@@ -279743,7 +279746,7 @@
   "edge": false,
   "trail_stop": 1.092322,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDCHF-5m-1796018400000",
@@ -279881,7 +279884,7 @@
   "edge": false,
   "trail_stop": 0.837896,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDJPY-5m-1796019000000",
@@ -280016,7 +280019,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 159.583,
+  "tp1_hit": true,
+  "bars_open": 2
  },
  {
   "id": "USDJPY-15m-1796018400000",
@@ -280151,6 +280157,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 159.474,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
