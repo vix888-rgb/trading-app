@@ -288497,7 +288497,7 @@
    0.92
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0006087236046040853,
@@ -288549,7 +288549,10 @@
   "edge": false,
   "trail_stop": 0.841667,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-11-30T19:27+01:00"
  },
  {
   "id": "USDCHF-1h-1796054400000",
@@ -288964,7 +288967,7 @@
   "edge": false,
   "trail_stop": 59012.85,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "SOLUSD-15m-1796058900000",
@@ -289236,7 +289239,7 @@
   "edge": false,
   "trail_stop": 0.9291,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDCHF-15m-1796060700000",
@@ -289503,7 +289506,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.9149,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "ETHUSD-15m-1796061600000",
@@ -289636,7 +289642,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1652.999,
+  "tp1_hit": false,
+  "bars_open": 0
  },
  {
   "id": "SOLUSD-5m-1796062200000",
@@ -289767,6 +289776,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 71.02282,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
