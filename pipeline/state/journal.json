@@ -282718,9 +282718,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.304608245081913,
+  "trail_stop": 1.304031868166935,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-1h-1796029200000",
@@ -284246,9 +284246,9 @@
    "pat": []
   },
   "edge": true,
-  "trail_stop": 1.0909468169115728,
+  "trail_stop": 1.090236091127271,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "ETHUSD-15m-1796039100000",
@@ -284609,7 +284609,7 @@
    "Trend-follow + ADX filter",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002942911464000689,
@@ -284664,7 +284664,10 @@
   "edge": false,
   "trail_stop": 1.302802893192778,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 36,
+  "R": 7.18,
+  "exit": "trailing stop",
+  "closed_at": "2026-11-30T16:17+01:00"
  },
  {
   "id": "XRPUSD-5m-1796040600000",
@@ -285307,7 +285310,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00040383353552582305,
@@ -285359,7 +285362,10 @@
   "edge": false,
   "trail_stop": 0.8415446394792652,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 20,
+  "R": 2.93,
+  "exit": "trailing stop",
+  "closed_at": "2026-11-30T16:17+01:00"
  },
  {
   "id": "XRPUSD-5m-1796045400000",
@@ -285912,7 +285918,7 @@
   "edge": false,
   "trail_stop": 1.0893343678691738,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "ETHUSD-5m-1796047200000",
@@ -286457,7 +286463,7 @@
   "edge": false,
   "trail_stop": 59312.59,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "BTCUSD-15m-1796049000000",
@@ -286594,7 +286600,7 @@
   "edge": false,
   "trail_stop": 59422.7,
   "tp1_hit": true,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "ETHUSD-15m-1796049000000",
@@ -286732,7 +286738,7 @@
   "edge": false,
   "trail_stop": 1648.36,
   "tp1_hit": true,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-15m-1796049000000",
@@ -286873,7 +286879,7 @@
   "edge": false,
   "trail_stop": 71.13,
   "tp1_hit": true,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "XRPUSD-5m-1796049600000",
@@ -287009,7 +287015,7 @@
   "edge": false,
   "trail_stop": 0.9361,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-15m-1796049000000",
@@ -287146,6 +287152,6 @@
   "edge": false,
   "trail_stop": 0.9361,
   "tp1_hit": true,
-  "bars_open": 1
+  "bars_open": 2
  }
 ]
