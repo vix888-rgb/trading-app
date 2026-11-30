@@ -280172,7 +280172,7 @@
   "edge": false,
   "trail_stop": 159.583,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 24
  },
  {
   "id": "GBPUSD-5m-1796022600000",
@@ -282434,7 +282434,7 @@
   "edge": false,
   "trail_stop": 1.0913095428190425,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 30
  },
  {
   "id": "SOLUSD-15m-1796031000000",
@@ -282714,7 +282714,7 @@
   "edge": false,
   "trail_stop": 1.307942,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "XRPUSD-1h-1796029200000",
@@ -283543,9 +283543,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 59937.257,
-  "tp1_hit": false,
-  "bars_open": 6
+  "trail_stop": 59635.66,
+  "tp1_hit": true,
+  "bars_open": 7
  },
  {
   "id": "XRPUSD-15m-1796033700000",
@@ -283679,9 +283679,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.947119,
-  "tp1_hit": false,
-  "bars_open": 6
+  "trail_stop": 0.9413,
+  "tp1_hit": true,
+  "bars_open": 7
  },
  {
   "id": "GBPUSD-5m-1796035200000",
@@ -283955,9 +283955,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 71.77699,
-  "tp1_hit": false,
-  "bars_open": 1
+  "trail_stop": 71.36,
+  "tp1_hit": true,
+  "bars_open": 2
  },
  {
   "id": "XAUUSD-15m-1796039100000",
@@ -284093,7 +284093,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3662.534,
+  "tp1_hit": false,
+  "bars_open": 1
  },
  {
   "id": "EURUSD-15m-1796039100000",
@@ -284224,7 +284227,10 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 1.091819,
+  "tp1_hit": false,
+  "bars_open": 1
  },
  {
   "id": "ETHUSD-15m-1796039100000",
@@ -284355,7 +284361,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1656.19,
+  "tp1_hit": true,
+  "bars_open": 1
  },
  {
   "id": "XRPUSD-5m-1796040000000",
@@ -284440,7 +284449,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0018336217939017884,
@@ -284489,7 +284498,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.9364,
+  "R": -0.0,
+  "exit": "breakeven",
+  "tp1_hit": true,
+  "closed_at": "2026-11-30T13:16+01:00"
  },
  {
   "id": "GBPUSD-5m-1796040000000",
@@ -284622,6 +284636,143 @@
     "d1": -1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.306419,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "XRPUSD-5m-1796040600000",
+  "logged": "2026-11-30T13:16+01:00",
+  "bar_t": 1796040600000,
+  "bar_time": "Mon 30 Nov 13:10",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -79,
+  "entry": 0.9375,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.940422,
+  "tp": [
+   0.934578,
+   0.931656,
+   0.928735
+  ],
+  "inv": 0.9442,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.01,
+   0.82,
+   0.96,
+   0.56,
+   0.46,
+   1.19,
+   1.0,
+   1.0,
+   1.4,
+   0.72,
+   0.74,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   1.21,
+   0.92,
+   0.23,
+   0.62,
+   0.0,
+   0.0,
+   0.07,
+   0.91,
+   0.67,
+   0.81,
+   0.92
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0019478677712724574,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 43,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.94034901,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.9449,
+    "dl": 0.9333,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
