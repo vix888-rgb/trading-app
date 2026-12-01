@@ -294214,7 +294214,7 @@
   "edge": false,
   "trail_stop": 3644.092,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 36
  },
  {
   "id": "ETHUSD-5m-1796112600000",
@@ -294491,7 +294491,7 @@
   "edge": false,
   "trail_stop": 73.1,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "BTCUSD-5m-1796113800000",
@@ -295044,7 +295044,7 @@
   "edge": false,
   "trail_stop": 0.91592,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "BTCUSD-5m-1796116800000",
@@ -295176,9 +295176,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 60911.2221662033,
+  "trail_stop": 61009.422166203294,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "ETHUSD-5m-1796117400000",
@@ -295879,7 +295879,7 @@
   "edge": false,
   "trail_stop": 0.9589,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "ETHUSD-5m-1796119200000",
@@ -296015,6 +296015,141 @@
   "edge": false,
   "trail_stop": 1705.96,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
+ },
+ {
+  "id": "SOLUSD-5m-1796123400000",
+  "logged": "2026-12-01T12:19+01:00",
+  "bar_t": 1796123400000,
+  "bar_time": "Tue 01 Dec 12:10",
+  "sym": "SOLUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 88,
+  "entry": 73.68,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 73.4323,
+  "tp": [
+   73.9277,
+   74.1754,
+   74.4231
+  ],
+  "inv": 73.3,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "weights": [
+   1.7,
+   0.88,
+   0.94,
+   0.42,
+   0.69,
+   1.03,
+   1.0,
+   1.0,
+   0.86,
+   0.72,
+   0.0,
+   0.0,
+   0.0,
+   1.32,
+   0.01,
+   0.0,
+   0.88,
+   1.84,
+   1.23,
+   0.0,
+   0.0,
+   0.0,
+   0.6,
+   0.36,
+   0.91,
+   0.67,
+   1.44,
+   1.91
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.1651341567944488,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 24,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 72.78014664,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 73.96,
+    "dl": 73.3,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
