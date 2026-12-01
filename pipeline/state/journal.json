@@ -298414,7 +298414,7 @@
   "edge": false,
   "trail_stop": 1.303662,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "EURUSD-1h-1796133600000",
@@ -298687,9 +298687,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 160.3271087724929,
+  "trail_stop": 160.39110413382102,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "EURUSD-5m-1796142000000",
@@ -298825,7 +298825,7 @@
   "edge": false,
   "trail_stop": 1.087107,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "USDCHF-5m-1796142000000",
@@ -298959,7 +298959,7 @@
   "edge": false,
   "trail_stop": 0.845533,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "GBPUSD-5m-1796142000000",
@@ -299371,7 +299371,7 @@
   "edge": false,
   "trail_stop": 1701.492,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "GBPUSD-5m-1796146200000",
@@ -299508,7 +299508,7 @@
   "edge": false,
   "trail_stop": 1.302066,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "XAUUSD-15m-1796146200000",
@@ -299644,7 +299644,7 @@
   "edge": false,
   "trail_stop": 3617.54,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "EURUSD-15m-1796146200000",
@@ -299778,7 +299778,7 @@
   "edge": true,
   "trail_stop": 1.087081,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "USDCHF-15m-1796146200000",
@@ -299912,7 +299912,7 @@
   "edge": false,
   "trail_stop": 0.845425,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "EURCHF-5m-1796147400000",
@@ -300048,6 +300048,137 @@
   "edge": false,
   "trail_stop": 0.918703,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "XRPUSD-15m-1796148000000",
+  "logged": "2026-12-01T19:19+01:00",
+  "bar_t": 1796148000000,
+  "bar_time": "Tue 01 Dec 19:00",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -37,
+  "entry": 0.9511,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.957459,
+  "tp": [
+   0.944741,
+   0.938382,
+   0.932023
+  ],
+  "inv": 0.96,
+  "votes": [
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.19,
+   1.43,
+   1.4,
+   0.26,
+   0.69,
+   1.58,
+   1.0,
+   1.23,
+   0.82,
+   1.02,
+   0.0,
+   0.45,
+   0.0,
+   1.56,
+   0.15,
+   0.0,
+   1.15,
+   1.31,
+   1.02,
+   0.0,
+   0.04,
+   0.0,
+   0.0,
+   0.69,
+   1.23,
+   1.25,
+   0.87,
+   1.04
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.004239276449649667,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 54,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.94556812,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 0.96,
+    "dl": 0.944,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
