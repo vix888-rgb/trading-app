@@ -300011,7 +300011,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0006911403578420319,
@@ -300063,7 +300063,10 @@
   "edge": false,
   "trail_stop": 0.918703,
   "tp1_hit": false,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": -0.04,
+  "exit": "time exit",
+  "closed_at": "2026-12-01T22:59+01:00"
  },
  {
   "id": "XRPUSD-15m-1796148000000",
@@ -301318,7 +301321,7 @@
   "edge": false,
   "trail_stop": 160.799,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "XRPUSD-15m-1796157000000",
@@ -301591,7 +301594,7 @@
   "edge": false,
   "trail_stop": 1.086204,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XRPUSD-1h-1796155200000",
@@ -301814,7 +301817,7 @@
    "TSMOM multi-lookback trend",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0001943707800705918,
@@ -301866,6 +301869,9 @@
   "edge": false,
   "trail_stop": 1.301578,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-01T22:59+01:00"
  }
 ]
