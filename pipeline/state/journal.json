@@ -294214,7 +294214,7 @@
   "edge": false,
   "trail_stop": 3637.31,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-5m-1796112600000",
@@ -294352,7 +294352,7 @@
   "edge": false,
   "trail_stop": 1693.633,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-15m-1796112000000",
@@ -294488,6 +294488,139 @@
   "edge": false,
   "trail_stop": 72.64771,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
+ },
+ {
+  "id": "BTCUSD-5m-1796113800000",
+  "logged": "2026-12-01T09:39+01:00",
+  "bar_t": 1796113800000,
+  "bar_time": "Tue 01 Dec 09:30",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 86,
+  "entry": 60818.61,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 60636.343,
+  "tp": [
+   61000.877,
+   61183.144,
+   61365.411
+  ],
+  "inv": 60462.2,
+  "votes": [
+   1,
+   1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.59,
+   0.94,
+   0.48,
+   0.32,
+   1.0,
+   1.04,
+   1.0,
+   0.82,
+   0.76,
+   0.07,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   1.69,
+   0.99,
+   0.73,
+   0.4,
+   0.0,
+   0.53,
+   0.07,
+   0.91,
+   0.67,
+   1.01,
+   1.35
+  ],
+  "strategies": [
+   "AB=CD (pattern)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 121.51141907534827,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 23,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 59897.47195165,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 60941.1,
+    "dl": 60462.2,
+    "brk": 1,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
