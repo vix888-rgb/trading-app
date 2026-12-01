@@ -295138,7 +295138,7 @@
    1.35
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 122.6444584491767,
@@ -295190,7 +295190,10 @@
   "edge": false,
   "trail_stop": 61009.422166203294,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 1.01,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-01T14:29+01:00"
  },
  {
   "id": "ETHUSD-5m-1796117400000",
@@ -295978,7 +295981,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.410542267996166,
@@ -296030,7 +296033,10 @@
   "edge": false,
   "trail_stop": 1708.3578309280153,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 38,
+  "R": 0.36,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-01T14:29+01:00"
  },
  {
   "id": "SOLUSD-5m-1796123400000",
@@ -296116,7 +296122,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.1651341567944488,
@@ -296168,7 +296174,10 @@
   "edge": false,
   "trail_stop": 73.68,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 24,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-01T14:29+01:00"
  },
  {
   "id": "USDJPY-15m-1796124600000",
@@ -296989,9 +296998,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.8415212910449715,
+  "trail_stop": 0.8418413083827706,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "XAUUSD-5m-1796129400000",
@@ -297076,7 +297085,7 @@
    "Trend-follow + ADX filter",
    "AB=CD (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 5.0878733763447315,
@@ -297128,7 +297137,10 @@
   "edge": false,
   "trail_stop": 3658.525,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-01T14:29+01:00"
  },
  {
   "id": "EURUSD-5m-1796130000000",
@@ -297264,7 +297276,7 @@
   "edge": false,
   "trail_stop": 1.091475,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDJPY-5m-1796130000000",
@@ -297685,7 +297697,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 159.789,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "EURCHF-5m-1796130600000",
@@ -297821,7 +297836,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.918438,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "GBPUSD-5m-1796130600000",
@@ -297957,6 +297975,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.306126,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
