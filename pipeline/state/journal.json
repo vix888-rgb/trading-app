@@ -287884,7 +287884,7 @@
   "edge": false,
   "trail_stop": 3627.621,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 36
  },
  {
   "id": "EURUSD-5m-1796056200000",
@@ -291464,7 +291464,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.1957044442522111,
@@ -291516,7 +291516,10 @@
   "edge": false,
   "trail_stop": 71.96644,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-01T02:37+01:00"
  },
  {
   "id": "USDJPY-5m-1796086800000",
@@ -291657,7 +291660,7 @@
   "edge": false,
   "trail_stop": 159.558,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDCHF-5m-1796086800000",
@@ -291793,7 +291796,7 @@
   "edge": false,
   "trail_stop": 0.840686,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDCHF-1h-1796083200000",
@@ -292065,7 +292068,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.915199,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "GBPUSD-5m-1796088000000",
@@ -292199,6 +292205,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.304526,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
