@@ -292803,7 +292803,7 @@
   "edge": false,
   "trail_stop": 159.7659607508845,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 15
  },
  {
   "id": "XAUUSD-5m-1796097600000",
@@ -293491,9 +293491,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.948379,
-  "tp1_hit": false,
-  "bars_open": 36
+  "trail_stop": 0.9521,
+  "tp1_hit": true,
+  "bars_open": 38
  },
  {
   "id": "XAUUSD-5m-1796099400000",
@@ -293718,7 +293718,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.031382929596377056,
@@ -293772,7 +293772,10 @@
   "edge": false,
   "trail_stop": 159.85446400915356,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 20,
+  "R": 0.33,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-01T08:37+01:00"
  },
  {
   "id": "XAUUSD-5m-1796107800000",
@@ -293915,6 +293918,6 @@
   "edge": false,
   "trail_stop": 3633.554,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  }
 ]
