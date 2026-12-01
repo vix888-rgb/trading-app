@@ -294077,7 +294077,7 @@
   "edge": false,
   "trail_stop": 159.543,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "XAUUSD-5m-1796112600000",
@@ -294214,7 +294214,7 @@
   "edge": false,
   "trail_stop": 3644.092,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "ETHUSD-5m-1796112600000",
@@ -294491,7 +294491,7 @@
   "edge": false,
   "trail_stop": 73.1,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "BTCUSD-5m-1796113800000",
@@ -294906,7 +294906,7 @@
   "edge": false,
   "trail_stop": 72.27995,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  },
  {
   "id": "EURCHF-5m-1796116200000",
@@ -295044,7 +295044,7 @@
   "edge": false,
   "trail_stop": 0.914851,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "BTCUSD-5m-1796116800000",
@@ -295178,7 +295178,7 @@
   "edge": false,
   "trail_stop": 60824.48,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1796117400000",
@@ -295267,7 +295267,7 @@
    "TTM squeeze fire + EMA200 (round 4)",
    "AB=CD (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.741895645010732,
@@ -295319,7 +295319,10 @@
   "edge": false,
   "trail_stop": 1704.207,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-01T11:09+01:00"
  },
  {
   "id": "XRPUSD-5m-1796117400000",
@@ -295600,7 +295603,7 @@
   "edge": false,
   "trail_stop": 73.371,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDJPY-5m-1796118600000",
@@ -295685,7 +295688,7 @@
    "Squeeze momentum breakout",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.047220674390304716,
@@ -295734,7 +295737,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 159.723,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-01T11:09+01:00"
  },
  {
   "id": "XRPUSD-5m-1796118600000",
@@ -295861,6 +295869,142 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.955805,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "ETHUSD-5m-1796119200000",
+  "logged": "2026-12-01T11:09+01:00",
+  "bar_t": 1796119200000,
+  "bar_time": "Tue 01 Dec 11:00",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 37,
+  "entry": 1705.96,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1699.344,
+  "tp": [
+   1712.576,
+   1719.192,
+   1725.807
+  ],
+  "inv": 1699.43,
+  "votes": [
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.54,
+   0.7,
+   1.16,
+   0.26,
+   0.56,
+   1.0,
+   1.58,
+   1.31,
+   0.99,
+   1.1,
+   0.74,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   0.99,
+   1.08,
+   0.0,
+   0.0,
+   0.33,
+   0.0,
+   0.3,
+   0.91,
+   0.67,
+   1.25,
+   1.46
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 4.410542267996166,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 34,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1681.11554263,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1716.4,
+    "dl": 1694.24,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
