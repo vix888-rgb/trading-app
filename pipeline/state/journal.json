@@ -294448,7 +294448,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.30152444620725904,
@@ -294500,7 +294500,10 @@
   "edge": false,
   "trail_stop": 73.1,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 23,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-01T15:19+01:00"
  },
  {
   "id": "BTCUSD-5m-1796113800000",
@@ -296312,9 +296315,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 159.739,
-  "tp1_hit": false,
-  "bars_open": 9
+  "trail_stop": 159.838,
+  "tp1_hit": true,
+  "bars_open": 10
  },
  {
   "id": "USDCHF-1h-1796122800000",
@@ -296998,9 +297001,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.8428412955081673,
+  "trail_stop": 0.8434713166034432,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "XAUUSD-5m-1796129400000",
@@ -297274,9 +297277,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.0906606020069554,
+  "trail_stop": 1.0899485649204685,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "USDJPY-5m-1796130000000",
@@ -297557,9 +297560,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.84231,
+  "trail_stop": 0.8423376960505589,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "USDJPY-5m-1796130600000",
@@ -297700,7 +297703,7 @@
   "edge": false,
   "trail_stop": 159.844,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "EURCHF-5m-1796130600000",
@@ -297839,7 +297842,7 @@
   "edge": false,
   "trail_stop": 0.918438,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "GBPUSD-5m-1796130600000",
@@ -297976,9 +297979,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.304929628214446,
+  "trail_stop": 1.304386153063384,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "GBPUSD-15m-1796131800000",
@@ -298114,9 +298117,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.304956,
-  "tp1_hit": false,
-  "bars_open": 1
+  "trail_stop": 1.304019,
+  "tp1_hit": true,
+  "bars_open": 2
  },
  {
   "id": "GBPUSD-1h-1796130000000",
@@ -298250,6 +298253,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.305784,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
