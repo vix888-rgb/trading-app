@@ -294077,7 +294077,7 @@
   "edge": false,
   "trail_stop": 159.543,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  },
  {
   "id": "XAUUSD-5m-1796112600000",
@@ -294214,7 +294214,7 @@
   "edge": false,
   "trail_stop": 3644.092,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "ETHUSD-5m-1796112600000",
@@ -294350,9 +294350,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1693.633,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 1699.79,
+  "tp1_hit": true,
+  "bars_open": 10
  },
  {
   "id": "SOLUSD-15m-1796112000000",
@@ -294488,7 +294488,7 @@
   "edge": false,
   "trail_stop": 72.64771,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "BTCUSD-5m-1796113800000",
@@ -294622,9 +294622,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 60636.343,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 60818.61,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "USDJPY-15m-1796113800000",
@@ -294760,6 +294760,140 @@
   "edge": false,
   "trail_stop": 159.691,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
+ },
+ {
+  "id": "SOLUSD-1h-1796112000000",
+  "logged": "2026-12-01T10:09+01:00",
+  "bar_t": 1796112000000,
+  "bar_time": "Tue 01 Dec 09:00",
+  "sym": "SOLUSD",
+  "tf": "1h",
+  "side": "long",
+  "score": 83,
+  "entry": 73.32,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 72.27995,
+  "tp": [
+   74.36005,
+   75.4001,
+   76.44016
+  ],
+  "inv": 70.2,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.98,
+   0.95,
+   1.48,
+   0.17,
+   0.4,
+   1.13,
+   1.76,
+   2.0,
+   1.57,
+   1.64,
+   0.05,
+   0.22,
+   0.0,
+   1.97,
+   0.12,
+   0.0,
+   0.88,
+   1.42,
+   1.92,
+   0.0,
+   0.0,
+   0.79,
+   0.0,
+   0.83,
+   0.98,
+   0.74,
+   1.31,
+   1.36
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.6933681800263298,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 35,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 72.91,
+    "hi": 73.67,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 71.57038053,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 74.09,
+    "dl": 70.16,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
