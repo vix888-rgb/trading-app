@@ -292656,7 +292656,7 @@
   "edge": false,
   "trail_stop": 73.29340911086527,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 44
  },
  {
   "id": "USDJPY-15m-1796095800000",
@@ -292800,7 +292800,7 @@
   "edge": false,
   "trail_stop": 159.69,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "XAUUSD-5m-1796097600000",
@@ -293299,7 +293299,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 5.05693309164244,
@@ -293351,7 +293351,10 @@
   "edge": false,
   "trail_stop": 1696.37,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-01T06:47+01:00"
  },
  {
   "id": "XRPUSD-5m-1796098800000",
@@ -293487,7 +293490,7 @@
   "edge": false,
   "trail_stop": 0.948379,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "XAUUSD-5m-1796099400000",
@@ -293623,6 +293626,143 @@
   "edge": false,
   "trail_stop": 3628.888,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
+ },
+ {
+  "id": "USDJPY-5m-1796103600000",
+  "logged": "2026-12-01T06:47+01:00",
+  "bar_t": 1796103600000,
+  "bar_time": "Tue 01 Dec 06:40",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 77,
+  "entry": 159.839,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 159.792,
+  "tp": [
+   159.886,
+   159.933,
+   159.98
+  ],
+  "inv": 159.646,
+  "votes": [
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.0,
+   1.38,
+   0.94,
+   0.35,
+   0.32,
+   1.0,
+   1.0,
+   1.0,
+   0.97,
+   0.88,
+   0.33,
+   0.04,
+   1.0,
+   1.23,
+   0.15,
+   0.0,
+   0.88,
+   0.99,
+   0.92,
+   0.0,
+   0.0,
+   0.0,
+   0.59,
+   0.89,
+   0.91,
+   0.67,
+   0.58,
+   0.92
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.031382929596377056,
+  "filters": {
+   "carry": 2.65,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 24,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 159.65100098,
+    "hi": 159.727005
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 159.63278981,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 159.78399658,
+    "dl": 159.64599609,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
