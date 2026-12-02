@@ -308835,9 +308835,9 @@
    "pat": []
   },
   "edge": true,
-  "trail_stop": 1.086788,
-  "tp1_hit": false,
-  "bars_open": 5
+  "trail_stop": 1.085894,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "BTCUSD-15m-1796222700000",
@@ -309112,7 +309112,7 @@
   "edge": false,
   "trail_stop": 0.847714,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "EURCHF-15m-1796223600000",
@@ -309254,7 +309254,7 @@
   "edge": false,
   "trail_stop": 0.92011,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-15m-1796223600000",
@@ -309391,7 +309391,7 @@
   "edge": false,
   "trail_stop": 1673.177,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-15m-1796223600000",
@@ -309528,7 +309528,7 @@
   "edge": false,
   "trail_stop": 0.940118,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "BTCUSD-15m-1796225400000",
@@ -309610,7 +309610,7 @@
    1.24
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 245.9560034912847,
@@ -309662,7 +309662,10 @@
   "edge": false,
   "trail_stop": 59750.054,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-02T17:22+01:00"
  },
  {
   "id": "USDJPY-4h-1796212800000",
@@ -310065,6 +310068,147 @@
     "d1": -1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.940936,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "GBPUSD-15m-1796227200000",
+  "logged": "2026-12-02T17:22+01:00",
+  "bar_t": 1796227200000,
+  "bar_time": "Wed 02 Dec 17:00",
+  "sym": "GBPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -36,
+  "entry": 1.301338,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.302336,
+  "tp": [
+   1.300339,
+   1.299341,
+   1.298343
+  ],
+  "inv": 1.303135,
+  "votes": [
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.59,
+   0.94,
+   0.02,
+   0.32,
+   1.21,
+   1.0,
+   1.09,
+   0.97,
+   0.88,
+   1.0,
+   0.0,
+   1.0,
+   1.12,
+   0.39,
+   0.0,
+   0.94,
+   1.23,
+   1.48,
+   0.55,
+   0.42,
+   0.56,
+   0.0,
+   0.08,
+   1.21,
+   1.25,
+   0.47,
+   0.92
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend",
+   "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace",
+   "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0006654827689347676,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 85,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1.30115151,
+    "hi": 1.30339015,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.3036826,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 1.30356002,
+    "dl": 1.30115151,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
