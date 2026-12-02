@@ -308837,7 +308837,7 @@
   "edge": true,
   "trail_stop": 1.085894,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "BTCUSD-15m-1796222700000",
@@ -310790,7 +310790,7 @@
   "edge": false,
   "trail_stop": 0.944302,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "GBPUSD-5m-1796231100000",
@@ -311067,7 +311067,7 @@
   "edge": false,
   "trail_stop": 59854.996,
   "tp1_hit": false,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "BTCUSD-5m-1796232300000",
@@ -311568,7 +311568,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002978662703273562,
@@ -311620,7 +311620,10 @@
   "edge": false,
   "trail_stop": 1.084363,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 28,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-02T21:22+01:00"
  },
  {
   "id": "ETHUSD-15m-1796232600000",
@@ -311756,7 +311759,7 @@
   "edge": false,
   "trail_stop": 1681.553,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "USDJPY-1h-1796230800000",
@@ -312028,7 +312031,7 @@
   "edge": false,
   "trail_stop": 1.302623,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "XAUUSD-5m-1796235900000",
@@ -312163,9 +312166,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3652.39,
+  "trail_stop": 3653.2477645899457,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-5m-1796235900000",
@@ -312438,7 +312441,7 @@
   "edge": false,
   "trail_stop": 0.848605,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "ETHUSD-1h-1796234400000",
@@ -312711,7 +312714,7 @@
   "edge": false,
   "trail_stop": 72.39,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "GBPUSD-5m-1796240700000",
@@ -312795,7 +312798,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00018609655944029746,
@@ -312850,6 +312853,9 @@
   "edge": false,
   "trail_stop": 1.3016,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-02T21:22+01:00"
  }
 ]
