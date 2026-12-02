@@ -9,6 +9,14 @@ on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+  # GitHub will not schedule a new workflow until it has been run once.
+  # A push of this file is that first run. The job still dispatches scan.yml
+  # only when no Scan signals run is queued or in progress.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/scan-watchdog.yml
 
 permissions:
   actions: write

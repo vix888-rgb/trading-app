@@ -9,14 +9,6 @@ on:
     # cron and the end-of-loop relaunch are missed.
     - cron: '*/10 * * * *'
   workflow_dispatch:
-  # Starting the scanner does not ride data.json commits (those would loop).
-  # A change to these workflow files is enough to launch one loop.
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/scan.yml
-      - .github/workflows/scan-watchdog.yml
 
 # Pushes with GITHUB_TOKEN do not trigger pages.yml. Each published snapshot
 # dispatches that workflow instead. The handover dispatch uses the same token
