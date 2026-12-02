@@ -1,0 +1,39 @@
+name: Scan watchdog
+
+# Backup for the scan loop. The */10 cron on scan.yml is often dropped, and
+# the in-job relaunch only runs if that job exits before the 6h limit.
+# This workflow is short, so a missed tick is cheap: the next one is 10 minutes
+# later. It dispatches scan.yml only when no scan run is queued or running,
+# so it does not start a second loop beside the live one.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: scan-watchdog
+  cancel-in-progress: true
+
+jobs:
+  poke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch scan if idle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          count="$(gh run list --workflow scan.yml --limit 30 --json status \
+            --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="requested" or .status=="pending")] | length')"
+          echo "active_scan_runs=${count}"
+          if [[ "${count}" == "0" ]]; then
+            gh workflow run scan.yml --ref main
+            echo "dispatched scan.yml"
+          else
+            echo "scan already active; not dispatching"
+          fi

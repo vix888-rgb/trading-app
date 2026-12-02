@@ -2,10 +2,21 @@ name: Scan signals
 
 on:
   schedule:
-    # GitHub drops most of these ticks. Each run that does start holds the
-    # runner and scans every 10 minutes; this cron is the handover trigger.
+    # GitHub drops many of these ticks. A tick that does start holds the
+    # signal-scan slot and scans every 10 minutes. While that loop is active,
+    # a newer tick stays queued (only one pending run is kept) instead of
+    # starting a second loop. scan-watchdog.yml is the backup if both this
+    # cron and the end-of-loop relaunch are missed.
     - cron: '*/10 * * * *'
   workflow_dispatch:
+  # Starting the scanner does not ride data.json commits (those would loop).
+  # A change to these workflow files is enough to launch one loop.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/scan.yml
+      - .github/workflows/scan-watchdog.yml
 
 # Pushes with GITHUB_TOKEN do not trigger pages.yml. Each published snapshot
 # dispatches that workflow instead. The handover dispatch uses the same token
@@ -41,6 +52,7 @@ jobs:
         run: pip install -r pipeline/requirements.txt
 
       - name: Scan every 10 minutes
+        id: loop
         run: bash pipeline/scan_loop.sh
         env:
           TRADING_ROOT: ${{ github.workspace }}
@@ -50,7 +62,9 @@ jobs:
           TRADING_RAW: /tmp/raw.pkl
           NTFY_URL: https://ntfy.sh/octa-signals-a6368a35
           SCAN_INTERVAL_SEC: "600"
-          SCAN_BUDGET_SEC: "21000"
+          # Stop well before the 6h job limit so the relaunch step still runs.
+          SCAN_BUDGET_SEC: "19800"
+          SCAN_HARD_STOP_SEC: "20400"
           SCAN_MAX_ITER_SEC: "540"
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -58,3 +72,23 @@ jobs:
           # uses Yahoo GC=F minus the last futures-spot offset. Never written
           # to the site or the repo.
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+
+      # Runs even when the loop step exits non-zero. It does not run if the
+      # 6h job killer stops the job first; the budget above is what avoids that.
+      # actions: write on this workflow is what lets the token dispatch scan.yml.
+      - name: Relaunch scan
+        if: always() && steps.loop.outputs.handover == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for attempt in 1 2 3; do
+            if gh workflow run scan.yml --ref main; then
+              echo "relaunched scan.yml"
+              exit 0
+            fi
+            echo "relaunch attempt ${attempt} failed"
+            sleep $((attempt * 2))
+          done
+          echo "WARNING: relaunch dispatch failed; the watchdog cron will start the next loop"
+          exit 1

@@ -16,10 +16,11 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 INTERVAL="${SCAN_INTERVAL_SEC:-600}"
-BUDGET="${SCAN_BUDGET_SEC:-21000}" # 5h50m
+# 5h30m. The Actions job is killed at 6h, and that kill skips every step
+# after the loop, including the relaunch. Leave room for checkout and handover.
+BUDGET="${SCAN_BUDGET_SEC:-19800}"
 MAX_ITER="${SCAN_MAX_ITER_SEC:-540}"
-# GitHub-hosted jobs die at 6h. Stop early enough to push and hand over.
-HARD_STOP_AFTER="${SCAN_HARD_STOP_SEC:-21420}" # 5h57m
+HARD_STOP_AFTER="${SCAN_HARD_STOP_SEC:-20400}" # 5h40m
 
 START=$(date +%s)
 DEADLINE=$((START + BUDGET))
@@ -244,6 +245,10 @@ while true; do
   fi
 done
 
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  echo "handover=true" >> "$GITHUB_OUTPUT"
+  echo "elapsed=$(( $(date +%s) - START ))" >> "$GITHUB_OUTPUT"
+fi
 handover
 log "finished scans=${SCANS} alerts_failed=${ALERTS_FAILED} pages=${LAST_PAGES}"
 if (( SCANS == 0 || ALERTS_FAILED != 0 )) || [[ "$LAST_PAGES" == "fail" ]]; then
