@@ -303821,7 +303821,7 @@
   "strategies": [
    "Wyckoff spring / upthrust"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 132.09762389511818,
@@ -303873,7 +303873,10 @@
   "edge": false,
   "trail_stop": 59883.16,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 22,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-02T07:00+01:00"
  },
  {
   "id": "ETHUSD-5m-1796183400000",
@@ -304007,7 +304010,7 @@
   "edge": false,
   "trail_stop": 1665.64,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "SOLUSD-5m-1796183400000",
@@ -304507,7 +304510,7 @@
    0.92
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0017146810539135698,
@@ -304562,6 +304565,9 @@
   "edge": false,
   "trail_stop": 0.946028,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-02T07:00+01:00"
  }
 ]
