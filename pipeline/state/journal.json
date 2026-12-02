@@ -298417,7 +298417,7 @@
   "edge": false,
   "trail_stop": 1.303662,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 43
  },
  {
   "id": "EURUSD-1h-1796133600000",
@@ -299383,7 +299383,7 @@
   "edge": false,
   "trail_stop": 1687.0717207457028,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "GBPUSD-5m-1796146200000",
@@ -299796,7 +299796,7 @@
   "edge": true,
   "trail_stop": 1.087081,
   "tp1_hit": false,
-  "bars_open": 30
+  "bars_open": 31
  },
  {
   "id": "USDCHF-15m-1796146200000",
@@ -299930,7 +299930,7 @@
   "edge": false,
   "trail_stop": 0.845425,
   "tp1_hit": false,
-  "bars_open": 30
+  "bars_open": 31
  },
  {
   "id": "EURCHF-5m-1796147400000",
@@ -301190,7 +301190,7 @@
   "edge": false,
   "trail_stop": 60420.21764307417,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "USDJPY-5m-1796158200000",
@@ -302164,7 +302164,7 @@
   "edge": false,
   "trail_stop": 160.693,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURUSD-5m-1796169600000",
@@ -302303,7 +302303,7 @@
   "edge": false,
   "trail_stop": 1.086366,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "USDJPY-5m-1796169600000",
@@ -302584,7 +302584,7 @@
   "edge": false,
   "trail_stop": 0.84668,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "EURCHF-5m-1796169600000",
@@ -302722,7 +302722,7 @@
   "edge": false,
   "trail_stop": 0.919113,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "GBPUSD-5m-1796169600000",
@@ -302861,7 +302861,7 @@
   "edge": false,
   "trail_stop": 1.301727,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "XAUUSD-5m-1796171400000",
@@ -302943,7 +302943,7 @@
    1.04
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.4266700367097487,
@@ -302998,7 +302998,10 @@
   "edge": false,
   "trail_stop": 3589.733000146839,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": 1.38,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-02T02:39+01:00"
  },
  {
   "id": "XAUUSD-1h-1796169600000",
@@ -303283,5 +303286,278 @@
   "R": -1.0,
   "exit": "stop",
   "closed_at": "2026-12-02T02:29+01:00"
+ },
+ {
+  "id": "XAUUSD-5m-1796175000000",
+  "logged": "2026-12-02T02:39+01:00",
+  "bar_t": 1796175000000,
+  "bar_time": "Wed 02 Dec 02:30",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -72,
+  "entry": 3589.366,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3597.755,
+  "tp": [
+   3580.977,
+   3572.588,
+   3564.199
+  ],
+  "inv": 3602.46,
+  "votes": [
+   -1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.94,
+   0.59,
+   1.56,
+   0.15,
+   0.32,
+   1.97,
+   1.93,
+   2.0,
+   0.97,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.15,
+   0.0,
+   1.88,
+   0.99,
+   1.5,
+   0.06,
+   1.0,
+   0.56,
+   0.0,
+   0.3,
+   1.65,
+   1.35,
+   0.47,
+   1.04
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 5.59267784024099,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 82,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": true,
+    "blockShort": false,
+    "dir": -1,
+    "alert": true,
+    "lo": 3583.07356,
+    "hi": 3589.89087
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3614.8112818,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 3603.47375,
+    "dl": 3576.02632,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "XAUUSD-15m-1796174100000",
+  "logged": "2026-12-02T02:39+01:00",
+  "bar_t": 1796174100000,
+  "bar_time": "Wed 02 Dec 02:15",
+  "sym": "XAUUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -87,
+  "entry": 3588.599,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3599.598,
+  "tp": [
+   3577.6,
+   3566.602,
+   3555.603
+  ],
+  "inv": 3610.108,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.79,
+   1.38,
+   0.94,
+   0.07,
+   0.64,
+   1.77,
+   1.64,
+   1.0,
+   0.97,
+   0.88,
+   0.0,
+   0.32,
+   0.81,
+   1.75,
+   0.42,
+   0.0,
+   1.02,
+   0.99,
+   1.29,
+   0.0,
+   0.44,
+   0.76,
+   0.15,
+   0.84,
+   1.81,
+   1.31,
+   0.47,
+   0.98
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Range mean reversion",
+   "Wyckoff spring / upthrust",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 7.332468860011829,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 24,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3625.80337182,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 3620.05253,
+    "dl": 3577.94554,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
