@@ -299750,7 +299750,7 @@
    0.92
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0006337568942084413,
@@ -299802,7 +299802,10 @@
   "edge": true,
   "trail_stop": 1.087081,
   "tp1_hit": false,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": -0.12,
+  "exit": "time exit",
+  "closed_at": "2026-12-02T06:50+01:00"
  },
  {
   "id": "USDCHF-15m-1796146200000",
@@ -299884,7 +299887,7 @@
    0.92
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0008834516470089036,
@@ -299936,7 +299939,10 @@
   "edge": false,
   "trail_stop": 0.845425,
   "tp1_hit": false,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 0.05,
+  "exit": "time exit",
+  "closed_at": "2026-12-02T06:50+01:00"
  },
  {
   "id": "EURCHF-5m-1796147400000",
@@ -301196,7 +301202,7 @@
   "edge": false,
   "trail_stop": 60371.44764307417,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 36
  },
  {
   "id": "USDJPY-5m-1796158200000",
@@ -303867,7 +303873,7 @@
   "edge": false,
   "trail_stop": 59883.16,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "ETHUSD-5m-1796183400000",
@@ -304001,7 +304007,7 @@
   "edge": false,
   "trail_stop": 1665.64,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "SOLUSD-5m-1796183400000",
@@ -304085,7 +304091,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.17155612417174043,
@@ -304137,7 +304143,10 @@
   "edge": false,
   "trail_stop": 72.54,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 20,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-02T06:50+01:00"
  },
  {
   "id": "XRPUSD-5m-1796184600000",
@@ -304553,6 +304562,6 @@
   "edge": false,
   "trail_stop": 0.946028,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  }
 ]
