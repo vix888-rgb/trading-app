@@ -322938,7 +322938,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.832690538479198,
@@ -322990,7 +322990,10 @@
   "edge": false,
   "trail_stop": 3726.4084578460834,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 22,
+  "R": 7.65,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-03T12:44+01:00"
  },
  {
   "id": "BTCUSD-5m-1796295300000",
@@ -323124,7 +323127,7 @@
   "edge": false,
   "trail_stop": 53615.341,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1796295300000",
@@ -323258,7 +323261,7 @@
   "edge": false,
   "trail_stop": 1537.121,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-5m-1796295300000",
@@ -323394,7 +323397,7 @@
   "edge": false,
   "trail_stop": 65.21879,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "XRPUSD-5m-1796295300000",
@@ -323526,8 +323529,8 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.886126,
-  "tp1_hit": false,
-  "bars_open": 6
+  "trail_stop": 0.8783,
+  "tp1_hit": true,
+  "bars_open": 8
  }
 ]
