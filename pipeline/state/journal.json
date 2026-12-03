@@ -326063,7 +326063,7 @@
   "edge": false,
   "trail_stop": 1.297943,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "USDCHF-1h-1796310000000",
@@ -326342,7 +326342,7 @@
   "edge": false,
   "trail_stop": 0.919231,
   "tp1_hit": false,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "XAUUSD-5m-1796313900000",
@@ -329630,7 +329630,7 @@
    "Turtle 20-bar breakout",
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00017300364674585167,
@@ -329682,7 +329682,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.081925,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-03T23:34+01:00"
  },
  {
   "id": "EURUSD-15m-1796335200000",
@@ -329818,6 +329823,9 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 1.082355,
+  "tp1_hit": false,
+  "bars_open": 1
  }
 ]
