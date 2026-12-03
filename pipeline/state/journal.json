@@ -328412,7 +328412,7 @@
   "edge": false,
   "trail_stop": 0.920307,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "ETHUSD-5m-1796326500000",
@@ -328966,7 +328966,7 @@
   "edge": false,
   "trail_stop": 160.77,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "ETHUSD-15m-1796327100000",
@@ -329189,7 +329189,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00019240074284858453,
@@ -329244,7 +329244,10 @@
   "edge": false,
   "trail_stop": 1.081837,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T22:14+01:00"
  },
  {
   "id": "EURUSD-15m-1796328000000",
@@ -329521,6 +329524,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 160.572,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
