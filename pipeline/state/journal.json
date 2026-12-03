@@ -308837,7 +308837,7 @@
   "edge": true,
   "trail_stop": 1.085894,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "BTCUSD-15m-1796222700000",
@@ -310790,7 +310790,7 @@
   "edge": false,
   "trail_stop": 0.9384,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 30
  },
  {
   "id": "GBPUSD-5m-1796231100000",
@@ -311762,7 +311762,7 @@
   "edge": false,
   "trail_stop": 1668.81,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "USDJPY-1h-1796230800000",
@@ -312034,7 +312034,7 @@
   "edge": false,
   "trail_stop": 1.302623,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "XAUUSD-5m-1796235900000",
@@ -313571,7 +313571,7 @@
   "edge": false,
   "trail_stop": 0.9326277114053332,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "BTCUSD-5m-1796248500000",
@@ -313841,7 +313841,7 @@
   "edge": false,
   "trail_stop": 59282.596185208386,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "ETHUSD-5m-1796249100000",
@@ -313923,7 +313923,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.023584968120231,
@@ -313975,7 +313975,10 @@
   "edge": false,
   "trail_stop": 1653.474339872481,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": 1.15,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-03T01:32+01:00"
  },
  {
   "id": "SOLUSD-5m-1796249100000",
@@ -314111,7 +314114,7 @@
   "edge": false,
   "trail_stop": 71.17576638603951,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "BTCUSD-15m-1796248800000",
@@ -314252,7 +314255,7 @@
   "edge": false,
   "trail_stop": 59410.84,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "GBPUSD-5m-1796251500000",
@@ -314389,7 +314392,7 @@
   "edge": false,
   "trail_stop": 1.301524,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "EURUSD-5m-1796253300000",
@@ -315077,5 +315080,272 @@
   "trail_stop": 0.938191,
   "tp1_hit": false,
   "bars_open": 0
+ },
+ {
+  "id": "EURUSD-5m-1796257500000",
+  "logged": "2026-12-03T01:32+01:00",
+  "bar_t": 1796257500000,
+  "bar_time": "Thu 03 Dec 01:25",
+  "sym": "EURUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -48,
+  "entry": 1.084011,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.084251,
+  "tp": [
+   1.083771,
+   1.083531,
+   1.083291
+  ],
+  "inv": 1.084599,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.68,
+   1.03,
+   0.74,
+   0.32,
+   1.45,
+   1.56,
+   1.03,
+   0.97,
+   0.88,
+   0.78,
+   0.0,
+   0.15,
+   1.36,
+   0.0,
+   0.0,
+   0.88,
+   0.99,
+   1.39,
+   0.18,
+   1.0,
+   0.14,
+   0.15,
+   0.07,
+   1.09,
+   0.73,
+   1.46,
+   1.19
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.00015996436791113397,
+  "filters": {
+   "carry": -1.39,
+   "carryDir": -1,
+   "vol": true,
+   "atrPct": 35,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1.08389342,
+    "hi": 1.08471632,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.085443,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 1.08459866,
+    "dl": 1.08389342,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "ETHUSD-5m-1796257500000",
+  "logged": "2026-12-03T01:32+01:00",
+  "bar_t": 1796257500000,
+  "bar_time": "Thu 03 Dec 01:25",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -29,
+  "entry": 1656.38,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1661.804,
+  "tp": [
+   1650.956,
+   1645.532,
+   1640.108
+  ],
+  "inv": 1664.78,
+  "votes": [
+   0,
+   1,
+   1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.54,
+   0.7,
+   1.16,
+   0.26,
+   0.56,
+   1.0,
+   1.58,
+   1.31,
+   0.99,
+   1.1,
+   0.74,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   0.99,
+   1.08,
+   0.0,
+   0.0,
+   0.33,
+   0.0,
+   0.3,
+   0.91,
+   0.67,
+   1.25,
+   1.46
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 3.6160981678398922,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 57,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1667.34909869,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1660.77,
+    "dl": 1637.38,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
