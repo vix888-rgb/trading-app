@@ -313574,7 +313574,7 @@
   "edge": false,
   "trail_stop": 0.9326277114053332,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 40
  },
  {
   "id": "BTCUSD-5m-1796248500000",
@@ -314120,7 +314120,7 @@
   "edge": false,
   "trail_stop": 71.17576638603951,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 36
  },
  {
   "id": "BTCUSD-15m-1796248800000",
@@ -314396,9 +314396,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.3013362185594703,
+  "trail_stop": 1.3006095187303688,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "EURUSD-5m-1796253300000",
@@ -315222,9 +315222,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.084011,
+  "trail_stop": 1.0837114469415543,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1796257500000",
@@ -315306,7 +315306,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.6160981678398922,
@@ -315358,7 +315358,10 @@
   "edge": false,
   "trail_stop": 1661.804,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T02:12+01:00"
  },
  {
   "id": "USDCHF-5m-1796259300000",
@@ -315481,6 +315484,144 @@
     "dh": 0.8495,
     "dl": 0.84825999,
     "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.84959,
+  "tp1_hit": true,
+  "bars_open": 2
+ },
+ {
+  "id": "USDJPY-5m-1796259900000",
+  "logged": "2026-12-03T02:12+01:00",
+  "bar_t": 1796259900000,
+  "bar_time": "Thu 03 Dec 02:05",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 35,
+  "entry": 160.85,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 160.762,
+  "tp": [
+   160.938,
+   161.026,
+   161.114
+  ],
+  "inv": 160.661,
+  "votes": [
+   0,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   1.38,
+   0.94,
+   0.35,
+   0.32,
+   1.0,
+   1.0,
+   1.0,
+   0.97,
+   0.88,
+   0.33,
+   0.04,
+   1.0,
+   1.23,
+   0.15,
+   0.0,
+   0.88,
+   0.99,
+   0.92,
+   0.0,
+   0.0,
+   0.0,
+   0.59,
+   0.89,
+   0.91,
+   0.67,
+   0.58,
+   0.92
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Wyckoff spring / upthrust",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0587176136480584,
+  "filters": {
+   "carry": 2.66,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 64,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 160.87905542,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 160.88900757,
+    "dl": 160.57800293,
+    "brk": 0,
     "sqz": "off",
     "mom": 1,
     "sess": false,
