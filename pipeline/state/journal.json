@@ -315759,7 +315759,7 @@
    "Wyckoff spring / upthrust",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005131371326738945,
@@ -315811,7 +315811,10 @@
   "edge": false,
   "trail_stop": 0.8504174321860097,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 29,
+  "R": 0.65,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-03T09:54+01:00"
  },
  {
   "id": "SOLUSD-5m-1796261100000",
@@ -317070,7 +317073,7 @@
   "edge": true,
   "trail_stop": 1.0830036553750195,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 23
  },
  {
   "id": "GBPUSD-5m-1796266500000",
@@ -320601,7 +320604,7 @@
   "edge": false,
   "trail_stop": 1582.98,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "XRPUSD-5m-1796282100000",
@@ -321011,7 +321014,7 @@
   "edge": false,
   "trail_stop": 1.297623,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "EURUSD-5m-1796283900000",
@@ -321096,7 +321099,7 @@
    "ICT/SMC sweep + CHoCH",
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00018012319300522446,
@@ -321151,7 +321154,10 @@
   "edge": false,
   "trail_stop": 1.082251,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-03T09:54+01:00"
  },
  {
   "id": "EURCHF-5m-1796283900000",
@@ -321233,7 +321239,7 @@
    0.92
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0006698546221284187,
@@ -321288,7 +321294,10 @@
   "edge": false,
   "trail_stop": 0.920295,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T09:54+01:00"
  },
  {
   "id": "XRPUSD-5m-1796283900000",
@@ -321559,7 +321568,7 @@
   "edge": false,
   "trail_stop": 56641.103,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "USDCHF-5m-1796284500000",
@@ -321978,7 +321987,7 @@
   "edge": false,
   "trail_stop": 67.64833,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XRPUSD-5m-1796285100000",
@@ -322114,7 +322123,7 @@
   "edge": false,
   "trail_stop": 0.909136,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-5m-1796285100000",
@@ -322251,7 +322260,7 @@
   "edge": false,
   "trail_stop": 1.297219,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "USDJPY-5m-1796285700000",
@@ -322475,7 +322484,7 @@
    "TSMOM multi-lookback trend",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.08143769827524966,
@@ -322530,6 +322539,9 @@
   "edge": false,
   "trail_stop": 160.821,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T09:54+01:00"
  }
 ]
