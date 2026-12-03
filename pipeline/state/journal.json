@@ -324094,7 +324094,7 @@
   "edge": true,
   "trail_stop": 1.082251,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-5m-1796304300000",
@@ -324371,7 +324371,7 @@
   "edge": false,
   "trail_stop": 1.298146,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1796305500000",
@@ -324509,7 +324509,7 @@
   "edge": false,
   "trail_stop": 1.082097,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-1h-1796302800000",
@@ -324649,5 +324649,142 @@
   "trail_stop": 1.298923,
   "tp1_hit": false,
   "bars_open": 0
+ },
+ {
+  "id": "USDCHF-15m-1796307300000",
+  "logged": "2026-12-03T15:34+01:00",
+  "bar_t": 1796307300000,
+  "bar_time": "Thu 03 Dec 15:15",
+  "sym": "USDCHF",
+  "tf": "15m",
+  "side": "long",
+  "score": 44,
+  "entry": 0.85018,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.84892,
+  "tp": [
+   0.85144,
+   0.8527,
+   0.85396
+  ],
+  "inv": 0.84716,
+  "votes": [
+   0,
+   1,
+   1,
+   -1,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.59,
+   0.94,
+   0.02,
+   0.32,
+   1.0,
+   1.0,
+   1.0,
+   0.97,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.88,
+   1.19,
+   0.92,
+   0.0,
+   0.06,
+   0.0,
+   0.15,
+   0.07,
+   0.91,
+   0.67,
+   0.54,
+   0.92
+  ],
+  "strategies": [
+   "ICT/SMC sweep + CHoCH",
+   "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace",
+   "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0008399804771275504,
+  "filters": {
+   "carry": 3.93,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 89,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 0.84719002,
+    "hi": 0.84928
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.84771813,
+    "side200": 1,
+    "stack": 0,
+    "st": -1,
+    "dh": 0.85102999,
+    "dl": 0.84715998,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
