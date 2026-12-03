@@ -317992,7 +317992,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0422552790509896,
@@ -318047,7 +318047,10 @@
   "edge": false,
   "trail_stop": 160.87597705274135,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 28,
+  "R": 0.89,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-03T08:14+01:00"
  },
  {
   "id": "XAUUSD-1d-1796187600000",
@@ -319024,7 +319027,7 @@
   "edge": false,
   "trail_stop": 0.92038,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "USDJPY-15m-1796275800000",
@@ -319719,9 +319722,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3669.7897540244203,
+  "trail_stop": 3669.95848402442,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "USDCHF-5m-1796279100000",
@@ -319947,7 +319950,7 @@
    "TSMOM multi-lookback trend",
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00027620167922008123,
@@ -319999,7 +320002,10 @@
   "edge": false,
   "trail_stop": 0.851276,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T08:14+01:00"
  },
  {
   "id": "GBPUSD-5m-1796280300000",
@@ -320081,7 +320087,7 @@
    0.92
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002552053196370951,
@@ -320136,7 +320142,10 @@
   "edge": false,
   "trail_stop": 1.297299,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T08:14+01:00"
  },
  {
   "id": "BTCUSD-1h-1796277600000",
@@ -320300,6 +320309,9 @@
     }
    ]
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 57930.827,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
