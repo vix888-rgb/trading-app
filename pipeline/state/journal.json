@@ -326063,7 +326063,7 @@
   "edge": false,
   "trail_stop": 1.297943,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 28
  },
  {
   "id": "USDCHF-1h-1796310000000",
@@ -326342,7 +326342,7 @@
   "edge": false,
   "trail_stop": 0.919231,
   "tp1_hit": false,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "XAUUSD-5m-1796313900000",
@@ -329826,6 +329826,139 @@
   "edge": true,
   "trail_stop": 1.082355,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
+ },
+ {
+  "id": "USDJPY-5m-1796337900000",
+  "logged": "2026-12-03T23:54+01:00",
+  "bar_t": 1796337900000,
+  "bar_time": "Thu 03 Dec 23:45",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 40,
+  "entry": 160.845,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 160.779,
+  "tp": [
+   160.911,
+   160.978,
+   161.044
+  ],
+  "inv": 160.787,
+  "votes": [
+   1,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   1.38,
+   0.94,
+   0.35,
+   0.32,
+   1.0,
+   1.0,
+   1.0,
+   0.97,
+   0.88,
+   0.33,
+   0.04,
+   1.0,
+   1.23,
+   0.15,
+   0.0,
+   0.88,
+   0.99,
+   0.92,
+   0.0,
+   0.0,
+   0.0,
+   0.59,
+   0.89,
+   0.91,
+   0.67,
+   0.58,
+   0.92
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.04423857270546804,
+  "filters": {
+   "carry": 2.66,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 31,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 160.73239056,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 160.90100098,
+    "dl": 160.7460022,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
