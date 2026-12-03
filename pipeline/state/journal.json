@@ -308837,7 +308837,7 @@
   "edge": true,
   "trail_stop": 1.0852208165448087,
   "tp1_hit": true,
-  "bars_open": 37
+  "bars_open": 38
  },
  {
   "id": "BTCUSD-15m-1796222700000",
@@ -310793,7 +310793,7 @@
   "edge": false,
   "trail_stop": 0.9384,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 39
  },
  {
   "id": "GBPUSD-5m-1796231100000",
@@ -312040,7 +312040,7 @@
   "edge": false,
   "trail_stop": 1.301309854870736,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 25
  },
  {
   "id": "XAUUSD-5m-1796235900000",
@@ -314411,9 +314411,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.2995121972200538,
+  "trail_stop": 1.2994955079195167,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 34
  },
  {
   "id": "EURUSD-5m-1796253300000",
@@ -315517,7 +315517,7 @@
   "edge": false,
   "trail_stop": 0.8499742832474807,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "USDJPY-5m-1796259900000",
@@ -315603,7 +315603,7 @@
    "Wyckoff spring / upthrust",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0587176136480584,
@@ -315655,7 +315655,10 @@
   "edge": false,
   "trail_stop": 160.762,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T03:52+01:00"
  },
  {
   "id": "USDCHF-15m-1796259600000",
@@ -315793,7 +315796,7 @@
   "edge": false,
   "trail_stop": 0.84992,
   "tp1_hit": true,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-5m-1796261100000",
@@ -316074,7 +316077,7 @@
   "edge": false,
   "trail_stop": 0.91981,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "EURCHF-15m-1796261400000",
@@ -316216,7 +316219,7 @@
   "edge": false,
   "trail_stop": 0.919608,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1796262900000",
@@ -316352,7 +316355,7 @@
   "edge": false,
   "trail_stop": 1.083541,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "EURCHF-1h-1796259600000",
@@ -316625,7 +316628,7 @@
   "edge": false,
   "trail_stop": 71.37831,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-5m-1796265300000",
@@ -316754,6 +316757,142 @@
     "d1": -1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.931736,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "XAUUSD-5m-1796265900000",
+  "logged": "2026-12-03T03:52+01:00",
+  "bar_t": 1796265900000,
+  "bar_time": "Thu 03 Dec 03:45",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 75,
+  "entry": 3662.932,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3652.396,
+  "tp": [
+   3673.468,
+   3684.005,
+   3694.541
+  ],
+  "inv": 3640.223,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.94,
+   0.59,
+   1.56,
+   0.15,
+   0.32,
+   1.97,
+   1.93,
+   2.0,
+   0.97,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.15,
+   0.0,
+   1.88,
+   0.99,
+   1.5,
+   0.06,
+   1.0,
+   0.56,
+   0.0,
+   0.3,
+   1.65,
+   1.35,
+   0.47,
+   1.04
+  ],
+  "strategies": [
+   "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 7.024154204683125,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 94,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3647.2574695,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 3670.41198,
+    "dl": 3640.22325,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
