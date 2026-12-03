@@ -318972,7 +318972,7 @@
   "strategies": [
    "AB=CD (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.000560089776154544,
@@ -319027,7 +319027,10 @@
   "edge": false,
   "trail_stop": 0.92038,
   "tp1_hit": false,
-  "bars_open": 22
+  "bars_open": 22,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-03T08:44+01:00"
  },
  {
   "id": "USDJPY-15m-1796275800000",
@@ -320458,7 +320461,7 @@
   "edge": false,
   "trail_stop": 3659.51,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-5m-1796282100000",
@@ -320592,7 +320595,7 @@
   "edge": false,
   "trail_stop": 1596.761,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-5m-1796282100000",
@@ -320674,7 +320677,7 @@
    0.92
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.003998489534120577,
@@ -320726,7 +320729,10 @@
   "edge": false,
   "trail_stop": 0.8989,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-03T08:44+01:00"
  },
  {
   "id": "GBPUSD-15m-1796281200000",
@@ -320996,6 +321002,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.298372,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
