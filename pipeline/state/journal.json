@@ -332566,7 +332566,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00021152729033732827,
@@ -332621,7 +332621,10 @@
   "edge": false,
   "trail_stop": 1.296477,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-04T04:45+01:00"
  },
  {
   "id": "EURUSD-15m-1796354100000",
@@ -332757,6 +332760,9 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 1.082459,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
