@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T00:08+01:00",
+ "updated": "2026-12-05T00:17+01:00",
  "params": {
   "version": 1,
   "horizon_bars": 12,
@@ -13126,15 +13126,15 @@
  "live": {
   "agent": {
    "MACD (12/26/9)": {
-    "n": 2448,
+    "n": 2450,
     "hit": 32,
-    "avgR": 0.109,
+    "avgR": 0.107,
     "pf": 1.2
    },
    "Stochastic (14/3/3)": {
-    "n": 2448,
+    "n": 2450,
     "hit": 38,
-    "avgR": -0.007,
+    "avgR": -0.005,
     "pf": 0.99
    },
    "ADX trend strength (14)": {
@@ -13144,34 +13144,34 @@
     "pf": 1.57
    },
    "Ichimoku cloud": {
-    "n": 2131,
+    "n": 2133,
     "hit": 27,
-    "avgR": 0.227,
-    "pf": 1.48
+    "avgR": 0.236,
+    "pf": 1.49
    },
    "Supertrend (10/3)": {
-    "n": 2448,
+    "n": 2450,
     "hit": 32,
-    "avgR": 0.238,
-    "pf": 1.5
+    "avgR": 0.246,
+    "pf": 1.52
    },
    "Volume / OBV": {
-    "n": 1343,
+    "n": 1345,
     "hit": 28,
-    "avgR": 0.178,
-    "pf": 1.34
+    "avgR": 0.174,
+    "pf": 1.33
    },
    "VWAP (rolling 50 bars)": {
-    "n": 1244,
+    "n": 1246,
     "hit": 28,
-    "avgR": 0.181,
-    "pf": 1.36
+    "avgR": 0.196,
+    "pf": 1.39
    },
    "Candlestick patterns": {
-    "n": 1122,
+    "n": 1123,
     "hit": 29,
-    "avgR": -0.068,
-    "pf": 0.89
+    "avgR": -0.079,
+    "pf": 0.87
    },
    "RSI divergence": {
     "n": 378,
@@ -13180,88 +13180,88 @@
     "pf": 0.6
    },
    "Multi-timeframe confirmation": {
-    "n": 2157,
+    "n": 2159,
     "hit": 26,
-    "avgR": 0.266,
-    "pf": 1.57
+    "avgR": 0.274,
+    "pf": 1.59
    },
    "News sentiment": {
-    "n": 1567,
+    "n": 1568,
     "hit": 30,
-    "avgR": 0.11,
-    "pf": 1.21
+    "avgR": 0.106,
+    "pf": 1.2
    },
    "SMC market structure (BOS/CHoCH)": {
-    "n": 2448,
+    "n": 2450,
     "hit": 30,
+    "avgR": 0.188,
+    "pf": 1.37
+   },
+   "Order blocks": {
+    "n": 986,
+    "hit": 37,
+    "avgR": 0.158,
+    "pf": 1.31
+   },
+   "Fair value gaps": {
+    "n": 1749,
+    "hit": 30,
+    "avgR": 0.211,
+    "pf": 1.42
+   },
+   "Liquidity sweeps": {
+    "n": 886,
+    "hit": 41,
+    "avgR": -0.209,
+    "pf": 0.69
+   },
+   "Volume profile / POC": {
+    "n": 2450,
+    "hit": 37,
+    "avgR": -0.033,
+    "pf": 0.95
+   },
+   "Anchored VWAP": {
+    "n": 2092,
+    "hit": 31,
+    "avgR": 0.009,
+    "pf": 1.02
+   },
+   "Heikin Ashi trend": {
+    "n": 2450,
+    "hit": 31,
+    "avgR": 0.06,
+    "pf": 1.11
+   },
+   "TTM Squeeze (BB in Keltner)": {
+    "n": 2450,
+    "hit": 31,
     "avgR": 0.19,
     "pf": 1.38
    },
-   "Order blocks": {
-    "n": 984,
-    "hit": 36,
-    "avgR": 0.163,
-    "pf": 1.32
-   },
-   "Fair value gaps": {
-    "n": 1748,
-    "hit": 30,
-    "avgR": 0.204,
-    "pf": 1.4
-   },
-   "Liquidity sweeps": {
-    "n": 884,
-    "hit": 41,
-    "avgR": -0.188,
-    "pf": 0.71
-   },
-   "Volume profile / POC": {
-    "n": 2448,
-    "hit": 37,
-    "avgR": -0.035,
-    "pf": 0.94
-   },
-   "Anchored VWAP": {
-    "n": 2090,
-    "hit": 31,
-    "avgR": 0.007,
-    "pf": 1.01
-   },
-   "Heikin Ashi trend": {
-    "n": 2448,
-    "hit": 31,
-    "avgR": 0.058,
-    "pf": 1.1
-   },
-   "TTM Squeeze (BB in Keltner)": {
-    "n": 2448,
-    "hit": 31,
-    "avgR": 0.182,
-    "pf": 1.36
-   },
    "Hull MA (55)": {
-    "n": 2448,
+    "n": 2450,
     "hit": 31,
-    "avgR": 0.15,
-    "pf": 1.29
+    "avgR": 0.148,
+    "pf": 1.28
    },
    "Daily pivot points": {
-    "n": 2448,
+    "n": 2450,
     "hit": 27,
-    "avgR": 0.203,
-    "pf": 1.41
-   },
-   "EMA trend (20/50/200)": {
-    "n": 1602,
-    "hit": 25,
-    "avgR": 0.268,
-    "pf": 1.57
-   },
-   "RSI (14)": {
-    "n": 1691,
-    "hit": 29,
     "avgR": 0.21,
     "pf": 1.43
+   },
+   "EMA trend (20/50/200)": {
+    "n": 1604,
+    "hit": 25,
+    "avgR": 0.279,
+    "pf": 1.6
+   },
+   "RSI (14)": {
+    "n": 1692,
+    "hit": 29,
+    "avgR": 0.214,
+    "pf": 1.44
    },
    "Bollinger Bands (20/2)": {
     "n": 1050,
@@ -13314,16 +13314,16 @@
     "pf": 0.34
    },
    "ETHUSD": {
-    "n": 336,
-    "hit": 24,
-    "avgR": 0.33,
-    "pf": 1.73
+    "n": 337,
+    "hit": 25,
+    "avgR": 0.35,
+    "pf": 1.78
    },
    "SOLUSD": {
-    "n": 318,
+    "n": 319,
     "hit": 26,
-    "avgR": 0.26,
-    "pf": 1.56
+    "avgR": 0.296,
+    "pf": 1.64
    },
    "XRPUSD": {
     "n": 327,
@@ -13370,10 +13370,10 @@
     "pf": 1.84
    },
    "Wyckoff spring / upthrust": {
-    "n": 246,
-    "hit": 24,
-    "avgR": 0.064,
-    "pf": 1.13
+    "n": 248,
+    "hit": 25,
+    "avgR": 0.139,
+    "pf": 1.29
    },
    "Trend-follow + ADX filter": {
     "n": 138,
@@ -13467,23 +13467,23 @@
    }
   },
   "all": {
-   "n": 2448,
+   "n": 2450,
    "hit": 25,
-   "avgR": 0.24,
-   "pf": 1.51
+   "avgR": 0.247,
+   "pf": 1.52
   },
-  "open": 26,
+  "open": 24,
   "total": 2501
  },
  "rates": {
-  "_ts": 1796339690.9927626,
+  "_ts": 1796426264.7290099,
   "US": [
    3.89,
-   "2026-12-02"
+   "2026-12-03"
   ],
   "EU": [
    2.5,
-   "2026-12-03"
+   "2026-12-04"
   ],
   "JP": [
    1.227,
