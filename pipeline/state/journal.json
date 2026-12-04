@@ -329910,7 +329910,7 @@
   "strategies": [
    "Wyckoff spring / upthrust"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.04423857270546804,
@@ -329962,7 +329962,10 @@
   "edge": false,
   "trail_stop": 160.845,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-04T01:15+01:00"
  },
  {
   "id": "USDJPY-15m-1796337900000",
@@ -330235,7 +330238,7 @@
   "edge": false,
   "trail_stop": 0.921105,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 2
  },
  {
   "id": "USDCHF-15m-1796338800000",
@@ -330507,7 +330510,7 @@
   "edge": false,
   "trail_stop": 0.851514,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 2
  },
  {
   "id": "XRPUSD-15m-1796340600000",
@@ -330642,5 +330645,145 @@
   "trail_stop": 0.868407,
   "tp1_hit": false,
   "bars_open": 1
+ },
+ {
+  "id": "USDJPY-5m-1796342700000",
+  "logged": "2026-12-04T01:15+01:00",
+  "bar_t": 1796342700000,
+  "bar_time": "Fri 04 Dec 01:05",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 28,
+  "entry": 160.864,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 160.788,
+  "tp": [
+   160.94,
+   161.016,
+   161.092
+  ],
+  "inv": 160.787,
+  "votes": [
+   1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.0,
+   1.38,
+   0.94,
+   0.35,
+   0.32,
+   1.0,
+   1.0,
+   1.0,
+   0.97,
+   0.88,
+   0.33,
+   0.04,
+   1.0,
+   1.23,
+   0.15,
+   0.0,
+   0.88,
+   0.99,
+   0.92,
+   0.0,
+   0.0,
+   0.0,
+   0.59,
+   0.89,
+   0.91,
+   0.67,
+   0.58,
+   0.92
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Wyckoff spring / upthrust",
+   "TSMOM multi-lookback trend",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.050576123363401684,
+  "filters": {
+   "carry": 2.66,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 49,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 160.82499695,
+    "hi": 160.94099426,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 160.74051388,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 160.93600464,
+    "dl": 160.7460022,
+    "brk": 1,
+    "sqz": "on",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
