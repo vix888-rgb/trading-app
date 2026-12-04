@@ -332909,7 +332909,7 @@
   "edge": false,
   "trail_stop": 1.295274074049242,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 23
  },
  {
   "id": "EURUSD-5m-1796357100000",
@@ -333276,7 +333276,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00016772419378977035,
@@ -333328,7 +333328,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.081333,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-04T06:55+01:00"
  },
  {
   "id": "ETHUSD-15m-1796362200000",
@@ -333463,6 +333468,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1586.221,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
