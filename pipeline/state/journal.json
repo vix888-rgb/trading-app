@@ -347892,7 +347892,7 @@
   "edge": false,
   "trail_stop": 44035.27413428068,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 25
  },
  {
   "id": "XRPUSD-5m-1796469000000",
@@ -348717,7 +348717,7 @@
   "edge": false,
   "trail_stop": 1335.35,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "SOLUSD-15m-1796480100000",
@@ -348853,7 +348853,7 @@
   "edge": false,
   "trail_stop": 56.36,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "XRPUSD-5m-1796481600000",
@@ -349547,5 +349547,138 @@
   "R": -1.0,
   "exit": "stop",
   "closed_at": "2026-12-05T17:48+01:00"
+ },
+ {
+  "id": "XRPUSD-15m-1796490000000",
+  "logged": "2026-12-05T18:18+01:00",
+  "bar_t": 1796490000000,
+  "bar_time": "Sat 05 Dec 18:00",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -55,
+  "entry": 0.7226,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.73832,
+  "tp": [
+   0.70688,
+   0.69116,
+   0.675439
+  ],
+  "inv": 0.7641,
+  "votes": [
+   -1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.43,
+   0.76,
+   1.21,
+   0.0,
+   0.28,
+   1.07,
+   1.27,
+   1.08,
+   0.98,
+   1.11,
+   0.0,
+   0.0,
+   0.0,
+   1.43,
+   0.28,
+   0.0,
+   1.37,
+   0.86,
+   1.35,
+   0.0,
+   0.0,
+   0.1,
+   0.0,
+   0.35,
+   1.46,
+   0.93,
+   0.77,
+   1.05
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.010480134751401084,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 78,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.78722211,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.7434,
+    "dl": 0.6996,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
