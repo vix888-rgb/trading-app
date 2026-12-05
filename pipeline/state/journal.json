@@ -347892,7 +347892,7 @@
   "edge": false,
   "trail_stop": 44035.27413428068,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 23
  },
  {
   "id": "XRPUSD-5m-1796469000000",
@@ -348717,7 +348717,7 @@
   "edge": false,
   "trail_stop": 1335.35,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "SOLUSD-15m-1796480100000",
@@ -348853,7 +348853,7 @@
   "edge": false,
   "trail_stop": 56.36,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "XRPUSD-5m-1796481600000",
@@ -348989,7 +348989,7 @@
   "edge": false,
   "trail_stop": 0.7269,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "XRPUSD-15m-1796481000000",
@@ -349125,7 +349125,7 @@
   "edge": false,
   "trail_stop": 0.7269,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1796482800000",
@@ -349261,7 +349261,7 @@
   "edge": false,
   "trail_stop": 1305.9,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "SOLUSD-5m-1796482800000",
@@ -349345,7 +349345,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.5402887896239628,
@@ -349397,7 +349397,10 @@
   "edge": false,
   "trail_stop": 55.08,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-05T17:48+01:00"
  },
  {
   "id": "BTCUSD-5m-1796483400000",
@@ -349479,7 +349482,7 @@
    2.0
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 481.994662949125,
@@ -349531,6 +349534,9 @@
   "edge": false,
   "trail_stop": 43162.272,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-05T17:48+01:00"
  }
 ]
