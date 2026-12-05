@@ -351030,7 +351030,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 7.361203665734857,
@@ -351082,7 +351082,10 @@
   "edge": false,
   "trail_stop": 1327.35,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-06T00:58+01:00"
  },
  {
   "id": "BTCUSD-5m-1796512800000",
@@ -351168,7 +351171,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 247.75167685431504,
@@ -351220,7 +351223,10 @@
   "edge": false,
   "trail_stop": 42963.488,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-06T00:58+01:00"
  },
  {
   "id": "ETHUSD-15m-1796512500000",
