@@ -345932,7 +345932,7 @@
   "edge": false,
   "trail_stop": 1438.524,
   "tp1_hit": false,
-  "bars_open": 32
+  "bars_open": 33
  },
  {
   "id": "SOLUSD-15m-1796436900000",
@@ -346068,7 +346068,7 @@
   "edge": false,
   "trail_stop": 58.1704,
   "tp1_hit": false,
-  "bars_open": 32
+  "bars_open": 33
  },
  {
   "id": "XRPUSD-15m-1796437800000",
@@ -346474,9 +346474,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 45606.239,
-  "tp1_hit": false,
-  "bars_open": 30
+  "trail_stop": 44018.02,
+  "tp1_hit": true,
+  "bars_open": 31
  },
  {
   "id": "ETHUSD-5m-1796440200000",
@@ -346703,7 +346703,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "Harmonic XABCD: Gartley/Bat/Butterfly/Crab/Shark (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 382.7493733316289,
@@ -346752,7 +346752,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 43359.244,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-05T11:48+01:00"
  },
  {
   "id": "ETHUSD-5m-1796466600000",
@@ -346839,7 +346844,7 @@
    "Keltner volatility breakout",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 8.99930156670098,
@@ -346888,7 +346893,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1394.209,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-05T11:48+01:00"
  },
  {
   "id": "SOLUSD-5m-1796466600000",
@@ -346974,7 +346984,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.38921354087383875,
@@ -347023,7 +347033,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 56.50382,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-05T11:48+01:00"
  },
  {
   "id": "XRPUSD-5m-1796466600000",
@@ -347111,7 +347126,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "AB=CD (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.005560472231862393,
@@ -347147,6 +347162,148 @@
     "st": -1,
     "dh": 0.7634,
     "dl": 0.7466,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.748141,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-05T11:48+01:00"
+ },
+ {
+  "id": "BTCUSD-5m-1796467200000",
+  "logged": "2026-12-05T11:48+01:00",
+  "bar_t": 1796467200000,
+  "bar_time": "Sat 05 Dec 11:40",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -51,
+  "entry": 44409.0,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 45179.877,
+  "tp": [
+   43638.123,
+   42867.245,
+   42096.368
+  ],
+  "inv": 44945.12,
+  "votes": [
+   -1,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   2.0,
+   0.86,
+   2.0,
+   0.0,
+   0.96,
+   2.0,
+   1.86,
+   1.85,
+   1.97,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   2.0,
+   0.1,
+   0.0,
+   1.67,
+   0.72,
+   2.0,
+   0.0,
+   0.0,
+   0.1,
+   0.2,
+   0.35,
+   1.88,
+   1.7,
+   0.42,
+   2.0
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter",
+   "Turtle 20-bar breakout",
+   "London breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 513.9181841481901,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 78,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 46001.89162812,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 45219.99,
+    "dl": 42021.81,
     "brk": -1,
     "sqz": "off",
     "mom": -1,
