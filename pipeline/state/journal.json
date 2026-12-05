@@ -345932,7 +345932,7 @@
   "edge": false,
   "trail_stop": 1353.1313280752577,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 47
  },
  {
   "id": "SOLUSD-15m-1796436900000",
@@ -346016,7 +346016,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 1.3869347777130128,
@@ -346068,7 +346068,10 @@
   "edge": false,
   "trail_stop": 56.09,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-05T15:18+01:00"
  },
  {
   "id": "XRPUSD-15m-1796437800000",
@@ -347742,7 +347745,7 @@
   "edge": false,
   "trail_stop": 43385.894123017126,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 38
  },
  {
   "id": "BTCUSD-15m-1796467500000",
@@ -347883,7 +347886,7 @@
   "edge": false,
   "trail_stop": 44035.27413428068,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "XRPUSD-5m-1796469000000",
@@ -348158,7 +348161,7 @@
   "edge": false,
   "trail_stop": 0.7411,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "SOLUSD-5m-1796471400000",
@@ -348431,7 +348434,7 @@
   "edge": false,
   "trail_stop": 1323.347,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-5m-1796478600000",
@@ -348513,7 +348516,7 @@
    1.39
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.6532489995671896,
@@ -348565,6 +348568,9 @@
   "edge": false,
   "trail_stop": 55.77987,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-05T15:18+01:00"
  }
 ]
