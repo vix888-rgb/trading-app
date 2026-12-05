@@ -347838,7 +347838,7 @@
    "TSMOM multi-lookback trend",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 800.6010335701678,
@@ -347892,7 +347892,10 @@
   "edge": false,
   "trail_stop": 44035.27413428068,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 25,
+  "R": 0.07,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-05T18:38+01:00"
  },
  {
   "id": "XRPUSD-5m-1796469000000",
@@ -348665,7 +348668,7 @@
    1.0
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 27.070093765164263,
@@ -348717,7 +348720,10 @@
   "edge": false,
   "trail_stop": 1335.35,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 11,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-05T18:38+01:00"
  },
  {
   "id": "SOLUSD-15m-1796480100000",
@@ -348801,7 +348807,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.9701314455766095,
@@ -348853,7 +348859,10 @@
   "edge": false,
   "trail_stop": 56.36,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 11,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-05T18:38+01:00"
  },
  {
   "id": "XRPUSD-5m-1796481600000",
@@ -349630,7 +349639,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.010480134751401084,
@@ -349682,6 +349691,9 @@
   "edge": false,
   "trail_stop": 0.73832,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 0,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-05T18:38+01:00"
  }
 ]
