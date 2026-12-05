@@ -350331,7 +350331,7 @@
    "TSMOM multi-lookback trend",
    "AB=CD (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 723.074788796535,
@@ -350383,7 +350383,10 @@
   "edge": false,
   "trail_stop": 44005.762,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 9,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-05T23:18+01:00"
  },
  {
   "id": "ETHUSD-15m-1796499900000",
@@ -350653,6 +350656,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1403.589,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
