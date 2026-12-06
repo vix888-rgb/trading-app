@@ -39,6 +39,7 @@ svg text{fill:var(--tx2);font-size:12px}
 tr.fresh td{background:rgba(245,197,66,.16)}
 .newmark{display:inline-block;margin-right:4px;padding:1px 6px;border-radius:99px;background:rgba(245,197,66,.28);color:var(--yl);font-size:11px;font-weight:700;letter-spacing:.03em}
 body.tlview main>*:not(#tlCard){display:none}body.tlview #sym,body.tlview #tfs,body.tlview #analyze{display:none}
+body.h1view main>*:not(#h1Card){display:none}body.h1view #sym,body.h1view #tfs,body.h1view #analyze{display:none}
 .tlsig{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:rgba(127,127,127,.04)}.tlsig.sk{opacity:.55}
 .tlhd{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}.tlhd b{font-size:15px}
 .tlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px 10px}.tlg div{font-size:12px;color:var(--tx2)}.tlg b{display:block;font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
@@ -52,7 +53,7 @@ body.tlview main>*:not(#tlCard){display:none}body.tlview #sym,body.tlview #tfs,b
 #tlTitle{min-width:0}#tlTest{margin:6px 0 0}
 .tlh3{font-size:14px;margin:14px 0 8px}
 .tlnote{font-size:12px;color:var(--warn);margin:6px 0 0}
-@media(max-width:420px){#tlCard{padding:12px}#tlCard h2{font-size:15px;line-height:1.3}#tlCard .tlg{grid-template-columns:1fr 1fr}#tlCard .tlsig{padding:8px 10px}}
+@media(max-width:420px){#tlCard,#h1Card{padding:12px}#tlCard h2,#h1Card h2{font-size:15px;line-height:1.3}#tlCard .tlg,#h1Card .tlg{grid-template-columns:1fr 1fr}#tlCard .tlsig,#h1Card .tlsig{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -63,6 +64,7 @@ body.tlview main>*:not(#tlCard){display:none}body.tlview #sym,body.tlview #tfs,b
   <button id="refresh" title="Reload latest snapshot and live crypto price">Refresh</button>
   <button id="analyze" type="button">Analyze chart</button>
   <button id="tlbtn" type="button" title="Trendline break. Phone alerts for gold only">TL break</button>
+  <button id="h1btn" type="button" title="1H trend, gold only, with phone alerts">1H Trend</button>
   <label class="muted"><input type="checkbox" id="auto"> auto 60s</label>
 </header>
 <main>
@@ -82,6 +84,18 @@ body.tlview main>*:not(#tlCard){display:none}body.tlview #sym,body.tlview #tfs,b
     <p class="muted" id="tlRule"></p>
     <p class="muted" id="tlFootGold">Signals are statistical, not guarantees. Phone alerts are gold only and use the same notification topic as the main alerts. They do not change the main signals, the main alert list, or weights. Lot 0.02 = $0.20 per pip; results include a $0.30 spread. Times are Europe/Belgrade. Entry is the next candle open after the signal candle closes (shown with ≈ when that candle has not opened yet).</p>
     <p class="muted" id="tlFootOther" hidden>Display only. No phone alert. SL, TP and R use the same bar rules as gold. Lot size is not shown, because contract sizing differs. Times are Europe/Belgrade.</p>
+  </div>
+  <div class="card" id="h1Card" style="display:none">
+    <div class="row" style="justify-content:space-between"><h2 id="h1Title" style="margin:0">1H Trend (Ari)</h2><button id="h1Close" type="button">Back</button></div>
+    <div class="row" style="margin:8px 0"><span class="pill n" id="h1Filt">Filtri</span><span class="muted" id="h1Meta"></span></div>
+    <div id="h1Filter" class="muted" style="margin-bottom:8px"></div>
+    <div id="h1Levels" class="muted" style="margin-bottom:8px"></div>
+    <h2 class="tlh3">Tregtia e hapur</h2>
+    <div id="h1Open"></div>
+    <h2 class="tlh3">Tregtitë e kaluara</h2>
+    <div id="h1List"></div>
+    <p class="muted" id="h1Bt"></p>
+    <p class="muted">Vetëm ari (XAUUSD). Njoftimet vijnë në të njëjtin kanal si sinjalet e tjera dhe nuk ndryshojnë sinjalet kryesore apo peshat. 0.01 lot: 1 pip = $0.10, rreziku në $ është distanca e stopit. Kohët janë Europe/Belgrade. Hyrja është hapja e qiriut 1H pasues.</p>
   </div>
   <div class="note"><b>Not financial advice.</b> Signals are statistical opinions, not guarantees. Backtests show little to no proven edge, so size small. <span id="gen" class="muted"></span> <span class="muted">Auto-refresh every 10 min.</span></div>
   <div class="card"><div class="grid four" id="metrics"></div><div id="filters" class="row" style="margin-top:8px"></div><div id="edge" style="margin-top:6px"></div><div id="live" class="muted" style="margin-top:8px"></div></div>
@@ -268,7 +282,7 @@ let freshSet=new Set(),loading=false;
 const SCAN_MEM="signal-desk-gated";
 function isFresh(sym,tf){return freshSet.has(sym+"|"+tf)}
 function rememberScan(d){let prev=null;try{prev=JSON.parse(sessionStorage.getItem(SCAN_MEM)||"null")}catch(e){}const now={};freshSet=new Set();for(const r of (d&&d.scan)||[]){if(!r||r.length<12||r[2]==null)continue;const k=r[0]+"|"+r[1];now[k]=r[11];if(prev&&Object.prototype.hasOwnProperty.call(prev,k)&&prev[k]!==r[11])freshSet.add(k)}try{sessionStorage.setItem(SCAN_MEM,JSON.stringify(now))}catch(e){}}
-async function load(){if(loading)return;loading=true;try{const r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(String(r.status));const next=await r.json();rememberScan(next);D=next;render();renderTL()}catch(e){if(!D){$("metrics").textContent="Could not load data.json"}}finally{loading=false}}
+async function load(){if(loading)return;loading=true;try{const r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(String(r.status));const next=await r.json();rememberScan(next);D=next;render();renderTL();renderH1()}catch(e){if(!D){$("metrics").textContent="Could not load data.json"}}finally{loading=false}}
 function initUI(){$("sym").innerHTML=PRI.map(s=>`<option value="${s}">${s}</option>`).join("");$("sym").onchange=e=>{S.sym=e.target.value;resetQuote();render();connectLive(S.sym);if(analysisOpen())analyze()};
  $("tfs").innerHTML=TFS.map(x=>`<button data-tf="${x}" class="${x===S.tf?"on":""}">${x}</button>`).join("");
  document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -314,11 +328,29 @@ function renderTL(){const c=$("tlCard");if(!c||c.style.display==="none")return;c
  $("tlRule").textContent="Rule: "+T.rule}
 function tlHash(){const base=tlTf==="5m"?"#tl5":"#tl";return tlSym&&tlSym!=="XAUUSD"?base+"?sym="+tlSym:base}
 function tlApplyHash(){const spec=tlParseHash();if(!spec)return false;tlTf=spec.tf;tlSym=spec.sym;return true}
-function tlOpen(on){if(on&&!tlApplyHash()&&tlTf!=="5m")tlTf="15m";$("tlCard").style.display=on?"":"none";document.body.classList.toggle("tlview",on);$("tlbtn").classList.toggle("on",on);if(on){renderTL();window.scrollTo(0,0)}if(history.replaceState)history.replaceState(null,"",on?tlHash():location.pathname+location.search)}
+function tlOpen(on){if(on){if(!tlApplyHash()&&tlTf!=="5m")tlTf="15m";document.body.classList.remove("h1view");$("h1Card").style.display="none";$("h1btn").classList.remove("on")}$("tlCard").style.display=on?"":"none";document.body.classList.toggle("tlview",on);$("tlbtn").classList.toggle("on",on);if(on){renderTL();window.scrollTo(0,0)}if(history.replaceState)history.replaceState(null,"",on?tlHash():location.pathname+location.search)}
 $("tlTabs").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.tltf)return;tlTf=b.dataset.tltf;if(history.replaceState)history.replaceState(null,"",tlHash());renderTL()};
 $("tlSyms").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.tlsym)return;tlSym=b.dataset.tlsym;if(history.replaceState)history.replaceState(null,"",tlHash());renderTL()};
 $("tlbtn").onclick=()=>{const open=$("tlCard").style.display==="none";if(open&&!tlParseHash()){tlTf="15m";tlSym="XAUUSD"}tlOpen(open)};$("tlClose").onclick=()=>tlOpen(false);
-if(tlParseHash())tlOpen(true);
+function h1Open(on){if(on){document.body.classList.remove("tlview");$("tlCard").style.display="none";$("tlbtn").classList.remove("on")}$("h1Card").style.display=on?"":"none";document.body.classList.toggle("h1view",on);$("h1btn").classList.toggle("on",on);if(on){renderH1();window.scrollTo(0,0)}if(history.replaceState)history.replaceState(null,"",on?"#h1":location.pathname+location.search)}
+function h1Row(r){const res=r.R==null?"–":`${r.R>0?"+":""}${r.R.toFixed(2)}R`+(r.usd==null?"":` · ${r.usd>=0?"+":"−"}$${Math.abs(r.usd).toFixed(0)}`);
+ return `<div class="tlsig"><div class="tlhd">${pill("BUY","b")}<b>${esc(r.t||"")}</b>${pill(r.why==="stop"?"SL":"Dalje","n")}</div><div class="tlg"><div>Hyrje<b>${fp(r.entry,2)}</b></div><div>SL<b>${fp(r.sl,2)}</b></div><div>Dalje<b>${fp(r.exit,2)}</b></div><div>Rreziku<b>$${Number(r.riskUsd).toFixed(0)} · ${Number(r.pips).toFixed(0)} pips</b></div><div>Rezultati<b>${res}</b></div></div></div>`}
+function renderH1(){const c=$("h1Card");if(!c||c.style.display==="none")return;const T=D&&D.h1trend;if(!T){$("h1Meta").textContent="";$("h1Filter").textContent="";$("h1Levels").textContent="";$("h1Open").innerHTML='<p class="muted">Nuk ka të dhëna ende. Shfaqet pas skanimit tjetër.</p>';$("h1List").innerHTML="";$("h1Bt").textContent="";$("h1Filt").textContent="Filtri";return}
+ const f=T.filter||{},on=!!f.on; $("h1Filt").textContent=on?"Filtri ON":"Filtri OFF"; $("h1Filt").className="pill "+(on?"b":"s");
+ $("h1Meta").textContent=(T.asof?T.asof+" · ":"")+(T.updated?"përditësuar "+T.updated:"");
+ const dist=(x,d)=>x==null?"—":fp(x,2)+(d==null?"":" · distanca "+(d>0?"+":"")+fp(d,2));
+ $("h1Filter").innerHTML=`Dita e mbyllur <b>${dist(f.close,null)}</b><br>EMA50 <b>${dist(f.ema50,f.dist50)}</b><br>EMA200 <b>${f.ema200==null?"— ("+(f.days||0)+"/"+ (f.need||200)+" ditë)":dist(f.ema200,f.dist200)}</b>`;
+ const L=T.levels||{};
+ $("h1Levels").innerHTML=`Maja 10 qirinj <b>${fp(L.high10,2)}</b> · fundi 15 qirinj <b>${fp(L.low15,2)}</b><br>Çmimi <b>${fp(L.last,2)}</b> · ATR(20) <b>${fp(L.atr,2)}</b>`;
+ const o=T.open; if(!o)$("h1Open").innerHTML='<p class="muted">Asnjë tregti e hapur.</p>';
+ else{const rr=o.rNow==null?"–":`${o.rNow>0?"+":""}${Number(o.rNow).toFixed(2)}R`;
+  $("h1Open").innerHTML=`<div class="tlsig"><div class="tlhd">${pill(o.status==="pending"?"Pret hapjen":"Hapur","w")}<b>${esc(o.t||"")}</b></div><div class="tlg"><div>Hyrje<b>${o.approx?"≈ ":""}${fp(o.entry,2)}</b></div><div>SL<b>${fp(o.sl,2)}</b></div><div>Dalja 15<b>${fp(o.exitLevel,2)}</b></div><div>R tani<b>${rr}</b></div><div>0.01 lot<b>$${Number(o.riskUsd||0).toFixed(0)} · ${Number(o.pips||0).toFixed(0)} pips</b></div></div></div>`}
+ const rows=T.trades||[]; $("h1List").innerHTML=rows.length?rows.map(h1Row).join(""):'<p class="muted">Asnjë tregti e mbyllur në këtë histori.</p>';
+ const b=T.bt||{}; $("h1Bt").textContent=b.n?`Backtest ${b.span}: ${b.n} tregti, ${b.win}% fitore, +${b.avgR}R, PF ${b.pf}.`:""}
+$("h1btn").onclick=()=>h1Open($("h1Card").style.display==="none");
+$("h1Close").onclick=()=>h1Open(false);
+if(location.hash==="#h1")h1Open(true);
+else if(tlParseHash())tlOpen(true);
 initUI();load();connectLive(S.sym);setInterval(paintLive,1000);setInterval(load,300000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{scope:"./"});
 </script>

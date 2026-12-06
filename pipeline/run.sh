@@ -9,3 +9,5 @@ python3 compact3.py
 python3 compact_pwa.py
 # Trendline page (gold, BTC, FX) and gold-only ntfy alerts. Never fails the scan.
 python3 tlbreak.py || echo "tl break skipped (display-only module failed)"
+# Gold 1H trend (own ntfy alerts). Never fails the scan.
+python3 h1trend.py || echo "h1 trend skipped"
