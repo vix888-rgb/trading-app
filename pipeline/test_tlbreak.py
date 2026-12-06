@@ -102,7 +102,7 @@ class TL(unittest.TestCase):
         root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
         html = open(os.path.join(root, "index.html")).read(); sw = open(os.path.join(root, "sw.js")).read()
         self.assertIn('#tl5', html); self.assertIn("backtest: 5m +0.13R/trade vs 15m +0.45R", html)
-        self.assertIn("signal-desk-v21", sw)
+        self.assertIn("signal-desk-v22", sw)
         self.assertIn("Setup i mundshëm", html)
         self.assertIn("Sinjalet e kaluara", html)
         self.assertIn("Asnjë setup aktiv tani", html)

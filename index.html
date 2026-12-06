@@ -95,7 +95,7 @@ body.h1view main>*:not(#h1Card){display:none}body.h1view #sym,body.h1view #tfs,b
     <h2 class="tlh3">Tregtitë e kaluara</h2>
     <div id="h1List"></div>
     <p class="muted" id="h1Bt"></p>
-    <p class="muted">Vetëm ari (XAUUSD). Njoftimet vijnë në të njëjtin kanal si sinjalet e tjera dhe nuk ndryshojnë sinjalet kryesore apo peshat. 0.01 lot: 1 pip = $0.10, rreziku në $ është distanca e stopit. Kohët janë Europe/Belgrade. Hyrja është hapja e qiriut 1H pasues.</p>
+    <p class="muted">Vetëm ari (XAUUSD), vetëm blerje. Njoftimet nuk ndryshojnë sinjalet kryesore apo peshat. Pas sinjalit vendoset një limit blerjeje (mbyllja − 0.3×ATR) për 12 orë. 0.01 lot: 1 pip = $0.10. Kohët janë Europe/Belgrade.</p>
   </div>
   <div class="note"><b>Not financial advice.</b> Signals are statistical opinions, not guarantees. Backtests show little to no proven edge, so size small. <span id="gen" class="muted"></span> <span class="muted">Auto-refresh every 10 min.</span></div>
   <div class="card"><div class="grid four" id="metrics"></div><div id="filters" class="row" style="margin-top:8px"></div><div id="edge" style="margin-top:6px"></div><div id="live" class="muted" style="margin-top:8px"></div></div>
@@ -339,12 +339,13 @@ function renderH1(){const c=$("h1Card");if(!c||c.style.display==="none")return;c
  const f=T.filter||{},on=!!f.on; $("h1Filt").textContent=on?"Filtri ON":"Filtri OFF"; $("h1Filt").className="pill "+(on?"b":"s");
  $("h1Meta").textContent=(T.asof?T.asof+" · ":"")+(T.updated?"përditësuar "+T.updated:"");
  const dist=(x,d)=>x==null?"—":fp(x,2)+(d==null?"":" · distanca "+(d>0?"+":"")+fp(d,2));
- $("h1Filter").innerHTML=`Dita e mbyllur <b>${dist(f.close,null)}</b><br>EMA50 <b>${dist(f.ema50,f.dist50)}</b><br>EMA200 <b>${f.ema200==null?"— ("+(f.days||0)+"/"+ (f.need||200)+" ditë)":dist(f.ema200,f.dist200)}</b>`;
+ $("h1Filter").innerHTML=`Dita e mbyllur <b>${dist(f.close,null)}</b><br>EMA50 <b>${dist(f.ema50,f.dist50)}</b><br>EMA200 <b>${f.ema200==null?"— ("+(f.days||0)+"/"+ (f.need||200)+" ditë)":dist(f.ema200,f.dist200)}</b><br>ADX(14) <b>${f.adx==null?"—":Number(f.adx).toFixed(1)}</b> · duhet &gt; ${f.adxMin||20}`;
  const L=T.levels||{};
  $("h1Levels").innerHTML=`Maja 10 qirinj <b>${fp(L.high10,2)}</b> · fundi 15 qirinj <b>${fp(L.low15,2)}</b><br>Çmimi <b>${fp(L.last,2)}</b> · ATR(20) <b>${fp(L.atr,2)}</b>`;
- const o=T.open; if(!o)$("h1Open").innerHTML='<p class="muted">Asnjë tregti e hapur.</p>';
+ const lim=T.order; if(lim){$("h1Open").innerHTML=`<div class="tlsig"><div class="tlhd">${pill("Limit","w")}<b>${esc(lim.t||"")}</b></div><div class="tlg"><div>Limit<b>${fp(lim.limit,2)}</b></div><div>SL<b>${fp(lim.sl,2)}</b></div><div>0.01 lot<b>$${Number(lim.riskUsd).toFixed(0)} · ${Number(lim.pips).toFixed(0)} pips</b></div><div>Afati<b>${lim.hours} orë</b></div></div></div>`}
+ else{const o=T.open; if(!o)$("h1Open").innerHTML='<p class="muted">Asnjë tregti e hapur.</p>';
  else{const rr=o.rNow==null?"–":`${o.rNow>0?"+":""}${Number(o.rNow).toFixed(2)}R`;
-  $("h1Open").innerHTML=`<div class="tlsig"><div class="tlhd">${pill(o.status==="pending"?"Pret hapjen":"Hapur","w")}<b>${esc(o.t||"")}</b></div><div class="tlg"><div>Hyrje<b>${o.approx?"≈ ":""}${fp(o.entry,2)}</b></div><div>SL<b>${fp(o.sl,2)}</b></div><div>Dalja 15<b>${fp(o.exitLevel,2)}</b></div><div>R tani<b>${rr}</b></div><div>0.01 lot<b>$${Number(o.riskUsd||0).toFixed(0)} · ${Number(o.pips||0).toFixed(0)} pips</b></div></div></div>`}
+  $("h1Open").innerHTML=`<div class="tlsig"><div class="tlhd">${pill(o.status==="exit"?"Pret daljen":"Hapur","w")}<b>${esc(o.t||"")}</b></div><div class="tlg"><div>Hyrje<b>${fp(o.entry,2)}</b></div><div>SL<b>${fp(o.sl,2)}</b></div><div>Dalja 15<b>${fp(o.exitLevel,2)}</b></div><div>R tani<b>${rr}</b></div><div>0.01 lot<b>$${Number(o.riskUsd||0).toFixed(0)} · ${Number(o.pips||0).toFixed(0)} pips</b></div></div></div>`}}
  const rows=T.trades||[]; $("h1List").innerHTML=rows.length?rows.map(h1Row).join(""):'<p class="muted">Asnjë tregti e mbyllur në këtë histori.</p>';
  const b=T.bt||{}; $("h1Bt").textContent=b.n?`Backtest ${b.span}: ${b.n} tregti, ${b.win}% fitore, +${b.avgR}R, PF ${b.pf}.`:""}
 $("h1btn").onclick=()=>h1Open($("h1Card").style.display==="none");

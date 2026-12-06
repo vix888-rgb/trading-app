@@ -46,74 +46,92 @@ class H1(unittest.TestCase):
         self.assertTrue(info["on"])
         self.assertGreater(info["dist50"], 0)
         self.assertGreater(info["dist200"], 0)
-        closed, pos, pending = H.replay(h, d)
-        self.assertTrue(closed or pos or pending)
+        self.assertGreater(info["adx"], 20)
+        closed, pos, order, _cancels = H.replay(h, d)
+        self.assertTrue(closed or pos or order)
         h2, d2, _ = self._pack(up=False)
-        self.assertFalse(H.filter_at(d2, int(h2.close_ms.iloc[30]))["on"])
-        c2, p2, pend2 = H.replay(h2, d2)
+        off = H.filter_at(d2, int(h2.close_ms.iloc[30]))
+        self.assertFalse(off["on"])
+        self.assertIsNotNone(off["adx"])
+        c2, p2, o2, _ = H.replay(h2, d2)
         self.assertEqual(c2, [])
         self.assertIsNone(p2)
-        self.assertIsNone(pend2)
+        self.assertIsNone(o2)
+        self.assertTrue(H.risk_too_wide(60))
+        self.assertFalse(H.risk_too_wide(10))
 
-    def test_entry_stop_and_no_lookahead(self):
+    def test_limit_fill_stop_anchor_and_no_lookahead(self):
         h, d, raw = self._pack()
-        closed, pos, pending = H.replay(h, d)
-        self.assertIsNone(pending)
+        atr = float(h.atr.values[30])
+        close = float(h.c.values[30])
+        limit, sl, risk = H.limit_prices(close, atr)
+        raw.loc[31, "o"] = close
+        raw.loc[31, "h"] = close + 0.2
+        raw.loc[31, "l"] = limit - 0.01
+        raw.loc[31, "c"] = close
+        h = H.prepare_h1(raw)
+        closed, pos, order, cancels = H.replay(h, d)
+        self.assertIsNone(order)
+        self.assertEqual(cancels, [])
         self.assertIsNotNone(pos)
         self.assertEqual(pos["signal_i"], 30)
         self.assertEqual(pos["j"], 31)
-        self.assertAlmostEqual(pos["entry"], 1100.6)
-        self.assertAlmostEqual(pos["sl"], pos["entry"] - H.SL_ATR * pos["atr"])
-        self.assertAlmostEqual(pos["risk"] / H.PIP, pos["risk"] / 0.10)
-        self.assertAlmostEqual(H.money(pos["risk"])["riskUsd"], pos["risk"])
-        # A later breakout must not appear in a prefix that ends before it.
-        raw2 = raw.copy()
-        if len(raw2) > 40:
-            raw2 = with_breakout(raw2, i=40, close=1102.0, nxt_open=1102.0)
-        full_h = H.prepare_h1(raw2)
-        early = H.replay(full_h.iloc[:36].reset_index(drop=True), d)
-        self.assertTrue(early[1] is None or early[1]["signal_i"] < 36)
-        self.assertFalse(any(tr["signal_i"] >= 36 for tr in early[0]))
-        again = H.replay(H.prepare_h1(raw.iloc[:len(raw)].reset_index(drop=True)), d)
-        self.assertEqual(again[1]["signal_i"], pos["signal_i"])
-        self.assertEqual(again[1]["entry"], pos["entry"])
+        self.assertAlmostEqual(pos["entry"], limit)
+        self.assertAlmostEqual(pos["sl"], close - H.SL_ATR * atr)
+        self.assertAlmostEqual(pos["risk"], risk)
+        self.assertLess(pos["risk"], 50)
+        # A breakout that does not exist yet cannot be in a shorter prefix.
+        early = H.replay(h.iloc[:30].reset_index(drop=True), d)
+        self.assertFalse(any(tr["signal_i"] >= 30 for tr in early[0]))
+        self.assertTrue(early[1] is None or early[1]["signal_i"] < 30)
+        self.assertTrue(early[2] is None or early[2]["i"] < 30)
 
-    def test_stop_channel_session_and_one_position(self):
+    def test_cancel_expire_channel_and_one_position(self):
         h, d, raw = self._pack()
-        # Stop on the entry bar: low through the stop, no channel exit.
-        raw_s = raw.copy()
-        raw_s.loc[31, "l"] = 1000.0
-        closed, pos, _ = H.replay(H.prepare_h1(raw_s), d)
-        self.assertEqual(len(closed), 1)
+        atr = float(h.atr.values[30])
+        close = float(h.c.values[30])
+        limit, sl, _risk = H.limit_prices(close, atr)
+        # Gap through the stop before a fill: the limit is cancelled.
+        raw_g = raw.copy()
+        raw_g.loc[31, "o"] = sl - 1
+        raw_g.loc[31, "l"] = sl - 1
+        raw_g.loc[31, "h"] = sl
+        raw_g.loc[31, "c"] = sl - 0.5
+        _c, pos, order, cancels = H.replay(H.prepare_h1(raw_g), d)
         self.assertIsNone(pos)
-        self.assertEqual(closed[0]["why"], "stop")
-        self.assertAlmostEqual(closed[0]["R"], -1.0)
-        self.assertAlmostEqual(closed[0]["exit"], closed[0]["sl"])
-        # Channel exit: close under the prior 15 lows, low stays above the stop.
+        self.assertIsNone(order)
+        self.assertEqual(cancels[0]["why"], "stop")
+        # Unfilled for 12 hours: expired, and the evening hour is still allowed to signal.
+        raw_e = raw.copy()
+        for j in range(31, len(raw_e)):
+            raw_e.loc[j, "l"] = close + 1
+            raw_e.loc[j, "h"] = close + 1.4
+            raw_e.loc[j, "o"] = close + 1.2
+            raw_e.loc[j, "c"] = close + 1.2
+        _c, pos, order, cancels = H.replay(H.prepare_h1(raw_e), d)
+        self.assertIsNone(pos)
+        self.assertTrue(any(c["why"] == "expired" for c in cancels))
+        # Channel exit fills on the next bar's open.
         raw_c = raw.copy()
+        raw_c.loc[31, "o"] = close
+        raw_c.loc[31, "h"] = close + 0.2
+        raw_c.loc[31, "l"] = limit - 0.01
+        raw_c.loc[31, "c"] = close
         raw_c.loc[46, "c"] = 1000.0
-        raw_c.loc[46, "l"] = 1100.5
-        raw_c.loc[46, "h"] = 1100.8
-        closed, pos, _ = H.replay(H.prepare_h1(raw_c), d)
+        raw_c.loc[46, "l"] = limit + 0.05
+        raw_c.loc[46, "h"] = close
+        raw_c.loc[47, "o"] = 1050.0
+        closed, pos, order, _ = H.replay(H.prepare_h1(raw_c), d)
         self.assertTrue(closed)
         self.assertEqual(closed[0]["why"], "channel")
-        self.assertAlmostEqual(closed[0]["exit"], 1000.0)
-        self.assertAlmostEqual(closed[0]["R"], (1000.0 - closed[0]["entry"]) / closed[0]["risk"])
-        # 19:00 close is skipped. 12:00 close is not.
-        raw_e = raw.copy()
-        late = hours_at(raw_e, 30, "2026-06-02 19:00")
-        c_late, p_late, pend_late = H.replay(H.prepare_h1(late), d)
-        self.assertEqual(c_late, [])
-        self.assertIsNone(p_late)
-        self.assertIsNone(pend_late)
-        self.assertTrue(H.session_blocked(19))
-        self.assertTrue(H.session_blocked(0))
-        self.assertFalse(H.session_blocked(18))
-        # Second breakout while the first trade is open does not add a position.
+        self.assertAlmostEqual(closed[0]["exit"], 1050.0)
+        self.assertEqual(closed[0]["exit_i"], 47)
+        # A second breakout while the limit/position is open does not stack.
         raw2 = with_breakout(raw, i=40, close=1102.0, nxt_open=1102.0)
-        closed, pos, pending = H.replay(H.prepare_h1(raw2), d)
-        self.assertEqual(closed, [])
-        self.assertEqual(pos["signal_i"], 30)
+        raw2.loc[31, "l"] = limit - 0.01
+        _c, pos, order, _ = H.replay(H.prepare_h1(raw2), d)
+        self.assertTrue(pos is None or pos["signal_i"] == 30)
+        self.assertTrue(order is None or order["i"] == 30)
 
     def test_gati_and_alert_seed(self):
         dly = daily()
@@ -153,13 +171,15 @@ class H1(unittest.TestCase):
         json.dump({"v": 1, "ids": []}, open(os.path.join(state2, "h1_alerts_sent.json"), "w"))
         sent = H.dispatch(panel2, state2, send_fn=box.append)
         kinds = {it["kind"] for it in sent}
-        self.assertIn("entry", kinds)
+        self.assertIn("signal", kinds)
+        self.assertIn("fill", kinds)
         self.assertIn("exit", kinds)
-        entry = next(it for it in sent if it["kind"] == "entry")
-        self.assertEqual(entry["priority"], "high")
-        self.assertIn("HYRJE", entry["body"])
-        self.assertIn("0.01 lot", entry["body"])
-        self.assertIn("XAUUSD", entry["body"])
+        sig = next(it for it in sent if it["kind"] == "signal")
+        self.assertEqual(sig["priority"], "high")
+        self.assertIn("SINJAL", sig["body"])
+        self.assertIn("limit blerjeje", sig["body"])
+        self.assertIn("0.01 lot", sig["body"])
+        self.assertNotIn("SHITJE", sig["body"])
         exit_ = next(it for it in sent if it["kind"] == "exit")
         self.assertIn("DALJE", exit_["body"])
         self.assertIn("R", exit_["body"])

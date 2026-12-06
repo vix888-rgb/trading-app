@@ -1,9 +1,9 @@
-"""Gold-only 1H trend (XAUUSD). Does not change the main signals or the desk weights.
+"""Gold-only 1H trend, C2 (XAUUSD). Does not change the main signals or the desk weights.
 
-Long only when the last completed daily close is above both EMA50 and EMA200.
-A completed 1H close above the prior 10-bar high buys the next 1H open.
-Stop is entry - 1.5×ATR(20). Exit when a completed 1H close is below the prior 15-bar low.
-No phone alert except this module's own ntfy messages, and only for XAUUSD.
+Long only when the last completed daily close is above EMA50 and EMA200 and daily ADX(14) > 20.
+A completed 1H close above the prior 10-bar high places a buy limit at that close minus 0.3×ATR(20),
+good for 12 hours. The stop stays at the signal close minus 1.5×ATR(20). Exit is the next 1H open
+after a close under the prior 15-bar low. Long only.
 """
 import os, sys, json, pickle, time
 import numpy as np, pandas as pd
@@ -21,15 +21,21 @@ LOT = 0.01
 USD_PER_DOLLAR = 1.0       # 0.01 lot: risk $ equals the stop distance in price
 N_HIGH, N_LOW, ATR_N = 10, 15, 20
 SL_ATR = 1.5
+LIMIT_ATR = 0.3
+VALID_BARS = 12          # buy limit lives 12 hours after the signal close
+ADX_N = 14
+ADX_MIN = 20.0
+MAX_RISK_USD = 50.0
 NEAR_ATR = 0.5
 SENT_NAME = "h1_alerts_sent.json"
 NAME = "1H Trend (Ari)"
-BT = {"n": 461, "win": 28.9, "avgR": 0.37, "pf": 1.54, "span": "6.7y of 5m gold", "note": "backtest, not a promise"}
-RULE = ("Long only when the last completed daily close is above EMA50 and EMA200. "
-        "Buy the next 1H open after a 1H close above the prior 10-bar high. "
-        "Stop 1.5×ATR(20) under the entry. No fixed target: exit when a 1H close is under the prior 15-bar low. "
-        "Skip signal bars that close 19:00–24:00 Europe/Belgrade. One position at a time. "
-        "Backtest 6.7y: 461 trades, 28.9% wins, +0.37R, PF 1.54.")
+BT = {"note": "C2 limit rule"}
+RULE = ("C2, long only. Daily close above EMA50 and EMA200, and daily ADX(14) above 20. "
+        "A 1H close above the prior 10-bar high places a buy limit at that close minus 0.3×ATR(20), "
+        "kept for 12 hours. Stop is the signal close minus 1.5×ATR(20). "
+        "The limit is cancelled if that stop is touched before a fill, or if 12 hours pass. "
+        "Exit the next 1H open after a close under the prior 15-bar low. One position at a time. "
+        "Skip the signal when the stop would risk more than $50 at 0.01 lot.")
 
 
 def wilder(x, n):
@@ -59,6 +65,42 @@ def atr20(h, l, c):
     pc = np.r_[c[0], c[:-1]]
     tr = np.maximum(h - l, np.maximum(np.abs(h - pc), np.abs(l - pc)))
     return wilder(tr, ATR_N)
+
+
+def adx_wilder(h, l, c, n=ADX_N):
+    """Wilder ADX aligned to the same bars. Needs about 2×n closes before it is finite."""
+    h = np.asarray(h, dtype=float)
+    l = np.asarray(l, dtype=float)
+    c = np.asarray(c, dtype=float)
+    out = np.full(len(c), np.nan)
+    if len(c) < n + 2:
+        return out
+    up = h[1:] - h[:-1]
+    dn = l[:-1] - l[1:]
+    plus = np.where((up > dn) & (up > 0), up, 0.0)
+    minus = np.where((dn > up) & (dn > 0), dn, 0.0)
+    tr = np.maximum(h[1:] - l[1:], np.maximum(np.abs(h[1:] - c[:-1]), np.abs(l[1:] - c[:-1])))
+    str_ = wilder(tr, n)
+    sp = wilder(plus, n)
+    sm = wilder(minus, n)
+    dx = np.full(len(tr), np.nan)
+    ok = np.isfinite(str_) & (str_ > 0)
+    dip = np.zeros(len(tr))
+    dim = np.zeros(len(tr))
+    dip[ok] = 100.0 * sp[ok] / str_[ok]
+    dim[ok] = 100.0 * sm[ok] / str_[ok]
+    den = dip + dim
+    both = ok & (den > 0)
+    dx[both] = 100.0 * np.abs(dip[both] - dim[both]) / den[both]
+    start = n - 1
+    i0 = start + n - 1
+    adx_s = np.full(len(tr), np.nan)
+    if i0 < len(dx) and np.isfinite(dx[start:i0 + 1]).all():
+        adx_s[i0] = dx[start:i0 + 1].mean()
+        for i in range(i0 + 1, len(dx)):
+            adx_s[i] = (adx_s[i - 1] * (n - 1) + dx[i]) / n
+    out[1:] = adx_s
+    return out
 
 
 def _bars(df):
@@ -92,6 +134,7 @@ def prepare_daily(df):
     d["end"] = end.astype("int64")
     d["ema50"] = ema(d.c.values, 50)
     d["ema200"] = ema(d.c.values, 200)
+    d["adx"] = adx_wilder(d.h.values, d.l.values, d.c.values)
     return d
 
 
@@ -103,14 +146,15 @@ def filter_at(daily, close_ms):
     if len(sub) == 0:
         return None
     row = sub.iloc[-1]
-    e50, e200, c = float(row.ema50), float(row.ema200), float(row.c)
-    ready = bool(np.isfinite(e50) and np.isfinite(e200))
+    e50, e200, adx, c = float(row.ema50), float(row.ema200), float(row.adx), float(row.c)
+    ready = bool(np.isfinite(e50) and np.isfinite(e200) and np.isfinite(adx))
     return {
-        "on": bool(ready and c > e50 and c > e200),
+        "on": bool(ready and c > e50 and c > e200 and adx > ADX_MIN),
         "ready": ready,
         "close": c,
         "ema50": e50 if np.isfinite(e50) else None,
         "ema200": e200 if np.isfinite(e200) else None,
+        "adx": adx if np.isfinite(adx) else None,
         "dist50": (c - e50) if np.isfinite(e50) else None,
         "dist200": (c - e200) if np.isfinite(e200) else None,
         "days": int(len(sub)),
@@ -118,56 +162,87 @@ def filter_at(daily, close_ms):
     }
 
 
-def session_blocked(hour):
-    """Signal bar closes 19:00–24:00 Belgrade. A 23:00 bar closes at 00:00."""
-    h = int(hour)
-    return h >= 19 or h == 0
+def limit_prices(close, atr):
+    """Buy limit and the stop anchored to the signal close. Risk is limit-to-stop."""
+    limit = float(close) - LIMIT_ATR * float(atr)
+    sl = float(close) - SL_ATR * float(atr)
+    return limit, sl, limit - sl
+
+
+def risk_too_wide(risk):
+    return float(risk) * USD_PER_DOLLAR > MAX_RISK_USD
+
+
+def _finish(tr, why, px, i, h):
+    r = (float(px) - tr["entry"]) / tr["risk"]
+    return {**tr, "exit": float(px), "exit_i": i, "exit_t": int(h.t.iloc[i]), "R": float(r), "why": why}
 
 
 def replay(h, daily):
-    """Causal trades. Returns (closed, position, pending)."""
+    """Causal C2 orders. Returns (closed, position, working_limit, cancelled)."""
     n = len(h)
     H, L, C, O = h.h.values, h.l.values, h.c.values, h.o.values
     A = h.atr.values
-    closed, pos, pending = [], None, None
+    closed, cancels = [], []
+    pos = order = None
     for i in range(n):
-        if pending is not None and pos is None:
-            entry = float(O[i])
-            risk = SL_ATR * float(pending["atr"])
-            sl = entry - risk
-            if risk > 0 and sl < entry:
-                pos = {
-                    "signal_i": pending["i"], "signal_t": pending["t"], "j": i,
-                    "entry_t": int(h.t.iloc[i]), "entry": entry, "sl": sl,
-                    "risk": risk, "atr": float(pending["atr"]), "high": pending["hh"],
-                    "exit_level": None,
-                }
-            pending = None
-        if pos is not None and i >= pos["j"]:
+        if pos is not None and pos.get("exit_signal_i") is not None and i == pos["exit_signal_i"] + 1:
+            closed.append(_finish(pos, "channel", float(O[i]), i, h))
+            pos = None
+        if order is not None and pos is None and i > order["i"]:
+            age = i - order["i"]
+            if age > VALID_BARS:
+                cancels.append({**order, "why": "expired", "exit_i": i - 1, "exit_t": int(h.t.iloc[i - 1])})
+                order = None
+            else:
+                op, lo = float(O[i]), float(L[i])
+                filled = None
+                if op <= order["sl"]:
+                    cancels.append({**order, "why": "stop", "exit_i": i, "exit_t": int(h.t.iloc[i])})
+                    order = None
+                elif op <= order["limit"]:
+                    filled = op
+                elif lo <= order["sl"]:
+                    filled = order["limit"]
+                elif lo <= order["limit"]:
+                    filled = order["limit"]
+                if filled is not None and order is not None:
+                    pos = {
+                        "signal_i": order["i"], "signal_t": order["t"], "j": i,
+                        "entry_t": int(h.t.iloc[i]), "entry": float(filled), "limit": order["limit"],
+                        "sl": order["sl"], "risk": order["risk"], "atr": order["atr"], "high": order["hh"],
+                        "exit_level": None, "exit_signal_i": None,
+                    }
+                    order = None
+                    if lo <= pos["sl"]:
+                        closed.append(_finish(pos, "stop", pos["sl"], i, h))
+                        pos = None
+            if order is not None and (i - order["i"]) >= VALID_BARS:
+                cancels.append({**order, "why": "expired", "exit_i": i, "exit_t": int(h.t.iloc[i])})
+                order = None
+        if pos is not None and i >= pos["j"] and pos.get("exit_signal_i") is None:
             if i >= N_LOW:
                 pos["exit_level"] = float(L[i - N_LOW:i].min())
-            exited = None
-            if L[i] <= pos["sl"]:
-                exited = ("stop", float(pos["sl"]), -1.0)
-            elif pos["exit_level"] is not None and C[i] < pos["exit_level"]:
-                exited = ("channel", float(C[i]), (float(C[i]) - pos["entry"]) / pos["risk"])
-            if exited:
-                why, px, r = exited
-                closed.append({**pos, "exit": px, "exit_i": i, "exit_t": int(h.t.iloc[i]), "R": float(r), "why": why})
+            if i > pos["j"] and L[i] <= pos["sl"]:
+                closed.append(_finish(pos, "stop", pos["sl"], i, h))
                 pos = None
-        if pos is None and pending is None and i >= max(N_HIGH, ATR_N):
+            elif pos is not None and pos["exit_level"] is not None and i > pos["j"] and C[i] < pos["exit_level"]:
+                pos["exit_signal_i"] = i
+        if pos is None and order is None and i >= max(N_HIGH, ATR_N):
             if not (np.isfinite(A[i]) and A[i] > 0):
                 continue
             hh = float(H[i - N_HIGH:i].max())
             if C[i] <= hh:
                 continue
-            if session_blocked(h.ch.iloc[i]):
-                continue
             info = filter_at(daily, int(h.close_ms.iloc[i]))
             if not info or not info["on"]:
                 continue
-            pending = {"i": i, "t": int(h.t.iloc[i]), "atr": float(A[i]), "hh": hh}
-    return closed, pos, pending
+            limit, sl, risk = limit_prices(float(C[i]), float(A[i]))
+            if risk <= 0 or risk_too_wide(risk):
+                continue
+            order = {"i": i, "t": int(h.t.iloc[i]), "atr": float(A[i]), "hh": hh,
+                     "limit": limit, "sl": sl, "risk": risk, "close": float(C[i])}
+    return closed, pos, order, cancels
 
 
 def levels(h):
@@ -186,9 +261,9 @@ def levels(h):
     return {"high10": high10, "low15": low15, "atr": atr, "last": float(h.c.values[i]), "high_t": owner, "i": i}
 
 
-def gati_setup(h, daily, pos, pending):
-    """Filter on, flat, and the last close is within 0.5×ATR under the 10-bar high."""
-    if pos is not None or pending is not None or len(h) < max(N_HIGH, ATR_N):
+def gati_setup(h, daily, pos, order):
+    """Filter on, flat, no working limit, and the last close is within 0.5×ATR under the 10-bar high."""
+    if pos is not None or order is not None or len(h) < max(N_HIGH, ATR_N):
         return None
     lv = levels(h)
     if not lv or lv["high10"] is None or not lv["atr"] or lv["atr"] <= 0 or lv["high_t"] is None:
@@ -233,29 +308,46 @@ def public_trade(tr):
     return o
 
 
-def public_open(pos, pending, h):
-    if pos is None and pending is None:
+def public_order(order):
+    if order is None:
+        return None
+    m = money(order["risk"])
+    return {
+        "status": "limit", "side": "BUY", "limit": round(order["limit"], 2), "sl": round(order["sl"], 2),
+        "t": fmt_t(order["t"] + 3_600_000), "signal_t": order["t"],
+        "riskUsd": m["riskUsd"], "pips": m["pips"], "lot": LOT, "hours": VALID_BARS,
+    }
+
+
+def public_cancel(order):
+    o = public_order(order)
+    o["status"] = order.get("why") or "expired"
+    o["x"] = fmt_t(order["exit_t"] + 3_600_000) if order.get("exit_t") else None
+    return o
+
+
+def public_open(pos, h):
+    if pos is None:
         return None
     lv = levels(h)
     last = float(h.c.values[-1])
-    if pos is not None:
+    if pos.get("exit_signal_i") is not None:
+        r = None
+        status = "exit"
+    else:
         r = (last - pos["entry"]) / pos["risk"]
-        o = public_trade({**pos, "R": r, "why": "open"})
-        o["status"] = "open"
-        o["rNow"] = round(r, 2)
-        o["last"] = round(last, 2)
-        if lv and lv["low15"] is not None:
-            o["exitLevel"] = round(lv["low15"], 2)
-        return o
-    m = money(SL_ATR * pending["atr"])
-    return {
-        "status": "pending", "side": "BUY", "approx": True,
-        "entry": round(float(h.c.values[pending["i"]]), 2), "sl": None,
-        "t": fmt_t(pending["t"] + 3_600_000), "signal_t": pending["t"],
-        "riskUsd": m["riskUsd"], "pips": m["pips"], "lot": LOT,
-        "exitLevel": round(lv["low15"], 2) if lv and lv["low15"] is not None else None,
-        "last": round(last, 2), "rNow": None,
-    }
+        status = "open"
+    o = public_trade({**pos, "R": 0.0 if r is None else r, "why": status})
+    o["status"] = status
+    o["limit"] = round(pos["limit"], 2)
+    o["rNow"] = None if r is None else round(r, 2)
+    o["last"] = round(last, 2)
+    if lv and lv["low15"] is not None:
+        o["exitLevel"] = round(lv["low15"], 2)
+    if r is None:
+        o.pop("R", None)
+        o.pop("usd", None)
+    return o
 
 
 def round_filter(info, days_all):
@@ -266,8 +358,9 @@ def round_filter(info, days_all):
     return {
         "on": bool(info["on"]), "ready": bool(info["ready"]),
         "close": r(info.get("close")), "ema50": r(info.get("ema50")), "ema200": r(info.get("ema200")),
+        "adx": None if info.get("adx") is None or not np.isfinite(info.get("adx")) else round(float(info["adx"]), 1),
         "dist50": r(info.get("dist50")), "dist200": r(info.get("dist200")),
-        "days": int(info.get("days") or 0), "need": 200,
+        "days": int(info.get("days") or 0), "need": 200, "adxMin": ADX_MIN,
     }
 
 
@@ -276,10 +369,10 @@ def analyze(h1, daily, now_ms=None):
     d = prepare_daily(daily) if daily is not None and len(daily) else None
     if len(h) < max(N_HIGH, ATR_N) + 1:
         raise ValueError(f"only {len(h)} closed 1h bars")
-    closed, pos, pending = replay(h, d)
+    closed, pos, order, cancels = replay(h, d)
     info = filter_at(d, int(h.close_ms.iloc[-1])) if d is not None else None
     lv = levels(h)
-    g = gati_setup(h, d, pos, pending)
+    g = gati_setup(h, d, pos, order)
     now_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
     trades = [public_trade(tr) for tr in closed][::-1][:30]
     return {
@@ -293,17 +386,19 @@ def analyze(h1, daily, now_ms=None):
             "last": None if not lv else round(lv["last"], 2),
             "high_t": None if not lv else lv["high_t"],
         },
-        "open": public_open(pos, pending, h),
+        "order": public_order(order),
+        "open": public_open(pos, h),
+        "cancels": [public_cancel(c) for c in cancels][::-1][:10],
         "trades": trades,
         "asof": fmt_t(int(h.t.iloc[-1]) + 3_600_000),
         "updated": datetime.fromtimestamp(now_ms / 1000, TZ).strftime("%H:%M"),
         "n": len(closed),
-        "_replay": (closed, pos, pending, g),
+        "_replay": (closed, pos, order, cancels, g),
     }
 
 
 def alert_items(panel):
-    closed, pos, pending, g = panel["_replay"]
+    closed, pos, order, cancels, g = panel["_replay"]
     items = []
     seen = set()
     def add(item):
@@ -312,21 +407,42 @@ def alert_items(panel):
         seen.add(item["id"])
         items.append(item)
     for tr in closed:
-        add(_entry_item(tr))
+        add(_signal_item(tr))
+        add(_fill_item(tr))
         add(_exit_item(tr))
+    for cxl in cancels:
+        add(_signal_item(cxl))
+        add(_cancel_item(cxl))
+    if order is not None:
+        add(_signal_item(order))
     if pos is not None:
-        add(_entry_item(pos))
+        add(_signal_item(pos))
+        add(_fill_item(pos))
     if g is not None:
         add(_gati_item(g))
     return items
 
 
-def _entry_item(tr):
-    m = money(tr["risk"])
-    body = (f"1H Trend HYRJE BUY XAUUSD @ {tr['entry']:.2f}, SL {tr['sl']:.2f}, "
-            f"rreziku ${m['riskUsd']:.0f} ({m['pips']:.0f} pips) në 0.01 lot.")
-    return {"id": f"entry|{int(tr['signal_t'])}", "kind": "entry", "priority": "high",
-            "title": "1H Trend HYRJE BUY XAUUSD", "body": body}
+def _signal_item(order):
+    m = money(order["risk"])
+    sig_t = int(order["signal_t"] if "signal_t" in order else order["t"])
+    body = (f"1H Trend SINJAL XAUUSD — limit blerjeje {order['limit']:.2f}, SL {order['sl']:.2f}, "
+            f"rreziku ${m['riskUsd']:.0f} ({m['pips']:.0f} pips) në 0.01 lot. Vlen 12 orë.")
+    return {"id": f"signal|{sig_t}", "kind": "signal", "priority": "high",
+            "title": "1H Trend SINJAL XAUUSD", "body": body}
+
+
+def _fill_item(tr):
+    body = f"1H Trend PLOTËSUAR XAUUSD @ {tr['entry']:.2f}, SL {tr['sl']:.2f}."
+    return {"id": f"fill|{int(tr['signal_t'])}", "kind": "fill", "priority": "default",
+            "title": "1H Trend PLOTËSUAR XAUUSD", "body": body}
+
+
+def _cancel_item(order):
+    why = "u prek stopi para plotësimit" if order.get("why") == "stop" else "skadoi pa u plotësuar"
+    body = f"1H Trend ANULUAR XAUUSD — limiti {order['limit']:.2f} {why}."
+    return {"id": f"cancel|{int(order['t'])}", "kind": "cancel", "priority": "default",
+            "title": "1H Trend ANULUAR XAUUSD", "body": body}
 
 
 def _exit_item(tr):
