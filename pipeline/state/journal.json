@@ -356278,7 +356278,7 @@
   "edge": false,
   "trail_stop": 1466.7191019450618,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "SOLUSD-5m-1796613600000",
@@ -356362,7 +356362,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.3288355988972003,
@@ -356414,7 +356414,10 @@
   "edge": false,
   "trail_stop": 61.42,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 28,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-07T06:56+01:00"
  },
  {
   "id": "BTCUSD-4h-1796601600000",
@@ -357051,7 +357054,7 @@
    "TSMOM multi-lookback trend",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0026484664929902067,
@@ -357103,6 +357106,9 @@
   "edge": false,
   "trail_stop": 0.7805,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-07T06:56+01:00"
  }
 ]
