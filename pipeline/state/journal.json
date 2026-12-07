@@ -343953,7 +343953,7 @@
    "Wyckoff spring / upthrust",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005731292120348002,
@@ -344010,7 +344010,10 @@
   "edge": false,
   "trail_stop": 0.92226,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-07T01:56+01:00"
  },
  {
   "id": "SOLUSD-5m-1796420400000",
@@ -352772,7 +352775,7 @@
   "edge": false,
   "trail_stop": 3804.487,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "USDCHF-5m-1796601600000",
@@ -353132,7 +353135,7 @@
    1.0
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.05051654530352099,
@@ -353184,7 +353187,10 @@
   "edge": false,
   "trail_stop": 160.645,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-07T01:56+01:00"
  },
  {
   "id": "USDCHF-5m-1796603400000",
@@ -353318,6 +353324,140 @@
   "edge": false,
   "trail_stop": 0.85199,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "USDJPY-5m-1796604600000",
+  "logged": "2026-12-07T01:56+01:00",
+  "bar_t": 1796604600000,
+  "bar_time": "Mon 07 Dec 01:50",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 62,
+  "entry": 160.761,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 160.678,
+  "tp": [
+   160.844,
+   160.927,
+   161.01
+  ],
+  "inv": 160.652,
+  "votes": [
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.54,
+   1.42,
+   0.09,
+   0.52,
+   1.0,
+   1.0,
+   1.12,
+   1.12,
+   1.15,
+   0.48,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.94,
+   1.5,
+   1.0,
+   0.68,
+   0.23,
+   0.1,
+   0.15,
+   0.35,
+   0.88,
+   0.7,
+   0.38,
+   1.0
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.055390419819780184,
+  "filters": {
+   "carry": 2.66,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 64,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 160.73804466,
+    "side200": 1,
+    "stack": 0,
+    "st": 1,
+    "dh": 160.80799866,
+    "dl": 160.63900757,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
