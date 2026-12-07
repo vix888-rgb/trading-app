@@ -46755,7 +46755,7 @@
   "edge": false,
   "trail_stop": 0.8776587136245905,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 29
  },
  {
   "id": "XRPUSD-1h-1794096000000",
@@ -106835,7 +106835,7 @@
   "edge": false,
   "trail_stop": 1630.1307256619134,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 24
  },
  {
   "id": "SOLUSD-1d-1794441600000",
@@ -106971,7 +106971,7 @@
   "edge": false,
   "trail_stop": 69.47820839646539,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 24
  },
  {
   "id": "USDCHF-5m-1794529800000",
@@ -340651,9 +340651,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3752.468866412237,
+  "trail_stop": 3758.003556412237,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 33
  },
  {
   "id": "XRPUSD-5m-1796395200000",
@@ -343260,7 +343260,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.847223911707587,
@@ -343310,9 +343310,12 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3795.9692443531694,
+  "trail_stop": 3797.8420843531694,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 6.02,
+  "exit": "time exit",
+  "closed_at": "2026-12-07T01:06+01:00"
  },
  {
   "id": "BTCUSD-5m-1796412000000",
@@ -344007,7 +344010,7 @@
   "edge": false,
   "trail_stop": 0.92226,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "SOLUSD-5m-1796420400000",
@@ -344834,9 +344837,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 160.641,
-  "tp1_hit": false,
-  "bars_open": 0
+  "trail_stop": 160.706,
+  "tp1_hit": true,
+  "bars_open": 1
  },
  {
   "id": "BTCUSD-5m-1796429400000",
@@ -352486,9 +352489,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1445.555,
-  "tp1_hit": false,
-  "bars_open": 9
+  "trail_stop": 1437.1,
+  "tp1_hit": true,
+  "bars_open": 11
  },
  {
   "id": "XRPUSD-5m-1796598300000",
@@ -352622,6 +352625,277 @@
   "edge": false,
   "trail_stop": 0.773719,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 11
+ },
+ {
+  "id": "XAUUSD-5m-1796601600000",
+  "logged": "2026-12-07T01:06+01:00",
+  "bar_t": 1796601600000,
+  "bar_time": "Mon 07 Dec 01:00",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 92,
+  "entry": 3814.501,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3804.487,
+  "tp": [
+   3824.514,
+   3834.527,
+   3844.54
+  ],
+  "inv": 3799.048,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.46,
+   1.48,
+   1.04,
+   0.0,
+   0.28,
+   1.42,
+   1.23,
+   1.96,
+   1.12,
+   1.15,
+   0.31,
+   0.43,
+   0.46,
+   1.03,
+   0.28,
+   0.0,
+   1.84,
+   0.72,
+   1.28,
+   0.0,
+   0.34,
+   0.1,
+   0.0,
+   1.02,
+   1.3,
+   1.56,
+   0.3,
+   1.11
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 6.675444159473302,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 80,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3740.47234056,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 3817.23098,
+    "dl": 3783.30802,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "USDCHF-5m-1796601600000",
+  "logged": "2026-12-07T01:06+01:00",
+  "bar_t": 1796601600000,
+  "bar_time": "Mon 07 Dec 01:00",
+  "sym": "USDCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 55,
+  "entry": 0.85352,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.852984,
+  "tp": [
+   0.854056,
+   0.854592,
+   0.855128
+  ],
+  "inv": 0.85134,
+  "votes": [
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.19,
+   0.94,
+   1.39,
+   0.47,
+   0.47,
+   1.02,
+   1.26,
+   1.11,
+   1.12,
+   1.15,
+   0.89,
+   0.03,
+   0.18,
+   1.81,
+   0.0,
+   0.0,
+   1.11,
+   0.72,
+   1.0,
+   0.14,
+   0.97,
+   0.24,
+   0.0,
+   0.62,
+   1.24,
+   1.0,
+   0.37,
+   1.81
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "TSMOM multi-lookback trend",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0003572736363035013,
+  "filters": {
+   "carry": 3.93,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 61,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.85199726,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.85281998,
+    "dl": 0.85134,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
