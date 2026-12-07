@@ -362014,7 +362014,7 @@
   "edge": false,
   "trail_stop": 0.851493,
   "tp1_hit": false,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "USDCHF-15m-1796659200000",
@@ -362421,7 +362421,7 @@
   "edge": false,
   "trail_stop": 0.92515,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "SOLUSD-15m-1796660100000",
@@ -362828,9 +362828,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 47049.134,
-  "tp1_hit": false,
-  "bars_open": 12
+  "trail_stop": 47488.13,
+  "tp1_hit": true,
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-5m-1796665200000",
@@ -362966,7 +362966,7 @@
   "edge": false,
   "trail_stop": 0.7917,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-5m-1796665800000",
@@ -363100,9 +363100,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.299275,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 1.299731,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "EURCHF-1h-1796662800000",
@@ -363371,5 +363371,141 @@
   "trail_stop": 1468.118,
   "tp1_hit": false,
   "bars_open": 1
+ },
+ {
+  "id": "ETHUSD-5m-1796667600000",
+  "logged": "2026-12-07T19:28+01:00",
+  "bar_t": 1796667600000,
+  "bar_time": "Mon 07 Dec 19:20",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 60,
+  "entry": 1474.37,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1464.198,
+  "tp": [
+   1484.542,
+   1494.714,
+   1504.886
+  ],
+  "inv": 1449.52,
+  "votes": [
+   0,
+   1,
+   1,
+   -1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   -1,
+   1,
+   -1,
+   1,
+   -1,
+   -1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.73,
+   0.57,
+   1.94,
+   0.0,
+   0.68,
+   1.5,
+   1.79,
+   2.0,
+   1.51,
+   1.81,
+   0.04,
+   0.0,
+   0.0,
+   1.73,
+   0.17,
+   0.0,
+   1.82,
+   0.89,
+   1.33,
+   0.0,
+   0.47,
+   1.05,
+   0.0,
+   0.56,
+   1.79,
+   1.7,
+   0.33,
+   1.1
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 6.781365608375496,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 77,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1464.34614669,
+    "side200": 1,
+    "stack": -1,
+    "st": 1,
+    "dh": 1473.57,
+    "dl": 1441.57,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
