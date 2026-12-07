@@ -362014,7 +362014,7 @@
   "edge": false,
   "trail_stop": 0.851493,
   "tp1_hit": false,
-  "bars_open": 38
+  "bars_open": 40
  },
  {
   "id": "USDCHF-15m-1796659200000",
@@ -362421,7 +362421,7 @@
   "edge": false,
   "trail_stop": 0.92515,
   "tp1_hit": false,
-  "bars_open": 32
+  "bars_open": 34
  },
  {
   "id": "SOLUSD-15m-1796660100000",
@@ -363056,7 +363056,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00030375737610491613,
@@ -363108,7 +363108,10 @@
   "edge": false,
   "trail_stop": 1.299731,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-07T20:28+01:00"
  },
  {
   "id": "EURCHF-1h-1796662800000",
@@ -363655,6 +363658,6 @@
   "edge": false,
   "trail_stop": 0.78467,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  }
 ]
