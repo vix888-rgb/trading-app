@@ -357258,9 +357258,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.8011191429826732,
+  "trail_stop": 0.8035191429826731,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 42
  },
  {
   "id": "SOLUSD-5m-1796623800000",
@@ -357540,7 +357540,7 @@
   "edge": false,
   "trail_stop": 0.92348,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 36
  },
  {
   "id": "XAUUSD-5m-1796625600000",
@@ -357676,7 +357676,7 @@
   "edge": false,
   "trail_stop": 3775.839930826653,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 34
  },
  {
   "id": "BTCUSD-5m-1796626200000",
@@ -357954,9 +357954,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.922796,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 0.92386,
+  "tp1_hit": true,
+  "bars_open": 9
  },
  {
   "id": "ETHUSD-5m-1796627400000",
@@ -358090,9 +358090,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1496.5753231532797,
+  "trail_stop": 1496.8253231532797,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "XAUUSD-15m-1796628600000",
@@ -358231,7 +358231,7 @@
   "edge": false,
   "trail_stop": 3770.239,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "USDCHF-5m-1796629200000",
@@ -358654,7 +358654,7 @@
   "edge": false,
   "trail_stop": 62.31,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "BTCUSD-5m-1796632800000",
@@ -358741,7 +358741,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 182.77667131655446,
@@ -358793,7 +358793,10 @@
   "edge": false,
   "trail_stop": 48406.81,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-07T10:37+01:00"
  },
  {
   "id": "GBPUSD-5m-1796634000000",
@@ -359196,6 +359199,140 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.300033,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "BTCUSD-5m-1796635800000",
+  "logged": "2026-12-07T10:37+01:00",
+  "bar_t": 1796635800000,
+  "bar_time": "Mon 07 Dec 10:30",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 52,
+  "entry": 48358.95,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 48090.532,
+  "tp": [
+   48627.368,
+   48895.785,
+   49164.203
+  ],
+  "inv": 47741.88,
+  "votes": [
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.86,
+   2.0,
+   0.0,
+   0.96,
+   2.0,
+   1.86,
+   1.85,
+   1.97,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   2.0,
+   0.1,
+   0.0,
+   1.67,
+   0.72,
+   2.0,
+   0.0,
+   0.0,
+   0.1,
+   0.2,
+   0.35,
+   1.88,
+   1.7,
+   0.42,
+   2.0
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 178.94503252218433,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 25,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 47084.004979,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 48766.96,
+    "dl": 47850.0,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
