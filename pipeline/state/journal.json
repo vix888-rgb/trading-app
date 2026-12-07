@@ -357260,7 +357260,7 @@
   "edge": false,
   "trail_stop": 0.8011191429826732,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 38
  },
  {
   "id": "SOLUSD-5m-1796623800000",
@@ -357538,9 +357538,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.92263,
-  "tp1_hit": false,
-  "bars_open": 30
+  "trail_stop": 0.92348,
+  "tp1_hit": true,
+  "bars_open": 32
  },
  {
   "id": "XAUUSD-5m-1796625600000",
@@ -357676,7 +357676,7 @@
   "edge": false,
   "trail_stop": 3775.839930826653,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 30
  },
  {
   "id": "BTCUSD-5m-1796626200000",
@@ -357956,7 +357956,7 @@
   "edge": false,
   "trail_stop": 0.922796,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1796627400000",
@@ -358090,9 +358090,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1490.24,
+  "trail_stop": 1493.2253231532798,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "XAUUSD-15m-1796628600000",
@@ -358231,7 +358231,7 @@
   "edge": false,
   "trail_stop": 3770.239,
   "tp1_hit": true,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "USDCHF-5m-1796629200000",
@@ -358654,7 +358654,7 @@
   "edge": false,
   "trail_stop": 62.31,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "BTCUSD-5m-1796632800000",
@@ -358793,7 +358793,7 @@
   "edge": false,
   "trail_stop": 48406.81,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "GBPUSD-5m-1796634000000",
@@ -358875,7 +358875,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003215407656608063,
@@ -358906,6 +358906,144 @@
    "why": "",
    "ind": {
     "e200": 1.29876972,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1.3021003,
+    "dl": 1.29905558,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.30133,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-07T10:16+01:00"
+ },
+ {
+  "id": "GBPUSD-5m-1796634600000",
+  "logged": "2026-12-07T10:16+01:00",
+  "bar_t": 1796634600000,
+  "bar_time": "Mon 07 Dec 10:10",
+  "sym": "GBPUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 86,
+  "entry": 1.301761,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.301242,
+  "tp": [
+   1.30228,
+   1.302799,
+   1.303318
+  ],
+  "inv": 1.299056,
+  "votes": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.38,
+   0.78,
+   1.18,
+   0.07,
+   0.28,
+   1.0,
+   1.0,
+   1.0,
+   1.12,
+   1.15,
+   0.0,
+   0.88,
+   0.65,
+   1.52,
+   0.15,
+   0.0,
+   1.22,
+   0.85,
+   1.0,
+   0.49,
+   0.92,
+   0.49,
+   0.0,
+   0.96,
+   1.1,
+   0.7,
+   0.19,
+   1.46
+  ],
+  "strategies": [
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0003459649579963354,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 72,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.29882429,
     "side200": 1,
     "stack": 1,
     "st": 1,
