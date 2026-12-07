@@ -340653,7 +340653,7 @@
   "edge": false,
   "trail_stop": 3764.419616412237,
   "tp1_hit": true,
-  "bars_open": 37
+  "bars_open": 38
  },
  {
   "id": "XRPUSD-5m-1796395200000",
@@ -342201,7 +342201,7 @@
   "edge": false,
   "trail_stop": 0.921163,
   "tp1_hit": false,
-  "bars_open": 28
+  "bars_open": 29
  },
  {
   "id": "SOLUSD-5m-1796406600000",
@@ -343678,7 +343678,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005977104489239202,
@@ -343730,7 +343730,10 @@
   "edge": false,
   "trail_stop": 0.85191,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 13,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-07T02:16+01:00"
  },
  {
   "id": "ETHUSD-5m-1796413200000",
@@ -353415,7 +353418,7 @@
    "TSMOM multi-lookback trend",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.055390419819780184,
@@ -353467,7 +353470,10 @@
   "edge": false,
   "trail_stop": 160.678,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-07T02:16+01:00"
  },
  {
   "id": "BTCUSD-5m-1796605200000",
@@ -353603,7 +353609,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 46228.698,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "ETHUSD-5m-1796605200000",
@@ -353742,7 +353751,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1430.235,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "XRPUSD-5m-1796605200000",
@@ -353879,6 +353891,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.76885,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
