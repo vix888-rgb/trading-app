@@ -367894,7 +367894,7 @@
   "edge": false,
   "trail_stop": 0.926468,
   "tp1_hit": false,
-  "bars_open": 27
+  "bars_open": 29
  },
  {
   "id": "EURCHF-15m-1796716800000",
@@ -369148,7 +369148,7 @@
   "edge": false,
   "trail_stop": 3776.6,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "GBPUSD-5m-1796724300000",
@@ -369287,6 +369287,140 @@
   "edge": false,
   "trail_stop": 1.299883,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
+ },
+ {
+  "id": "USDCHF-5m-1796726100000",
+  "logged": "2026-12-08T11:40+01:00",
+  "bar_t": 1796726100000,
+  "bar_time": "Tue 08 Dec 11:35",
+  "sym": "USDCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 37,
+  "entry": 0.85464,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.854103,
+  "tp": [
+   0.855177,
+   0.855715,
+   0.856252
+  ],
+  "inv": 0.85329,
+  "votes": [
+   1,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.19,
+   0.94,
+   1.39,
+   0.47,
+   0.47,
+   1.02,
+   1.26,
+   1.11,
+   1.12,
+   1.15,
+   0.89,
+   0.03,
+   0.18,
+   1.81,
+   0.0,
+   0.0,
+   1.11,
+   0.72,
+   1.0,
+   0.14,
+   0.97,
+   0.24,
+   0.0,
+   0.62,
+   1.24,
+   1.0,
+   0.37,
+   1.81
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter",
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.00035823421221609433,
+  "filters": {
+   "carry": 3.93,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 66,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.85328998,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 0.85571998,
+    "dl": 0.85386997,
+    "brk": 1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
