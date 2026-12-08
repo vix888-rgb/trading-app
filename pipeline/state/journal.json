@@ -365348,7 +365348,7 @@
   "edge": false,
   "trail_stop": 0.85257,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "XAUUSD-15m-1796694300000",
@@ -365991,7 +365991,7 @@
   "strategies": [
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.22720473499669736,
@@ -366043,7 +366043,10 @@
   "edge": false,
   "trail_stop": 59.48081,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-08T04:30+01:00"
  },
  {
   "id": "XAUUSD-5m-1796698800000",
@@ -366180,7 +366183,7 @@
   "edge": false,
   "trail_stop": 3773.521,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XAUUSD-15m-1796698800000",
@@ -366311,7 +366314,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3766.676,
+  "tp1_hit": false,
+  "bars_open": 0
  },
  {
   "id": "USDJPY-15m-1796698800000",
@@ -366446,6 +366452,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 160.289,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
