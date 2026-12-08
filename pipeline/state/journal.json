@@ -371263,9 +371263,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.926832,
-  "tp1_hit": false,
-  "bars_open": 14
+  "trail_stop": 0.92779,
+  "tp1_hit": true,
+  "bars_open": 16
  },
  {
   "id": "GBPUSD-15m-1796734800000",
@@ -371825,7 +371825,7 @@
   "edge": false,
   "trail_stop": 1.299393,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "EURUSD-15m-1796737500000",
@@ -372046,7 +372046,7 @@
   "strategies": [
    "Harmonic XABCD: Gartley/Bat/Butterfly/Crab/Shark (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.19514490291506784,
@@ -372098,7 +372098,10 @@
   "edge": false,
   "trail_stop": 60.13272,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-08T15:40+01:00"
  },
  {
   "id": "XRPUSD-5m-1796738700000",
@@ -372232,7 +372235,7 @@
   "edge": false,
   "trail_stop": 0.796934,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XAUUSD-5m-1796739300000",
@@ -372367,8 +372370,142 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3769.154,
-  "tp1_hit": false,
-  "bars_open": 2
+  "trail_stop": 3779.5439963439007,
+  "tp1_hit": true,
+  "bars_open": 4
+ },
+ {
+  "id": "SOLUSD-5m-1796740500000",
+  "logged": "2026-12-08T15:40+01:00",
+  "bar_t": 1796740500000,
+  "bar_time": "Tue 08 Dec 15:35",
+  "sym": "SOLUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -38,
+  "entry": 59.89,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 60.19738,
+  "tp": [
+   59.58262,
+   59.27524,
+   58.96786
+  ],
+  "inv": 60.15,
+  "votes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   2.0,
+   0.95,
+   2.0,
+   0.0,
+   0.98,
+   2.0,
+   2.0,
+   1.96,
+   1.58,
+   2.0,
+   0.0,
+   0.18,
+   0.0,
+   2.0,
+   0.0,
+   0.0,
+   1.6,
+   0.72,
+   2.0,
+   0.0,
+   0.09,
+   0.57,
+   0.0,
+   0.59,
+   1.41,
+   1.14,
+   0.46,
+   1.39
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.20491922380428865,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 60,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 59.94066891,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 60.19,
+    "dl": 59.65,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
