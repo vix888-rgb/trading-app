@@ -365345,7 +365345,7 @@
   "edge": false,
   "trail_stop": 0.85257,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "XAUUSD-15m-1796694300000",
@@ -365563,7 +365563,7 @@
    1.11
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 6.344044329433158,
@@ -365615,7 +365615,10 @@
   "edge": false,
   "trail_stop": 3775.947,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-08T03:59+01:00"
  },
  {
   "id": "EURUSD-15m-1796696100000",
@@ -365899,5 +365902,138 @@
   "exit": "stop",
   "tp1_hit": false,
   "closed_at": "2026-12-08T03:49+01:00"
+ },
+ {
+  "id": "SOLUSD-5m-1796698200000",
+  "logged": "2026-12-08T03:59+01:00",
+  "bar_t": 1796698200000,
+  "bar_time": "Tue 08 Dec 03:50",
+  "sym": "SOLUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -38,
+  "entry": 59.14,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 59.48081,
+  "tp": [
+   58.79919,
+   58.45839,
+   58.11758
+  ],
+  "inv": 59.79,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   2.0,
+   0.95,
+   2.0,
+   0.0,
+   0.98,
+   2.0,
+   2.0,
+   1.96,
+   1.58,
+   2.0,
+   0.0,
+   0.18,
+   0.0,
+   2.0,
+   0.0,
+   0.0,
+   1.6,
+   0.72,
+   2.0,
+   0.0,
+   0.09,
+   0.57,
+   0.0,
+   0.59,
+   1.41,
+   1.14,
+   0.46,
+   1.39
+  ],
+  "strategies": [
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.22720473499669736,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 43,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 60.05796268,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 59.79,
+    "dl": 58.88,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
