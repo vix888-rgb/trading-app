@@ -363260,7 +363260,7 @@
   "edge": false,
   "trail_stop": 0.92622,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 23
  },
  {
   "id": "ETHUSD-15m-1796665500000",
@@ -363952,7 +363952,7 @@
   "edge": false,
   "trail_stop": 0.85262,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "GBPUSD-5m-1796674200000",
@@ -368036,7 +368036,7 @@
   "edge": false,
   "trail_stop": 0.92745,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 35
  },
  {
   "id": "USDCHF-5m-1796718000000",
@@ -371268,7 +371268,7 @@
   "edge": false,
   "trail_stop": 0.92779,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 44
  },
  {
   "id": "GBPUSD-15m-1796734800000",
@@ -372521,7 +372521,7 @@
   "edge": false,
   "trail_stop": 59.399676895217155,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "USDCHF-5m-1796741100000",
@@ -373238,7 +373238,7 @@
   "edge": false,
   "trail_stop": 59.49066,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-1h-1796738400000",
@@ -373375,7 +373375,7 @@
   "edge": false,
   "trail_stop": 60.05975,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "ETHUSD-15m-1796742000000",
@@ -373515,7 +373515,7 @@
   "edge": false,
   "trail_stop": 1431.781,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "XRPUSD-15m-1796742000000",
@@ -373653,7 +373653,7 @@
   "edge": false,
   "trail_stop": 0.794004,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "GBPUSD-15m-1796742000000",
@@ -373931,7 +373931,7 @@
   "edge": false,
   "trail_stop": 47052.559,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "USDJPY-15m-1796744700000",
@@ -374074,7 +374074,7 @@
   "edge": false,
   "trail_stop": 160.513,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-5m-1796746500000",
@@ -374212,6 +374212,140 @@
   "edge": false,
   "trail_stop": 1423.881,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
+ },
+ {
+  "id": "GBPUSD-5m-1796748900000",
+  "logged": "2026-12-08T18:01+01:00",
+  "bar_t": 1796748900000,
+  "bar_time": "Tue 08 Dec 17:55",
+  "sym": "GBPUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 87,
+  "entry": 1.300948,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.300433,
+  "tp": [
+   1.301464,
+   1.301979,
+   1.302495
+  ],
+  "inv": 1.30039,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.38,
+   0.78,
+   1.18,
+   0.07,
+   0.28,
+   1.0,
+   1.0,
+   1.0,
+   1.12,
+   1.15,
+   0.0,
+   0.88,
+   0.65,
+   1.52,
+   0.15,
+   0.0,
+   1.22,
+   0.85,
+   1.0,
+   0.49,
+   0.92,
+   0.49,
+   0.0,
+   0.96,
+   1.1,
+   0.7,
+   0.19,
+   1.46
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.00034362479524385027,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 90,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 1.30039012,
+    "hi": 1.30103302,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.29947193,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1.30118537,
+    "dl": 1.29834712,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
