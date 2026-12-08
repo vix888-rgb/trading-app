@@ -367894,7 +367894,7 @@
   "edge": false,
   "trail_stop": 0.926468,
   "tp1_hit": false,
-  "bars_open": 39
+  "bars_open": 41
  },
  {
   "id": "EURCHF-15m-1796716800000",
@@ -369238,7 +369238,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00028098379087322244,
@@ -369290,7 +369290,10 @@
   "edge": false,
   "trail_stop": 1.2999260125751546,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": 0.1,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-08T12:40+01:00"
  },
  {
   "id": "USDCHF-5m-1796726100000",
@@ -369568,7 +369571,7 @@
   "edge": false,
   "trail_stop": 1455.3,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1796727900000",
@@ -369705,9 +369708,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.794834,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 0.798,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "BTCUSD-5m-1796728500000",
@@ -369845,7 +369848,7 @@
   "edge": false,
   "trail_stop": 47657.43,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDCHF-5m-1796729100000",
@@ -369976,6 +369979,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.854256,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
