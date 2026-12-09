@@ -363260,7 +363260,7 @@
   "edge": false,
   "trail_stop": 0.92622,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 33
  },
  {
   "id": "ETHUSD-15m-1796665500000",
@@ -363952,7 +363952,7 @@
   "edge": false,
   "trail_stop": 0.85262,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 31
  },
  {
   "id": "GBPUSD-5m-1796674200000",
@@ -374098,7 +374098,7 @@
   "edge": false,
   "trail_stop": 160.66405617198254,
   "tp1_hit": true,
-  "bars_open": 43
+  "bars_open": 44
  },
  {
   "id": "ETHUSD-5m-1796746500000",
@@ -375779,7 +375779,7 @@
   "edge": false,
   "trail_stop": 160.596,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "XRPUSD-5m-1796760300000",
@@ -376053,7 +376053,7 @@
   "edge": false,
   "trail_stop": 0.928499,
   "tp1_hit": false,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "BTCUSD-5m-1796762700000",
@@ -376277,7 +376277,7 @@
    "TSMOM multi-lookback trend",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.04132520281154248,
@@ -376332,7 +376332,10 @@
   "edge": false,
   "trail_stop": 160.8146949162929,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 44,
+  "R": 0.95,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-09T04:01+01:00"
  },
  {
   "id": "USDCHF-5m-1796771700000",
@@ -376414,7 +376417,7 @@
    1.81
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0004836440666823535,
@@ -376469,7 +376472,10 @@
   "edge": false,
   "trail_stop": 0.855025,
   "tp1_hit": false,
-  "bars_open": 42
+  "bars_open": 42,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-09T04:01+01:00"
  },
  {
   "id": "GBPUSD-5m-1796772900000",
@@ -376887,7 +376893,7 @@
   "edge": false,
   "trail_stop": 60.7561,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "EURCHF-5m-1796774700000",
@@ -377453,7 +377459,7 @@
   "edge": false,
   "trail_stop": 1450.193,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "GBPUSD-5m-1796777700000",
@@ -378159,7 +378165,7 @@
   "edge": false,
   "trail_stop": 1.301741,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "ETHUSD-5m-1796782500000",
@@ -378296,7 +378302,7 @@
   "edge": false,
   "trail_stop": 1425.58,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-5m-1796783700000",
@@ -378435,9 +378441,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 59.56386,
-  "tp1_hit": false,
-  "bars_open": 2
+  "trail_stop": 59.32,
+  "tp1_hit": true,
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-15m-1796783400000",
@@ -378574,6 +378580,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1426.4,
+  "tp1_hit": false,
+  "bars_open": 1
  }
 ]
