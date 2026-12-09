@@ -379741,7 +379741,7 @@
   "edge": false,
   "trail_stop": 161.05330358835545,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "USDCHF-5m-1796798700000",
@@ -380465,7 +380465,7 @@
   "edge": false,
   "trail_stop": 47903.724,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-5m-1796800500000",
@@ -381177,7 +381177,7 @@
   "edge": false,
   "trail_stop": 1.302014,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "USDCHF-5m-1796802900000",
@@ -381401,7 +381401,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0006540449614965312,
@@ -381458,7 +381458,10 @@
   "edge": false,
   "trail_stop": 0.928639,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-09T09:32+01:00"
  },
  {
   "id": "XRPUSD-5m-1796803500000",
@@ -381594,7 +381597,7 @@
   "edge": false,
   "trail_stop": 0.793508,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDCHF-5m-1796804100000",
@@ -381676,7 +381679,7 @@
    1.81
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003692981910671562,
@@ -381725,7 +381728,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.855336,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-09T09:32+01:00"
  },
  {
   "id": "EURCHF-15m-1796803200000",
@@ -381865,6 +381873,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.928273,
+  "tp1_hit": false,
+  "bars_open": 1
  }
 ]
