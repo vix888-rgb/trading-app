@@ -379747,7 +379747,7 @@
   "edge": false,
   "trail_stop": 161.05330358835545,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 45
  },
  {
   "id": "USDCHF-5m-1796798700000",
@@ -383718,7 +383718,7 @@
   "edge": false,
   "trail_stop": 3783.910191345807,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "USDCHF-5m-1796813100000",
@@ -384510,7 +384510,7 @@
    "Wyckoff spring / upthrust",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0007944959810561438,
@@ -384565,7 +384565,10 @@
   "edge": false,
   "trail_stop": 0.928588,
   "tp1_hit": false,
-  "bars_open": 13
+  "bars_open": 13,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-09T17:22+01:00"
  },
  {
   "id": "XAUUSD-5m-1796820900000",
@@ -385541,7 +385544,7 @@
   "edge": false,
   "trail_stop": 1520.1401015137692,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "SOLUSD-5m-1796825700000",
@@ -385675,7 +385678,7 @@
   "edge": false,
   "trail_stop": 62.28071583338954,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "EURCHF-5m-1796826900000",
@@ -386174,7 +386177,7 @@
    1.11
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 6.492749989745668,
@@ -386226,7 +386229,10 @@
   "edge": false,
   "trail_stop": 3787.465,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-09T17:22+01:00"
  },
  {
   "id": "BTCUSD-5m-1796831700000",
@@ -386360,7 +386366,7 @@
   "edge": false,
   "trail_stop": 50252.331,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-5m-1796832300000",
@@ -386491,6 +386497,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.814709,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
