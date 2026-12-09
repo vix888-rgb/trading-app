@@ -363260,7 +363260,7 @@
   "edge": false,
   "trail_stop": 0.92622,
   "tp1_hit": true,
-  "bars_open": 43
+  "bars_open": 44
  },
  {
   "id": "ETHUSD-15m-1796665500000",
@@ -363952,7 +363952,7 @@
   "edge": false,
   "trail_stop": 0.85262,
   "tp1_hit": true,
-  "bars_open": 41
+  "bars_open": 42
  },
  {
   "id": "GBPUSD-5m-1796674200000",
@@ -375782,7 +375782,7 @@
   "edge": false,
   "trail_stop": 160.8176062222282,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "XRPUSD-5m-1796760300000",
@@ -379741,7 +379741,7 @@
   "edge": false,
   "trail_stop": 161.05330358835545,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 36
  },
  {
   "id": "USDCHF-5m-1796798700000",
@@ -383572,7 +383572,7 @@
   "edge": false,
   "trail_stop": 0.9293,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 40
  },
  {
   "id": "XAUUSD-15m-1796812200000",
@@ -383709,7 +383709,7 @@
   "edge": false,
   "trail_stop": 3768.712,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "USDCHF-5m-1796813100000",
@@ -384127,7 +384127,7 @@
   "edge": false,
   "trail_stop": 49290.871000310915,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "GBPUSD-5m-1796816700000",
@@ -384264,9 +384264,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.304377348268532,
+  "trail_stop": 1.3044283698444596,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "XRPUSD-5m-1796819700000",
@@ -384355,7 +384355,7 @@
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.002268722542601815,
@@ -384407,7 +384407,10 @@
   "edge": false,
   "trail_stop": 0.8065251098295927,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": 0.8,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-09T15:02+01:00"
  },
  {
   "id": "EURCHF-15m-1796819400000",
@@ -384547,7 +384550,7 @@
   "edge": false,
   "trail_stop": 0.928588,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XAUUSD-5m-1796820900000",
@@ -384823,7 +384826,7 @@
   "edge": false,
   "trail_stop": 61.89,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XAUUSD-5m-1796822100000",
@@ -384907,7 +384910,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.9148967463481443,
@@ -384962,6 +384965,412 @@
   "edge": false,
   "trail_stop": 3776.772,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-09T15:02+01:00"
+ },
+ {
+  "id": "XAUUSD-5m-1796824500000",
+  "logged": "2026-12-09T15:02+01:00",
+  "bar_t": 1796824500000,
+  "bar_time": "Wed 09 Dec 14:55",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 44,
+  "entry": 3779.876,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3773.897,
+  "tp": [
+   3785.855,
+   3791.835,
+   3797.814
+  ],
+  "inv": 3770.407,
+  "votes": [
+   1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.46,
+   1.48,
+   1.04,
+   0.0,
+   0.28,
+   1.42,
+   1.23,
+   1.96,
+   1.12,
+   1.15,
+   0.31,
+   0.43,
+   0.46,
+   1.03,
+   0.28,
+   0.0,
+   1.84,
+   0.72,
+   1.28,
+   0.0,
+   0.34,
+   0.1,
+   0.0,
+   1.02,
+   1.3,
+   1.56,
+   0.3,
+   1.11
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 3.9860541818253634,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 49,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 3772.73997,
+    "hi": 3783.8656,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3771.00824809,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 3783.8656,
+    "dl": 3769.39293,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "USDJPY-5m-1796824500000",
+  "logged": "2026-12-09T15:02+01:00",
+  "bar_t": 1796824500000,
+  "bar_time": "Wed 09 Dec 14:55",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 37,
+  "entry": 161.247,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.194,
+  "tp": [
+   161.3,
+   161.353,
+   161.407
+  ],
+  "inv": 161.2,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.54,
+   1.42,
+   0.09,
+   0.52,
+   1.0,
+   1.0,
+   1.12,
+   1.12,
+   1.15,
+   0.48,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.94,
+   1.5,
+   1.0,
+   0.68,
+   0.23,
+   0.1,
+   0.15,
+   0.35,
+   0.88,
+   0.7,
+   0.38,
+   1.0
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.03549205875507794,
+  "filters": {
+   "carry": 2.66,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 25,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 161.16099548,
+    "hi": 161.26899719,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 161.20100403,
+    "hi": 161.24499512
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.06057125,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 161.27999878,
+    "dl": 161.14700317,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "XRPUSD-5m-1796824500000",
+  "logged": "2026-12-09T15:02+01:00",
+  "bar_t": 1796824500000,
+  "bar_time": "Wed 09 Dec 14:55",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 62,
+  "entry": 0.8065,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.802183,
+  "tp": [
+   0.810817,
+   0.815135,
+   0.819452
+  ],
+  "inv": 0.794,
+  "votes": [
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.54,
+   2.0,
+   0.43,
+   0.61,
+   2.0,
+   2.0,
+   2.0,
+   1.97,
+   2.0,
+   0.67,
+   0.0,
+   0.68,
+   2.0,
+   0.0,
+   0.0,
+   1.75,
+   0.72,
+   2.0,
+   0.9,
+   0.0,
+   0.41,
+   0.0,
+   0.58,
+   1.74,
+   1.61,
+   0.21,
+   2.0
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.002878286303271967,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 89,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.79647058,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.8156,
+    "dl": 0.7961,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
