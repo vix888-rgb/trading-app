@@ -386655,7 +386655,7 @@
   "edge": false,
   "trail_stop": 3769.392,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "USDJPY-15m-1796838300000",
@@ -386794,7 +386794,7 @@
   "edge": false,
   "trail_stop": 161.087,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  },
  {
   "id": "USDCHF-5m-1796838900000",
@@ -386931,6 +386931,137 @@
   "edge": false,
   "trail_stop": 0.85439,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "XRPUSD-5m-1796840100000",
+  "logged": "2026-12-09T19:24+01:00",
+  "bar_t": 1796840100000,
+  "bar_time": "Wed 09 Dec 19:15",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 26,
+  "entry": 0.8141,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.809987,
+  "tp": [
+   0.818213,
+   0.822327,
+   0.82644
+  ],
+  "inv": 0.8032,
+  "votes": [
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.54,
+   2.0,
+   0.43,
+   0.61,
+   2.0,
+   2.0,
+   2.0,
+   1.97,
+   2.0,
+   0.67,
+   0.0,
+   0.68,
+   2.0,
+   0.0,
+   0.0,
+   1.75,
+   0.72,
+   2.0,
+   0.9,
+   0.0,
+   0.41,
+   0.0,
+   0.58,
+   1.74,
+   1.61,
+   0.21,
+   2.0
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0027421986963659614,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 71,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.80453226,
+    "side200": 1,
+    "stack": 0,
+    "st": 1,
+    "dh": 0.8171,
+    "dl": 0.8032,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
