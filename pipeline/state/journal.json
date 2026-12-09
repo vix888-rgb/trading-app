@@ -378110,7 +378110,7 @@
    "Keltner volatility breakout",
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002053563510023109,
@@ -378165,7 +378165,10 @@
   "edge": false,
   "trail_stop": 1.30205,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-09T04:41+01:00"
  },
  {
   "id": "ETHUSD-5m-1796782500000",
@@ -378302,7 +378305,7 @@
   "edge": false,
   "trail_stop": 1418.3986111381594,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "SOLUSD-5m-1796783700000",
@@ -378443,7 +378446,7 @@
   "edge": false,
   "trail_stop": 59.32,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "ETHUSD-15m-1796783400000",
@@ -378859,6 +378862,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3762.156,
+  "tp1_hit": true,
+  "bars_open": 2
  }
 ]
