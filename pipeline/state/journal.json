@@ -379741,7 +379741,7 @@
   "edge": false,
   "trail_stop": 161.05330358835545,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "USDCHF-5m-1796798700000",
@@ -380411,7 +380411,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 177.48408306192442,
@@ -380465,7 +380465,10 @@
   "edge": false,
   "trail_stop": 48169.95,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 28,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-09T10:52+01:00"
  },
  {
   "id": "XRPUSD-5m-1796800500000",
@@ -382161,7 +382164,7 @@
   "edge": false,
   "trail_stop": 3761.565,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "USDJPY-5m-1796807100000",
@@ -382295,7 +382298,7 @@
   "edge": false,
   "trail_stop": 161.124,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-5m-1796808900000",
@@ -382433,6 +382436,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.302196,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
