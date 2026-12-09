@@ -363260,7 +363260,7 @@
   "edge": false,
   "trail_stop": 0.92622,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 43
  },
  {
   "id": "ETHUSD-15m-1796665500000",
@@ -363952,7 +363952,7 @@
   "edge": false,
   "trail_stop": 0.85262,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 41
  },
  {
   "id": "GBPUSD-5m-1796674200000",
@@ -375782,7 +375782,7 @@
   "edge": false,
   "trail_stop": 160.8176062222282,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "XRPUSD-5m-1796760300000",
@@ -379741,7 +379741,7 @@
   "edge": false,
   "trail_stop": 161.05330358835545,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "USDCHF-5m-1796798700000",
@@ -382249,7 +382249,7 @@
    1.0
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.04985939709884243,
@@ -382301,7 +382301,10 @@
   "edge": false,
   "trail_stop": 161.199,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 44,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-09T14:02+01:00"
  },
  {
   "id": "GBPUSD-5m-1796808900000",
@@ -383569,7 +383572,7 @@
   "edge": false,
   "trail_stop": 0.928371,
   "tp1_hit": false,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "XAUUSD-15m-1796812200000",
@@ -383706,7 +383709,7 @@
   "edge": false,
   "trail_stop": 3768.712,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "USDCHF-5m-1796813100000",
@@ -384122,9 +384125,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 49016.28100031091,
+  "trail_stop": 49129.86100031091,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "GBPUSD-5m-1796816700000",
@@ -384261,9 +384264,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.3033554862385026,
+  "trail_stop": 1.3038662980442277,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-5m-1796819700000",
@@ -384404,7 +384407,7 @@
   "edge": false,
   "trail_stop": 0.8038,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "EURCHF-15m-1796819400000",
@@ -384537,6 +384540,146 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.928588,
+  "tp1_hit": false,
+  "bars_open": 1
+ },
+ {
+  "id": "XAUUSD-5m-1796820900000",
+  "logged": "2026-12-09T14:02+01:00",
+  "bar_t": 1796820900000,
+  "bar_time": "Wed 09 Dec 13:55",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 52,
+  "entry": 3778.048,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3773.377,
+  "tp": [
+   3782.72,
+   3787.391,
+   3792.062
+  ],
+  "inv": 3769.393,
+  "votes": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.46,
+   1.48,
+   1.04,
+   0.0,
+   0.28,
+   1.42,
+   1.23,
+   1.96,
+   1.12,
+   1.15,
+   0.31,
+   0.43,
+   0.46,
+   1.03,
+   0.28,
+   0.0,
+   1.84,
+   0.72,
+   1.28,
+   0.0,
+   0.34,
+   0.1,
+   0.0,
+   1.02,
+   1.3,
+   1.56,
+   0.3,
+   1.11
+  ],
+  "strategies": [
+   "ICT/SMC sweep + CHoCH",
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 3.1141238772350635,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 20,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 3769.39293,
+    "hi": 3778.05595,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3770.15354816,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 3779.9602,
+    "dl": 3769.39293,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
