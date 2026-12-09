@@ -379547,7 +379547,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.042864916107833245,
@@ -379599,7 +379599,10 @@
   "edge": false,
   "trail_stop": 161.15854216662336,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 4.45,
+  "exit": "time exit",
+  "closed_at": "2026-12-09T09:12+01:00"
  },
  {
   "id": "USDJPY-15m-1796791500000",
@@ -380462,7 +380465,7 @@
   "edge": false,
   "trail_stop": 47903.724,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XRPUSD-5m-1796800500000",
@@ -380552,7 +380555,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0027118411001750557,
@@ -380606,7 +380609,10 @@
   "edge": false,
   "trail_stop": 0.7958,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-09T09:12+01:00"
  },
  {
   "id": "EURCHF-5m-1796801100000",
@@ -380691,7 +380697,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005963709541832575,
@@ -380745,7 +380751,10 @@
   "edge": false,
   "trail_stop": 0.928925,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-09T09:12+01:00"
  },
  {
   "id": "EURCHF-15m-1796800500000",
@@ -380972,7 +380981,7 @@
    "TSMOM multi-lookback trend",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.079629763921045,
@@ -381024,7 +381033,10 @@
   "edge": false,
   "trail_stop": 3764.861,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-09T09:12+01:00"
  },
  {
   "id": "GBPUSD-5m-1796802300000",
@@ -381162,7 +381174,7 @@
   "edge": false,
   "trail_stop": 1.302014,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDCHF-5m-1796802900000",
@@ -381292,6 +381304,280 @@
     "d1": 1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.85587,
+  "tp1_hit": true,
+  "bars_open": 2
+ },
+ {
+  "id": "EURCHF-5m-1796803500000",
+  "logged": "2026-12-09T09:12+01:00",
+  "bar_t": 1796803500000,
+  "bar_time": "Wed 09 Dec 09:05",
+  "sym": "EURCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 53,
+  "entry": 0.92962,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.928639,
+  "tp": [
+   0.930601,
+   0.931582,
+   0.932563
+  ],
+  "inv": 0.92837,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.54,
+   1.02,
+   0.0,
+   0.28,
+   1.52,
+   1.0,
+   1.0,
+   1.12,
+   1.15,
+   0.58,
+   0.0,
+   0.0,
+   1.0,
+   0.15,
+   0.0,
+   0.94,
+   0.72,
+   1.15,
+   0.0,
+   0.0,
+   0.1,
+   0.0,
+   0.35,
+   0.88,
+   0.7,
+   0.67,
+   1.0
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0006540449614965312,
+  "filters": {
+   "carry": 2.54,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 86,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 0.92837,
+    "hi": 0.92989999,
+    "src": "5m",
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 0.92844999,
+    "hi": 0.92949998
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.92913132,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.92989999,
+    "dl": 0.92837,
+    "brk": 1,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "XRPUSD-5m-1796803500000",
+  "logged": "2026-12-09T09:12+01:00",
+  "bar_t": 1796803500000,
+  "bar_time": "Wed 09 Dec 09:05",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 61,
+  "entry": 0.7972,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.793508,
+  "tp": [
+   0.800892,
+   0.804584,
+   0.808275
+  ],
+  "inv": 0.7829,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.54,
+   2.0,
+   0.43,
+   0.61,
+   2.0,
+   2.0,
+   2.0,
+   1.97,
+   2.0,
+   0.67,
+   0.0,
+   0.68,
+   2.0,
+   0.0,
+   0.0,
+   1.75,
+   0.72,
+   2.0,
+   0.9,
+   0.0,
+   0.41,
+   0.0,
+   0.58,
+   1.74,
+   1.61,
+   0.21,
+   2.0
+  ],
+  "strategies": [
+   "London breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0024612047446843444,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 63,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.79081765,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.8011,
+    "dl": 0.7829,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
