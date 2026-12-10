@@ -389598,7 +389598,7 @@
   "edge": false,
   "trail_stop": 1.303475,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "USDJPY-5m-1796871900000",
@@ -389872,7 +389872,7 @@
   "edge": false,
   "trail_stop": 49010.11,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "SOLUSD-15m-1796873400000",
@@ -390006,7 +390006,7 @@
   "edge": false,
   "trail_stop": 60.98,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "XRPUSD-5m-1796880300000",
@@ -390692,9 +390692,9 @@
    "pat": []
   },
   "edge": true,
-  "trail_stop": 1.087311,
+  "trail_stop": 1.0870580604659277,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "USDJPY-5m-1796888700000",
@@ -390973,7 +390973,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 161.063,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "USDCHF-15m-1796889600000",
@@ -391104,6 +391107,146 @@
     "d1": 1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.853104,
+  "tp1_hit": false,
+  "bars_open": 1
+ },
+ {
+  "id": "XRPUSD-15m-1796890500000",
+  "logged": "2026-12-10T09:35+01:00",
+  "bar_t": 1796890500000,
+  "bar_time": "Thu 10 Dec 09:15",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -37,
+  "entry": 0.8056,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.811443,
+  "tp": [
+   0.799757,
+   0.793915,
+   0.788072
+  ],
+  "inv": 0.8185,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   1
+  ],
+  "weights": [
+   1.43,
+   0.76,
+   1.21,
+   0.0,
+   0.28,
+   1.07,
+   1.27,
+   1.08,
+   0.98,
+   1.11,
+   0.0,
+   0.0,
+   0.0,
+   1.43,
+   0.28,
+   0.0,
+   1.37,
+   0.86,
+   1.35,
+   0.0,
+   0.0,
+   0.1,
+   0.0,
+   0.35,
+   1.46,
+   0.93,
+   0.77,
+   1.05
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "ICT/SMC sweep + CHoCH",
+   "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0038951403895144893,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 29,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": true,
+    "blockShort": false,
+    "dir": -1,
+    "alert": true,
+    "lo": 0.8101,
+    "hi": 0.8176
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.80212825,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 0.8185,
+    "dl": 0.805,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
