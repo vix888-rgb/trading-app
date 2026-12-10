@@ -394231,7 +394231,7 @@
   "edge": true,
   "trail_stop": 1.0790970263560866,
   "tp1_hit": true,
-  "bars_open": 33
+  "bars_open": 34
  },
  {
   "id": "USDJPY-15m-1796909400000",
@@ -394375,7 +394375,7 @@
   "edge": false,
   "trail_stop": 161.36541140065745,
   "tp1_hit": true,
-  "bars_open": 33
+  "bars_open": 34
  },
  {
   "id": "GBPUSD-15m-1796909400000",
@@ -394517,7 +394517,7 @@
   "edge": false,
   "trail_stop": 1.293806023790991,
   "tp1_hit": true,
-  "bars_open": 33
+  "bars_open": 34
  },
  {
   "id": "XRPUSD-5m-1796911200000",
@@ -396061,7 +396061,7 @@
   "edge": false,
   "trail_stop": 48137.63,
   "tp1_hit": false,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "ETHUSD-15m-1796915700000",
@@ -396340,7 +396340,7 @@
   "edge": false,
   "trail_stop": 0.7983,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "SOLUSD-15m-1796916600000",
@@ -396479,7 +396479,7 @@
   "edge": false,
   "trail_stop": 59.52,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "BTCUSD-4h-1796904000000",
@@ -396700,7 +396700,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0012656246145774709,
@@ -396752,7 +396752,10 @@
   "edge": false,
   "trail_stop": 0.86297,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 22,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-10T23:16+01:00"
  },
  {
   "id": "ETHUSD-5m-1796921400000",
@@ -397387,7 +397390,7 @@
   "strategies": [
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0010336545670017936,
@@ -397442,7 +397445,10 @@
   "edge": false,
   "trail_stop": 0.93047,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-10T23:16+01:00"
  },
  {
   "id": "BTCUSD-5m-1796925600000",
@@ -398361,7 +398367,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003044623440743509,
@@ -398416,7 +398422,10 @@
   "edge": false,
   "trail_stop": 1.2915238214756015,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 34,
+  "R": 1.68,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-10T23:16+01:00"
  },
  {
   "id": "USDJPY-5m-1796930400000",
@@ -398500,7 +398509,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.05690898798532604,
@@ -398552,7 +398561,10 @@
   "edge": false,
   "trail_stop": 161.577,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 32,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-10T23:16+01:00"
  },
  {
   "id": "SOLUSD-5m-1796930400000",
@@ -399256,7 +399268,7 @@
   "edge": false,
   "trail_stop": 1475.838,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XRPUSD-1h-1796932800000",
@@ -399528,7 +399540,7 @@
   "edge": false,
   "trail_stop": 47517.714,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-5m-1796938800000",
@@ -399662,6 +399674,6 @@
   "edge": false,
   "trail_stop": 58.97089,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  }
 ]
