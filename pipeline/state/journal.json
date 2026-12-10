@@ -390012,7 +390012,7 @@
   "edge": false,
   "trail_stop": 60.98,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 43
  },
  {
   "id": "XRPUSD-5m-1796880300000",
@@ -393936,7 +393936,7 @@
   "edge": false,
   "trail_stop": 0.930633,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "USDJPY-5m-1796909400000",
@@ -394079,9 +394079,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 161.222,
+  "trail_stop": 161.24502554579342,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "EURUSD-15m-1796909400000",
@@ -394222,7 +394222,7 @@
   "edge": true,
   "trail_stop": 1.085541,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "USDJPY-15m-1796909400000",
@@ -394366,7 +394366,7 @@
   "edge": false,
   "trail_stop": 161.176,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "GBPUSD-15m-1796909400000",
@@ -394508,7 +394508,7 @@
   "edge": false,
   "trail_stop": 1.300915,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "XRPUSD-5m-1796911200000",
@@ -394646,6 +394646,142 @@
   "edge": false,
   "trail_stop": 0.804054,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
+ },
+ {
+  "id": "USDCHF-5m-1796913000000",
+  "logged": "2026-12-10T15:35+01:00",
+  "bar_t": 1796913000000,
+  "bar_time": "Thu 10 Dec 15:30",
+  "sym": "USDCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 77,
+  "entry": 0.86163,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.860295,
+  "tp": [
+   0.862965,
+   0.8643,
+   0.865635
+  ],
+  "inv": 0.85556,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.19,
+   0.94,
+   1.39,
+   0.47,
+   0.47,
+   1.02,
+   1.26,
+   1.11,
+   1.12,
+   1.15,
+   0.89,
+   0.03,
+   0.18,
+   1.81,
+   0.0,
+   0.0,
+   1.11,
+   0.72,
+   1.0,
+   0.14,
+   0.97,
+   0.24,
+   0.0,
+   0.62,
+   1.24,
+   1.0,
+   0.37,
+   1.81
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust",
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0008900499708655938,
+  "filters": {
+   "carry": 3.93,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 93,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 0.85768998,
+    "hi": 0.85934001
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.85612543,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.86166,
+    "dl": 0.85556,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
