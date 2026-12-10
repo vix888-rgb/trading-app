@@ -389875,7 +389875,7 @@
   "edge": false,
   "trail_stop": 48692.64855413389,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "SOLUSD-15m-1796873400000",
@@ -390009,7 +390009,7 @@
   "edge": false,
   "trail_stop": 60.98,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "XRPUSD-5m-1796880300000",
@@ -391123,7 +391123,7 @@
   "edge": false,
   "trail_stop": 0.8560881717978704,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-15m-1796890500000",
@@ -391263,7 +391263,7 @@
   "edge": false,
   "trail_stop": 0.8056,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "BTCUSD-1h-1796889600000",
@@ -392058,7 +392058,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.05630134927132309,
@@ -392110,7 +392110,10 @@
   "edge": false,
   "trail_stop": 161.11,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 29,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-10T12:45+01:00"
  },
  {
   "id": "EURUSD-15m-1796895000000",
@@ -392244,7 +392247,7 @@
   "edge": true,
   "trail_stop": 1.087943,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURCHF-5m-1796895900000",
@@ -392329,7 +392332,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0008593964651847203,
@@ -392381,7 +392384,10 @@
   "edge": false,
   "trail_stop": 0.93243,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 21,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-10T12:45+01:00"
  },
  {
   "id": "USDCHF-5m-1796897100000",
@@ -392517,7 +392523,7 @@
   "edge": false,
   "trail_stop": 0.85777,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 19
  },
  {
   "id": "GBPUSD-5m-1796897100000",
@@ -392932,7 +392938,7 @@
   "edge": false,
   "trail_stop": 3775.294,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDJPY-15m-1796900400000",
@@ -393071,6 +393077,137 @@
   "edge": false,
   "trail_stop": 161.053,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
+ },
+ {
+  "id": "EURCHF-5m-1796902800000",
+  "logged": "2026-12-10T12:45+01:00",
+  "bar_t": 1796902800000,
+  "bar_time": "Thu 10 Dec 12:40",
+  "sym": "EURCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 54,
+  "entry": 0.93279,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.931602,
+  "tp": [
+   0.933978,
+   0.935166,
+   0.936353
+  ],
+  "inv": 0.93134,
+  "votes": [
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.54,
+   1.02,
+   0.0,
+   0.28,
+   1.52,
+   1.0,
+   1.0,
+   1.12,
+   1.15,
+   0.58,
+   0.0,
+   0.0,
+   1.0,
+   0.15,
+   0.0,
+   0.94,
+   0.72,
+   1.15,
+   0.0,
+   0.0,
+   0.1,
+   0.0,
+   0.35,
+   0.88,
+   0.7,
+   0.67,
+   1.0
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0007918550287992261,
+  "filters": {
+   "carry": 2.54,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 85,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.92945296,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.93409997,
+    "dl": 0.93133998,
+    "brk": 1,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
