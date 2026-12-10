@@ -389598,7 +389598,7 @@
   "edge": false,
   "trail_stop": 1.304546,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "USDJPY-5m-1796871900000",
@@ -389872,7 +389872,7 @@
   "edge": false,
   "trail_stop": 49010.11,
   "tp1_hit": true,
-  "bars_open": 15
+  "bars_open": 16
  },
  {
   "id": "SOLUSD-15m-1796873400000",
@@ -390006,7 +390006,7 @@
   "edge": false,
   "trail_stop": 61.53041,
   "tp1_hit": false,
-  "bars_open": 15
+  "bars_open": 16
  },
  {
   "id": "XRPUSD-5m-1796880300000",
@@ -390694,6 +390694,143 @@
   "edge": true,
   "trail_stop": 1.088101,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
+ },
+ {
+  "id": "USDJPY-5m-1796888700000",
+  "logged": "2026-12-10T08:55+01:00",
+  "bar_t": 1796888700000,
+  "bar_time": "Thu 10 Dec 08:45",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 41,
+  "entry": 161.07,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.001,
+  "tp": [
+   161.139,
+   161.208,
+   161.276
+  ],
+  "inv": 160.944,
+  "votes": [
+   0,
+   1,
+   1,
+   -1,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.54,
+   1.42,
+   0.09,
+   0.52,
+   1.0,
+   1.0,
+   1.12,
+   1.12,
+   1.15,
+   0.48,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.94,
+   1.5,
+   1.0,
+   0.68,
+   0.23,
+   0.1,
+   0.15,
+   0.35,
+   0.88,
+   0.7,
+   0.38,
+   1.0
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Wyckoff spring / upthrust",
+   "TSMOM multi-lookback trend",
+   "Liquidity Entry Zones",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.04586287620593977,
+  "filters": {
+   "carry": 2.66,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 46,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.0474395,
+    "side200": 1,
+    "stack": -1,
+    "st": 1,
+    "dh": 161.04100037,
+    "dl": 160.8769989,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
