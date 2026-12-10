@@ -389875,7 +389875,7 @@
   "edge": false,
   "trail_stop": 48692.64855413389,
   "tp1_hit": true,
-  "bars_open": 37
+  "bars_open": 38
  },
  {
   "id": "SOLUSD-15m-1796873400000",
@@ -390009,7 +390009,7 @@
   "edge": false,
   "trail_stop": 60.98,
   "tp1_hit": true,
-  "bars_open": 37
+  "bars_open": 38
  },
  {
   "id": "XRPUSD-5m-1796880300000",
@@ -391121,9 +391121,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.8560881717978704,
+  "trail_stop": 0.8562581642447699,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "XRPUSD-15m-1796890500000",
@@ -391209,7 +391209,7 @@
    "ICT/SMC sweep + CHoCH",
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0038951403895144893,
@@ -391263,7 +391263,10 @@
   "edge": false,
   "trail_stop": 0.8056,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-10T14:15+01:00"
  },
  {
   "id": "BTCUSD-1h-1796889600000",
@@ -392247,7 +392250,7 @@
   "edge": true,
   "trail_stop": 1.086957,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "EURCHF-5m-1796895900000",
@@ -392523,7 +392526,7 @@
   "edge": false,
   "trail_stop": 0.85777,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 37
  },
  {
   "id": "GBPUSD-5m-1796897100000",
@@ -393080,7 +393083,7 @@
   "edge": false,
   "trail_stop": 161.053,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURCHF-5m-1796902800000",
@@ -393214,7 +393217,7 @@
   "edge": false,
   "trail_stop": 0.931602,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "GBPUSD-15m-1796904000000",
@@ -393346,9 +393349,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.303153,
-  "tp1_hit": false,
-  "bars_open": 3
+  "trail_stop": 1.302185,
+  "tp1_hit": true,
+  "bars_open": 4
  },
  {
   "id": "XAUUSD-5m-1796905200000",
@@ -393572,7 +393575,7 @@
    "Turtle 20-bar breakout",
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 132.78568988487422,
@@ -393619,6 +393622,280 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 48316.611,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-10T14:15+01:00"
+ },
+ {
+  "id": "BTCUSD-5m-1796908200000",
+  "logged": "2026-12-10T14:15+01:00",
+  "bar_t": 1796908200000,
+  "bar_time": "Thu 10 Dec 14:10",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 70,
+  "entry": 48416.67,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 48212.042,
+  "tp": [
+   48621.298,
+   48825.927,
+   49030.555
+  ],
+  "inv": 48170.41,
+  "votes": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.86,
+   2.0,
+   0.0,
+   0.96,
+   2.0,
+   1.86,
+   1.85,
+   1.97,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   2.0,
+   0.1,
+   0.0,
+   1.67,
+   0.72,
+   2.0,
+   0.0,
+   0.0,
+   0.1,
+   0.2,
+   0.35,
+   1.88,
+   1.7,
+   0.42,
+   2.0
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 136.41883464563153,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 33,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "Core CPI m/m",
+    "at": "2026-12-10T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 48678.87474325,
+    "side200": -1,
+    "stack": 0,
+    "st": 1,
+    "dh": 48644.28,
+    "dl": 48116.29,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "EURCHF-15m-1796907600000",
+  "logged": "2026-12-10T14:15+01:00",
+  "bar_t": 1796907600000,
+  "bar_time": "Thu 10 Dec 14:00",
+  "sym": "EURCHF",
+  "tf": "15m",
+  "side": "long",
+  "score": 74,
+  "entry": 0.93228,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.930633,
+  "tp": [
+   0.933927,
+   0.935574,
+   0.937221
+  ],
+  "inv": 0.92601,
+  "votes": [
+   1,
+   -1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.54,
+   1.0,
+   0.0,
+   0.78,
+   1.0,
+   1.0,
+   1.0,
+   1.12,
+   1.15,
+   0.07,
+   0.0,
+   0.12,
+   1.0,
+   0.15,
+   0.0,
+   0.94,
+   0.72,
+   1.0,
+   0.0,
+   0.0,
+   0.1,
+   0.0,
+   0.35,
+   0.88,
+   0.7,
+   0.19,
+   1.0
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.001098030183339092,
+  "filters": {
+   "carry": 2.54,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 95,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "Core CPI m/m",
+    "at": "2026-12-10T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.92882904,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.93409997,
+    "dl": 0.92611998,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
