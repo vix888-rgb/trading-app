@@ -407923,7 +407923,7 @@
   "edge": false,
   "trail_stop": 1.0802231925911994,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "USDCHF-5m-1796994600000",
@@ -408059,7 +408059,7 @@
   "edge": false,
   "trail_stop": 0.8603943239232803,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "USDJPY-5m-1796995200000",
@@ -408424,7 +408424,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.17311747192340324,
@@ -408476,7 +408476,10 @@
   "edge": false,
   "trail_stop": 56.65246988769361,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": 2.38,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-11T16:58+01:00"
  },
  {
   "id": "XRPUSD-5m-1796995800000",
@@ -409587,7 +409590,7 @@
   "edge": false,
   "trail_stop": 3710.2158726186794,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "BTCUSD-15m-1796999400000",
@@ -410710,7 +410713,7 @@
   "edge": false,
   "trail_stop": 1.293885,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-15m-1797003000000",
@@ -410839,6 +410842,142 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.77237,
+  "tp1_hit": false,
+  "bars_open": 0
+ },
+ {
+  "id": "USDJPY-5m-1797004200000",
+  "logged": "2026-12-11T16:58+01:00",
+  "bar_t": 1797004200000,
+  "bar_time": "Fri 11 Dec 16:50",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 52,
+  "entry": 161.284,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.192,
+  "tp": [
+   161.376,
+   161.467,
+   161.559
+  ],
+  "inv": 161.146,
+  "votes": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.54,
+   1.42,
+   0.09,
+   0.52,
+   1.0,
+   1.0,
+   1.12,
+   1.12,
+   1.15,
+   0.48,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.94,
+   1.5,
+   1.0,
+   0.68,
+   0.23,
+   0.1,
+   0.15,
+   0.35,
+   0.88,
+   0.7,
+   0.38,
+   1.0
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.06103743142633936,
+  "filters": {
+   "carry": 2.66,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 64,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.29664483,
+    "side200": -1,
+    "stack": 0,
+    "st": 1,
+    "dh": 161.27999878,
+    "dl": 161.08399963,
+    "brk": 0,
+    "sqz": "fired",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
