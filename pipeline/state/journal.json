@@ -404010,7 +404010,7 @@
   "edge": false,
   "trail_stop": 46818.72,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "EURUSD-15m-1796958900000",
@@ -404423,7 +404423,7 @@
   "edge": false,
   "trail_stop": 1454.83,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "SOLUSD-5m-1796959800000",
@@ -404839,7 +404839,7 @@
   "edge": false,
   "trail_stop": 0.7812,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "ETHUSD-5m-1796960400000",
@@ -405533,7 +405533,7 @@
   "edge": false,
   "trail_stop": 57.92041437762053,
   "tp1_hit": true,
-  "bars_open": 15
+  "bars_open": 16
  },
  {
   "id": "SOLUSD-5m-1796964600000",
@@ -405615,7 +405615,7 @@
    1.39
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.16551890834197183,
@@ -405667,7 +405667,10 @@
   "edge": false,
   "trail_stop": 57.24207563336788,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 42,
+  "R": 2.73,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-11T09:38+01:00"
  },
  {
   "id": "XAUUSD-5m-1796969400000",
@@ -406172,7 +406175,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.456418616529138,
@@ -406224,7 +406227,10 @@
   "edge": false,
   "trail_stop": 1442.8356744661166,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": 0.93,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-11T09:38+01:00"
  },
  {
   "id": "BTCUSD-5m-1796975400000",
@@ -406312,7 +406318,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 123.46869381204823,
@@ -406364,7 +406370,10 @@
   "edge": false,
   "trail_stop": 46469.143,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-11T09:38+01:00"
  },
  {
   "id": "XRPUSD-5m-1796975400000",
@@ -406452,7 +406461,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0018475430987987867,
@@ -406504,6 +406513,9 @@
   "edge": false,
   "trail_stop": 0.777671,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-11T09:38+01:00"
  }
 ]
