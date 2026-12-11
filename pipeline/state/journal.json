@@ -407923,7 +407923,7 @@
   "edge": false,
   "trail_stop": 1.0801068443245978,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 38
  },
  {
   "id": "USDCHF-5m-1796994600000",
@@ -408059,7 +408059,7 @@
   "edge": false,
   "trail_stop": 0.8603943239232803,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 38
  },
  {
   "id": "USDJPY-5m-1796995200000",
@@ -409538,7 +409538,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 6.336488154669868,
@@ -409590,7 +409590,10 @@
   "edge": false,
   "trail_stop": 3710.2158726186794,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": 0.36,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-11T17:28+01:00"
  },
  {
   "id": "BTCUSD-15m-1796999400000",
@@ -410719,7 +410722,7 @@
   "edge": false,
   "trail_stop": 1.293226,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XRPUSD-15m-1797003000000",
@@ -410942,7 +410945,7 @@
   "strategies": [
    "Turtle 20-bar breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.06103743142633936,
@@ -410994,7 +410997,10 @@
   "edge": false,
   "trail_stop": 161.192,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-11T17:28+01:00"
  },
  {
   "id": "ETHUSD-15m-1797003900000",
