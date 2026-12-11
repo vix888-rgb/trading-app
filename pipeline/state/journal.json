@@ -400187,7 +400187,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00030564186031091343,
@@ -400242,7 +400242,10 @@
   "edge": false,
   "trail_stop": 1.291581,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-11T01:56+01:00"
  },
  {
   "id": "EURCHF-1h-1796940000000",
@@ -400600,7 +400603,7 @@
   "strategies": [
    "Wyckoff spring / upthrust"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 147.55751074483373,
@@ -400652,7 +400655,10 @@
   "edge": false,
   "trail_stop": 47263.56,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-11T01:56+01:00"
  },
  {
   "id": "EURUSD-5m-1796944200000",
@@ -401153,7 +401159,7 @@
    2.0
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0023227457702948524,
@@ -401205,7 +401211,10 @@
   "edge": false,
   "trail_stop": 0.7836,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-11T01:56+01:00"
  },
  {
   "id": "XRPUSD-4h-1796932800000",
@@ -401428,7 +401437,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 5.087036893740728,
@@ -401480,7 +401489,10 @@
   "edge": false,
   "trail_stop": 3665.434,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-11T01:56+01:00"
  },
  {
   "id": "SOLUSD-5m-1796949600000",
@@ -401562,7 +401574,7 @@
    1.39
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.17356263304975464,
@@ -401607,6 +401619,144 @@
     "d1": -1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 58.50034,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-11T01:56+01:00"
+ },
+ {
+  "id": "XRPUSD-5m-1796950200000",
+  "logged": "2026-12-11T01:56+01:00",
+  "bar_t": 1796950200000,
+  "bar_time": "Fri 11 Dec 01:50",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -42,
+  "entry": 0.7837,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.786826,
+  "tp": [
+   0.780574,
+   0.777447,
+   0.774321
+  ],
+  "inv": 0.7839,
+  "votes": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "weights": [
+   2.0,
+   0.54,
+   2.0,
+   0.43,
+   0.61,
+   2.0,
+   2.0,
+   2.0,
+   1.97,
+   2.0,
+   0.67,
+   0.0,
+   0.68,
+   2.0,
+   0.0,
+   0.0,
+   1.75,
+   0.72,
+   2.0,
+   0.9,
+   0.0,
+   0.41,
+   0.0,
+   0.58,
+   1.74,
+   1.61,
+   0.21,
+   2.0
+  ],
+  "strategies": [
+   "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0020842588893962848,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 55,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.79461436,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 0.7839,
+    "dl": 0.7762,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
