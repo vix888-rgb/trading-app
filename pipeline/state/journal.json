@@ -410682,7 +410682,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00043900162194591237,
@@ -410734,7 +410734,10 @@
   "edge": false,
   "trail_stop": 1.2920120298947662,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 2.43,
+  "exit": "time exit",
+  "closed_at": "2026-12-11T20:38+01:00"
  },
  {
   "id": "XRPUSD-15m-1797003000000",
@@ -411148,7 +411151,7 @@
   "edge": false,
   "trail_stop": 1454.155,
   "tp1_hit": false,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-15m-1797003900000",
@@ -411422,7 +411425,7 @@
   "edge": false,
   "trail_stop": 161.327,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 36
  },
  {
   "id": "SOLUSD-15m-1797005700000",
@@ -411693,7 +411696,7 @@
   "edge": false,
   "trail_stop": 0.928376,
   "tp1_hit": false,
-  "bars_open": 32
+  "bars_open": 34
  },
  {
   "id": "EURUSD-1h-1797004800000",
@@ -412047,7 +412050,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002972000558178297,
@@ -412102,7 +412105,10 @@
   "edge": false,
   "trail_stop": 1.0786588643864794,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": 0.72,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-11T20:38+01:00"
  },
  {
   "id": "USDCHF-5m-1797009000000",
@@ -412236,7 +412242,7 @@
   "edge": false,
   "trail_stop": 0.86212,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "SOLUSD-15m-1797008400000",
@@ -412368,9 +412374,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 57.4867,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 56.89,
+  "tp1_hit": true,
+  "bars_open": 9
  },
  {
   "id": "SOLUSD-5m-1797009600000",
@@ -412784,7 +412790,7 @@
   "edge": false,
   "trail_stop": 1.291697,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "USDCHF-1h-1797008400000",
@@ -413052,7 +413058,7 @@
   "edge": false,
   "trail_stop": 0.775304,
   "tp1_hit": false,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "XAUUSD-15m-1797012900000",
@@ -413188,7 +413194,7 @@
   "edge": false,
   "trail_stop": 3707.233,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-5m-1797015000000",
@@ -413324,7 +413330,7 @@
   "edge": false,
   "trail_stop": 56.74,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "USDJPY-1h-1797012000000",
@@ -413598,6 +413604,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.770115,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
