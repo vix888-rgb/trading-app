@@ -406801,7 +406801,7 @@
   "edge": false,
   "trail_stop": 57.32861,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1796979000000",
@@ -406935,7 +406935,7 @@
   "edge": false,
   "trail_stop": 1448.077,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1796979000000",
@@ -407071,7 +407071,7 @@
   "edge": false,
   "trail_stop": 0.780439,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "BTCUSD-5m-1796979600000",
@@ -407155,7 +407155,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 130.1741990462006,
@@ -407207,7 +407207,10 @@
   "edge": false,
   "trail_stop": 46637.071,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-11T10:27+01:00"
  },
  {
   "id": "XAUUSD-15m-1796979600000",
@@ -407340,6 +407343,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3711.972,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
