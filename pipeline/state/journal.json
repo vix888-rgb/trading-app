@@ -389457,9 +389457,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 60.297832043680906,
+  "trail_stop": 60.2478320436809,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 31
  },
  {
   "id": "GBPUSD-15m-1796870700000",
@@ -397748,7 +397748,7 @@
   "edge": false,
   "trail_stop": 47506.5,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 15
  },
  {
   "id": "BTCUSD-5m-1796927400000",
@@ -399433,7 +399433,7 @@
   "edge": false,
   "trail_stop": 0.7894,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "BTCUSD-5m-1796938800000",
@@ -400351,7 +400351,7 @@
    "Liquidity Entry Zones",
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0014774660027607387,
@@ -400406,7 +400406,10 @@
   "edge": false,
   "trail_stop": 0.929014,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 9,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-11T10:08+01:00"
  },
  {
   "id": "ETHUSD-1h-1796940000000",
@@ -400540,7 +400543,7 @@
   "edge": false,
   "trail_stop": 1475.318,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "BTCUSD-5m-1796944200000",
@@ -404426,7 +404429,7 @@
   "edge": false,
   "trail_stop": 1454.83,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "SOLUSD-5m-1796959800000",
@@ -405539,7 +405542,7 @@
   "edge": false,
   "trail_stop": 57.92041437762053,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "SOLUSD-5m-1796964600000",
@@ -406662,7 +406665,7 @@
   "edge": false,
   "trail_stop": 47074.522,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  },
  {
   "id": "SOLUSD-5m-1796978400000",
@@ -406798,7 +406801,7 @@
   "edge": false,
   "trail_stop": 57.32861,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-5m-1796979000000",
@@ -406929,7 +406932,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1448.077,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "XRPUSD-5m-1796979000000",
@@ -407052,6 +407058,142 @@
     "brk": 0,
     "sqz": "off",
     "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.780439,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "BTCUSD-5m-1796979600000",
+  "logged": "2026-12-11T10:08+01:00",
+  "bar_t": 1796979600000,
+  "bar_time": "Fri 11 Dec 10:00",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -29,
+  "entry": 46441.81,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 46637.071,
+  "tp": [
+   46246.549,
+   46051.287,
+   45856.026
+  ],
+  "inv": 46876.85,
+  "votes": [
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   2.0,
+   0.86,
+   2.0,
+   0.0,
+   0.96,
+   2.0,
+   1.86,
+   1.85,
+   1.97,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   2.0,
+   0.1,
+   0.0,
+   1.67,
+   0.72,
+   2.0,
+   0.0,
+   0.0,
+   0.1,
+   0.2,
+   0.35,
+   1.88,
+   1.7,
+   0.42,
+   2.0
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 130.1741990462006,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 42,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 47104.45130136,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 46940.0,
+    "dl": 46211.53,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
     "sess": true,
     "gate": false,
     "sgate": false,
