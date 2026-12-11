@@ -402195,7 +402195,7 @@
   "edge": false,
   "trail_stop": 161.406,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "GBPUSD-5m-1796952000000",
@@ -402748,7 +402748,7 @@
   "edge": false,
   "trail_stop": 3666.607,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "SOLUSD-5m-1796953800000",
@@ -403155,7 +403155,7 @@
   "edge": false,
   "trail_stop": 47044.40438214587,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 40
  },
  {
   "id": "ETHUSD-5m-1796955000000",
@@ -403376,7 +403376,7 @@
    1.46
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00029516036761584346,
@@ -403431,7 +403431,10 @@
   "edge": false,
   "trail_stop": 1.2909706757645918,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 38,
+  "R": 0.31,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-11T06:37+01:00"
  },
  {
   "id": "GBPUSD-15m-1796954400000",
@@ -403571,7 +403574,7 @@
   "edge": false,
   "trail_stop": 1.291106,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "ETHUSD-5m-1796956200000",
@@ -403983,7 +403986,7 @@
   "edge": false,
   "trail_stop": 47227.39,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURUSD-15m-1796958900000",
@@ -404120,7 +404123,7 @@
   "edge": true,
   "trail_stop": 1.077938,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "USDCHF-15m-1796958900000",
@@ -404254,7 +404257,7 @@
   "edge": false,
   "trail_stop": 0.863544,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-15m-1796958900000",
@@ -404390,7 +404393,7 @@
   "edge": false,
   "trail_stop": 1467.609,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-5m-1796959800000",
@@ -404806,7 +404809,7 @@
   "edge": false,
   "trail_stop": 0.786896,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1796960400000",
@@ -405167,7 +405170,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.04412948920189482,
@@ -405222,7 +405225,10 @@
   "edge": false,
   "trail_stop": 161.596,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-11T06:37+01:00"
  },
  {
   "id": "EURCHF-15m-1796962500000",
@@ -405360,7 +405366,7 @@
   "edge": false,
   "trail_stop": 0.930477,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-15m-1796962500000",
@@ -405492,9 +405498,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 58.77266,
-  "tp1_hit": false,
-  "bars_open": 3
+  "trail_stop": 58.27,
+  "tp1_hit": true,
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-5m-1796964600000",
@@ -405628,6 +405634,6 @@
   "edge": false,
   "trail_stop": 58.16828,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  }
 ]
