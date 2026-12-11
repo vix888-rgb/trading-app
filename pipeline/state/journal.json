@@ -410731,7 +410731,7 @@
   "edge": false,
   "trail_stop": 1.2920120298947662,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "XRPUSD-15m-1797003000000",
@@ -411145,7 +411145,7 @@
   "edge": false,
   "trail_stop": 1454.155,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "XRPUSD-15m-1797003900000",
@@ -411279,7 +411279,7 @@
   "edge": false,
   "trail_stop": 0.7705,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "USDJPY-5m-1797006600000",
@@ -411416,7 +411416,7 @@
   "edge": false,
   "trail_stop": 161.238,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "SOLUSD-15m-1797005700000",
@@ -411687,7 +411687,7 @@
   "edge": false,
   "trail_stop": 0.928376,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "EURUSD-1h-1797004800000",
@@ -412096,7 +412096,7 @@
   "edge": false,
   "trail_stop": 1.0786588643864794,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDCHF-5m-1797009000000",
@@ -412230,7 +412230,7 @@
   "edge": false,
   "trail_stop": 0.86212,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-15m-1797008400000",
@@ -412364,7 +412364,7 @@
   "edge": false,
   "trail_stop": 57.4867,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-5m-1797009600000",
@@ -412498,7 +412498,7 @@
   "edge": false,
   "trail_stop": 57.01499,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-5m-1797009600000",
@@ -412582,7 +412582,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0027969662182363193,
@@ -412634,7 +412634,10 @@
   "edge": false,
   "trail_stop": 0.767695,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-11T18:48+01:00"
  },
  {
   "id": "GBPUSD-15m-1797009300000",
@@ -412769,6 +412772,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.291697,
+  "tp1_hit": false,
+  "bars_open": 1
  }
 ]
