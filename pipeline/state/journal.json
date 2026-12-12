@@ -389408,7 +389408,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.9169580109202253,
@@ -389462,7 +389462,10 @@
   "edge": false,
   "trail_stop": 59.627832043680904,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 2.06,
+  "exit": "time exit",
+  "closed_at": "2026-12-12T03:08+01:00"
  },
  {
   "id": "GBPUSD-15m-1796870700000",
@@ -397699,7 +397702,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 608.5579415049175,
@@ -397751,7 +397754,10 @@
   "edge": false,
   "trail_stop": 47506.5,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 31,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-12T03:08+01:00"
  },
  {
   "id": "BTCUSD-5m-1796927400000",
@@ -399436,7 +399442,7 @@
   "edge": false,
   "trail_stop": 0.7894,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 29
  },
  {
   "id": "BTCUSD-5m-1796938800000",
@@ -413855,7 +413861,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 16.040663966572765,
@@ -413907,7 +413913,10 @@
   "edge": false,
   "trail_stop": 1460.801,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-12T03:08+01:00"
  },
  {
   "id": "EURCHF-1h-1797022800000",
