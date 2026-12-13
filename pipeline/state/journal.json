@@ -418616,7 +418616,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 172.07872900217131,
@@ -418670,7 +418670,10 @@
   "edge": false,
   "trail_stop": 47913.818,
   "tp1_hit": false,
-  "bars_open": 11
+  "bars_open": 11,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-13T14:50+01:00"
  },
  {
   "id": "SOLUSD-15m-1797158700000",
@@ -419090,7 +419093,7 @@
   "edge": false,
   "trail_stop": 57.74691982780626,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "SOLUSD-15m-1797162300000",
@@ -419226,7 +419229,7 @@
   "edge": false,
   "trail_stop": 57.80589,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "XRPUSD-15m-1797166800000",
@@ -419308,7 +419311,7 @@
    0.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0022969509609076866,
@@ -419363,6 +419366,142 @@
   "edge": false,
   "trail_stop": 0.785545,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-13T14:50+01:00"
+ },
+ {
+  "id": "BTCUSD-15m-1797168600000",
+  "logged": "2026-12-13T14:50+01:00",
+  "bar_t": 1797168600000,
+  "bar_time": "Sun 13 Dec 14:30",
+  "sym": "BTCUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -31,
+  "entry": 47985.0,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 48235.702,
+  "tp": [
+   47734.298,
+   47483.595,
+   47232.893
+  ],
+  "inv": 48688.0,
+  "votes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.4,
+   1.47,
+   0.0,
+   0.85,
+   1.33,
+   0.98,
+   1.26,
+   1.06,
+   0.74,
+   0.0,
+   0.0,
+   0.17,
+   1.0,
+   0.15,
+   0.0,
+   0.67,
+   0.57,
+   1.23,
+   0.09,
+   0.12,
+   0.13,
+   0.0,
+   0.52,
+   0.64,
+   0.84,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "ICT/SMC sweep + CHoCH"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 167.1348982302167,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 50,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 47773.07923602,
+    "side200": 1,
+    "stack": 0,
+    "st": -1,
+    "dh": 48471.44,
+    "dl": 47507.97,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
