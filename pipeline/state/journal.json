@@ -419511,7 +419511,7 @@
   "edge": false,
   "trail_stop": 47985.0,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 15
  },
  {
   "id": "BTCUSD-5m-1797175200000",
@@ -419873,7 +419873,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.002275020263049621,
@@ -419928,7 +419928,10 @@
   "edge": false,
   "trail_stop": 0.785513,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 3,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-13T18:31+01:00"
  },
  {
   "id": "SOLUSD-5m-1797179700000",
@@ -420350,6 +420353,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.7846,
+  "tp1_hit": true,
+  "bars_open": 2
  }
 ]
