@@ -419180,7 +419180,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.21725960092458355,
@@ -419232,7 +419232,10 @@
   "edge": false,
   "trail_stop": 57.48,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 19,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-13T18:01+01:00"
  },
  {
   "id": "XRPUSD-15m-1797166800000",
@@ -419508,7 +419511,7 @@
   "edge": false,
   "trail_stop": 47985.0,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "BTCUSD-5m-1797175200000",
@@ -419925,7 +419928,7 @@
   "edge": false,
   "trail_stop": 0.785513,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-5m-1797179700000",
@@ -420206,6 +420209,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 57.63413,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
