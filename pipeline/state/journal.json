@@ -433558,7 +433558,7 @@
    0.95
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.001321664983472821,
@@ -433610,7 +433610,10 @@
   "edge": false,
   "trail_stop": 0.777282,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-14T16:15+01:00"
  },
  {
   "id": "BTCUSD-5m-1797258300000",
@@ -434114,7 +434117,7 @@
    "TSMOM multi-lookback trend",
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00031359965807296707,
@@ -434166,7 +434169,10 @@
   "edge": false,
   "trail_stop": 1.0755,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-14T16:15+01:00"
  },
  {
   "id": "GBPUSD-5m-1797258900000",
@@ -434254,7 +434260,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003950689132027164,
@@ -434306,7 +434312,10 @@
   "edge": false,
   "trail_stop": 1.287018,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-14T16:15+01:00"
  },
  {
   "id": "BTCUSD-5m-1797259500000",
@@ -434390,7 +434399,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 125.28256766702988,
@@ -434442,7 +434451,10 @@
   "edge": false,
   "trail_stop": 46809.31,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-14T16:15+01:00"
  },
  {
   "id": "EURCHF-15m-1797259500000",
@@ -434580,6 +434592,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.929501,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
