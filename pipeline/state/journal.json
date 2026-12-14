@@ -429265,9 +429265,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7831,
+  "trail_stop": 0.7819754802870434,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "GBPUSD-15m-1797235200000",
@@ -429407,7 +429407,7 @@
   "edge": false,
   "trail_stop": 1.2880477454313535,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "USDCHF-15m-1797236100000",
@@ -429548,7 +429548,7 @@
   "edge": false,
   "trail_stop": 0.8657987919465266,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 31
  },
  {
   "id": "GBPUSD-5m-1797236700000",
@@ -430111,7 +430111,7 @@
   "edge": true,
   "trail_stop": 1.0763906707334687,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 30
  },
  {
   "id": "SOLUSD-15m-1797237000000",
@@ -434547,7 +434547,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0008862348373307751,
@@ -434604,7 +434604,10 @@
   "edge": false,
   "trail_stop": 0.93083,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-14T17:25+01:00"
  },
  {
   "id": "EURUSD-5m-1797261300000",
@@ -434688,7 +434691,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003243764562835767,
@@ -434740,7 +434743,10 @@
   "edge": false,
   "trail_stop": 1.074922,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-14T17:25+01:00"
  },
  {
   "id": "USDJPY-15m-1797261300000",
@@ -434879,7 +434885,7 @@
   "edge": false,
   "trail_stop": 161.777,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "GBPUSD-5m-1797261900000",
@@ -435293,7 +435299,7 @@
   "edge": false,
   "trail_stop": 3682.014,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "BTCUSD-1h-1797260400000",
@@ -435702,6 +435708,274 @@
     "d1": -1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.287199,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "XAUUSD-15m-1797264000000",
+  "logged": "2026-12-14T17:25+01:00",
+  "bar_t": 1797264000000,
+  "bar_time": "Mon 14 Dec 17:00",
+  "sym": "XAUUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -71,
+  "entry": 3676.669,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3691.461,
+  "tp": [
+   3661.877,
+   3647.085,
+   3632.292
+  ],
+  "inv": 3717.334,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.4,
+   0.93,
+   0.09,
+   0.42,
+   1.0,
+   0.93,
+   0.94,
+   0.83,
+   0.84,
+   0.48,
+   0.0,
+   0.46,
+   1.27,
+   0.0,
+   0.0,
+   0.67,
+   0.57,
+   0.9,
+   0.01,
+   0.0,
+   0.13,
+   0.0,
+   0.21,
+   0.64,
+   0.62,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 9.861442899604695,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 56,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3713.74500075,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 3717.33393,
+    "dl": 3665.15174,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "EURUSD-5m-1797264900000",
+  "logged": "2026-12-14T17:25+01:00",
+  "bar_t": 1797264900000,
+  "bar_time": "Mon 14 Dec 17:15",
+  "sym": "EURUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -32,
+  "entry": 1.075038,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.075481,
+  "tp": [
+   1.074594,
+   1.074151,
+   1.073707
+  ],
+  "inv": 1.075269,
+  "votes": [
+   -1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.58,
+   0.93,
+   0.0,
+   0.79,
+   1.0,
+   0.93,
+   1.0,
+   0.83,
+   0.84,
+   0.73,
+   0.0,
+   0.0,
+   1.04,
+   0.8,
+   0.0,
+   0.67,
+   1.19,
+   0.89,
+   0.0,
+   0.0,
+   0.29,
+   0.21,
+   0.27,
+   0.64,
+   0.68,
+   0.28,
+   1.0
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0002956294534111509,
+  "filters": {
+   "carry": -1.64,
+   "carryDir": -1,
+   "vol": true,
+   "atrPct": 88,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.0769848,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 1.07619452,
+    "dl": 1.07434464,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
