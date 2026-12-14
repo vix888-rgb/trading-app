@@ -413224,7 +413224,7 @@
   "edge": false,
   "trail_stop": 3721.784,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "SOLUSD-5m-1797015000000",
@@ -416116,7 +416116,7 @@
   "strategies": [
    "Wyckoff spring / upthrust"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00026923825278580584,
@@ -416171,7 +416171,10 @@
   "edge": false,
   "trail_stop": 0.8625,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-14T01:32+01:00"
  },
  {
   "id": "BTCUSD-15m-1797120000000",
@@ -421572,7 +421575,7 @@
    0.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 143.34832835539538,
@@ -421627,7 +421630,10 @@
   "edge": false,
   "trail_stop": 47999.302,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-14T01:32+01:00"
  },
  {
   "id": "ETHUSD-15m-1797203700000",
@@ -421711,7 +421717,7 @@
   "strategies": [
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.89247709272167,
@@ -421768,7 +421774,10 @@
   "edge": false,
   "trail_stop": 1480.339,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 3,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-14T01:32+01:00"
  },
  {
   "id": "SOLUSD-15m-1797203700000",
@@ -421852,7 +421861,7 @@
   "strategies": [
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.21758269076749265,
@@ -421906,7 +421915,10 @@
   "edge": false,
   "trail_stop": 57.90637,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 3,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-14T01:32+01:00"
  },
  {
   "id": "SOLUSD-5m-1797204900000",
@@ -422129,7 +422141,7 @@
   "strategies": [
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0025033130575762264,
@@ -422186,7 +422198,10 @@
   "edge": false,
   "trail_stop": 0.789555,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-14T01:32+01:00"
  },
  {
   "id": "BTCUSD-5m-1797207300000",
@@ -422321,7 +422336,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 47783.361,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "ETHUSD-5m-1797207300000",
@@ -422454,7 +422472,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1475.825,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "XRPUSD-5m-1797207300000",
@@ -422589,6 +422610,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.7907,
+  "tp1_hit": true,
+  "bars_open": 2
  }
 ]
