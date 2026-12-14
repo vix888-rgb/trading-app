@@ -422764,7 +422764,7 @@
   "edge": false,
   "trail_stop": 0.8630212149338156,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "BTCUSD-15m-1797208200000",
@@ -423550,7 +423550,7 @@
    "TSMOM multi-lookback trend",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00021150445080894573,
@@ -423605,7 +423605,10 @@
   "edge": false,
   "trail_stop": 1.2914516820564705,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": 0.06,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-14T03:43+01:00"
  },
  {
   "id": "XAUUSD-5m-1797212700000",
@@ -423880,7 +423883,7 @@
   "edge": false,
   "trail_stop": 0.930259,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "EURUSD-5m-1797213300000",
@@ -424450,7 +424453,7 @@
   "edge": false,
   "trail_stop": 3727.451,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1797214500000",
@@ -424534,7 +424537,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00019343901166488662,
@@ -424589,7 +424592,10 @@
   "edge": false,
   "trail_stop": 1.07869,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-14T03:43+01:00"
  },
  {
   "id": "USDJPY-5m-1797214500000",
@@ -424730,7 +424736,7 @@
   "edge": false,
   "trail_stop": 161.352,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "BTCUSD-15m-1797214500000",
@@ -424867,6 +424873,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 48003.688,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
