@@ -413224,7 +413224,7 @@
   "edge": false,
   "trail_stop": 3721.784,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 23
  },
  {
   "id": "SOLUSD-5m-1797015000000",
@@ -422761,7 +422761,7 @@
   "edge": false,
   "trail_stop": 0.86278,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "BTCUSD-15m-1797208200000",
@@ -422900,9 +422900,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 47975.464,
-  "tp1_hit": false,
-  "bars_open": 1
+  "trail_stop": 47730.82,
+  "tp1_hit": true,
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-15m-1797208200000",
@@ -423036,7 +423036,7 @@
   "edge": false,
   "trail_stop": 57.96212,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-5m-1797210300000",
@@ -423159,6 +423159,140 @@
     "brk": 0,
     "sqz": "off",
     "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 57.54,
+  "tp1_hit": true,
+  "bars_open": 2
+ },
+ {
+  "id": "ETHUSD-15m-1797210000000",
+  "logged": "2026-12-14T02:22+01:00",
+  "bar_t": 1797210000000,
+  "bar_time": "Mon 14 Dec 02:00",
+  "sym": "ETHUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -58,
+  "entry": 1470.21,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1478.616,
+  "tp": [
+   1461.804,
+   1453.399,
+   1444.993
+  ],
+  "inv": 1484.37,
+  "votes": [
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.5,
+   1.38,
+   0.21,
+   1.14,
+   1.27,
+   1.45,
+   1.48,
+   1.33,
+   1.04,
+   0.0,
+   0.44,
+   0.29,
+   1.0,
+   0.15,
+   0.0,
+   1.29,
+   0.57,
+   1.17,
+   0.27,
+   0.49,
+   0.63,
+   0.0,
+   0.53,
+   0.87,
+   0.93,
+   0.16,
+   0.85
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 5.603670620462017,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 78,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1470.84447703,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 1484.37,
+    "dl": 1466.0,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
     "sess": false,
     "gate": false,
     "sgate": false,
