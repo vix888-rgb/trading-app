@@ -451326,7 +451326,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0006665053190928541,
@@ -451381,7 +451381,10 @@
   "edge": false,
   "trail_stop": 0.93267,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-15T17:28+01:00"
  },
  {
   "id": "EURUSD-15m-1797343200000",
@@ -452441,7 +452444,7 @@
    0.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 6.412582181174205,
@@ -452493,7 +452496,10 @@
   "edge": false,
   "trail_stop": 1393.559,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-15T17:28+01:00"
  },
  {
   "id": "SOLUSD-5m-1797349800000",
@@ -452627,7 +452633,7 @@
   "edge": false,
   "trail_stop": 55.81006,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1797349800000",
@@ -452761,7 +452767,7 @@
   "edge": false,
   "trail_stop": 0.749232,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDCHF-15m-1797349500000",
@@ -453170,6 +453176,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 45247.266,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
