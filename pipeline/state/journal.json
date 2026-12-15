@@ -446066,7 +446066,7 @@
   "edge": false,
   "trail_stop": 161.841,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "ETHUSD-15m-1797319800000",
@@ -448149,7 +448149,7 @@
   "edge": false,
   "trail_stop": 0.931031,
   "tp1_hit": false,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "EURCHF-15m-1797327900000",
@@ -448289,7 +448289,7 @@
   "edge": false,
   "trail_stop": 0.930397,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "ETHUSD-15m-1797327900000",
@@ -448711,7 +448711,7 @@
   "edge": false,
   "trail_stop": 0.86794,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "GBPUSD-15m-1797328800000",
@@ -448848,7 +448848,7 @@
   "edge": false,
   "trail_stop": 1.2841062914604675,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "USDCHF-5m-1797330600000",
@@ -449123,7 +449123,7 @@
   "edge": false,
   "trail_stop": 1.2828606688008632,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "BTCUSD-1h-1797328800000",
@@ -449393,7 +449393,7 @@
   "edge": false,
   "trail_stop": 0.86807,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "XAUUSD-5m-1797334200000",
@@ -449674,7 +449674,7 @@
   "edge": true,
   "trail_stop": 1.07412,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1797336000000",
@@ -449901,7 +449901,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.036805952158306524,
@@ -449953,7 +449953,10 @@
   "edge": false,
   "trail_stop": 161.991,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-15T13:48+01:00"
  },
  {
   "id": "EURUSD-5m-1797337800000",
@@ -450035,7 +450038,7 @@
    1.0
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002139214243300161,
@@ -450083,6 +450086,142 @@
     "d1": -1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.073743,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-15T13:48+01:00"
+ },
+ {
+  "id": "USDJPY-5m-1797338400000",
+  "logged": "2026-12-15T13:48+01:00",
+  "bar_t": 1797338400000,
+  "bar_time": "Tue 15 Dec 13:40",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 62,
+  "entry": 161.985,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.924,
+  "tp": [
+   162.046,
+   162.107,
+   162.167
+  ],
+  "inv": 161.824,
+  "votes": [
+   1,
+   -1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.4,
+   0.93,
+   0.81,
+   0.3,
+   1.0,
+   0.93,
+   0.94,
+   0.83,
+   0.84,
+   0.94,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.67,
+   0.57,
+   0.89,
+   0.74,
+   0.0,
+   0.13,
+   0.0,
+   0.21,
+   0.64,
+   0.56,
+   1.13,
+   0.85
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.04051587849711244,
+  "filters": {
+   "carry": 2.91,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 57,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.84048872,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 162.09199524,
+    "dl": 161.8730011,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
