@@ -437821,7 +437821,7 @@
   "edge": false,
   "trail_stop": 0.929765,
   "tp1_hit": false,
-  "bars_open": 43
+  "bars_open": 44
  },
  {
   "id": "EURUSD-5m-1797274500000",
@@ -438095,7 +438095,7 @@
   "edge": false,
   "trail_stop": 45356.18398661809,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 41
  },
  {
   "id": "ETHUSD-15m-1797274800000",
@@ -438229,7 +438229,7 @@
   "edge": false,
   "trail_stop": 1396.4677525531715,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 41
  },
  {
   "id": "USDJPY-5m-1797276000000",
@@ -438787,7 +438787,7 @@
   "edge": false,
   "trail_stop": 0.7501391810316149,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 37
  },
  {
   "id": "GBPUSD-15m-1797278400000",
@@ -438924,7 +438924,7 @@
   "edge": false,
   "trail_stop": 1.285099,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 37
  },
  {
   "id": "GBPUSD-5m-1797279600000",
@@ -440321,7 +440321,7 @@
   "edge": false,
   "trail_stop": 0.86691,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 25
  },
  {
   "id": "USDCHF-5m-1797290400000",
@@ -441566,7 +441566,7 @@
   "edge": false,
   "trail_stop": 55.79,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "USDJPY-5m-1797301200000",
@@ -441844,7 +441844,7 @@
   "edge": false,
   "trail_stop": 0.93117,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 38
  },
  {
   "id": "GBPUSD-5m-1797304200000",
@@ -442120,7 +442120,7 @@
   "edge": false,
   "trail_stop": 0.8671,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "EURUSD-5m-1797306000000",
@@ -442257,9 +442257,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.074265,
-  "tp1_hit": false,
-  "bars_open": 20
+  "trail_stop": 1.073998,
+  "tp1_hit": true,
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-5m-1797306000000",
@@ -442532,9 +442532,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 44943.552270832806,
+  "trail_stop": 44881.27227083281,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "ETHUSD-4h-1797292800000",
@@ -443925,7 +443925,7 @@
   "edge": false,
   "trail_stop": 1382.43,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1797310800000",
@@ -444059,7 +444059,7 @@
   "edge": false,
   "trail_stop": 0.7427,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDJPY-15m-1797310800000",
@@ -444198,6 +444198,139 @@
   "edge": false,
   "trail_stop": 161.741,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
+ },
+ {
+  "id": "SOLUSD-5m-1797312600000",
+  "logged": "2026-12-15T06:35+01:00",
+  "bar_t": 1797312600000,
+  "bar_time": "Tue 15 Dec 06:30",
+  "sym": "SOLUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -26,
+  "entry": 55.15,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 55.40213,
+  "tp": [
+   54.89787,
+   54.64574,
+   54.39361
+  ],
+  "inv": 55.6,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.4,
+   0.93,
+   0.0,
+   0.28,
+   1.0,
+   0.93,
+   0.94,
+   0.68,
+   0.69,
+   0.17,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.67,
+   1.39,
+   0.89,
+   0.0,
+   0.0,
+   0.13,
+   0.81,
+   0.21,
+   0.64,
+   0.56,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.16808694477858846,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 53,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 56.17738498,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 55.6,
+    "dl": 54.81,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
