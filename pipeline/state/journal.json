@@ -444092,7 +444092,7 @@
   "edge": false,
   "trail_stop": 0.7395726902492621,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "USDJPY-15m-1797310800000",
@@ -447106,7 +447106,7 @@
    "Wyckoff spring / upthrust",
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 5.248559410564614,
@@ -447158,7 +447158,10 @@
   "edge": false,
   "trail_stop": 1376.043,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-15T09:57+01:00"
  },
  {
   "id": "SOLUSD-5m-1797323400000",
@@ -447240,7 +447243,7 @@
    0.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.18404749112961688,
@@ -447292,7 +447295,10 @@
   "edge": false,
   "trail_stop": 55.46607,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-15T09:57+01:00"
  },
  {
   "id": "GBPUSD-15m-1797323400000",
@@ -447425,6 +447431,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.285283,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
