@@ -437769,7 +437769,7 @@
    "TSMOM multi-lookback trend",
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0008430152766523486,
@@ -437821,7 +437821,10 @@
   "edge": false,
   "trail_stop": 0.929765,
   "tp1_hit": false,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 0.41,
+  "exit": "time exit",
+  "closed_at": "2026-12-15T07:37+01:00"
  },
  {
   "id": "EURUSD-5m-1797274500000",
@@ -438093,9 +438096,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 45112.90398661809,
+  "trail_stop": 44943.90398661809,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 45
  },
  {
   "id": "ETHUSD-15m-1797274800000",
@@ -438229,7 +438232,7 @@
   "edge": false,
   "trail_stop": 1396.4677525531715,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 45
  },
  {
   "id": "USDJPY-5m-1797276000000",
@@ -438785,9 +438788,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7483391810316149,
+  "trail_stop": 0.7479391810316149,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 41
  },
  {
   "id": "GBPUSD-15m-1797278400000",
@@ -438924,7 +438927,7 @@
   "edge": false,
   "trail_stop": 1.285099,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 41
  },
  {
   "id": "GBPUSD-5m-1797279600000",
@@ -440321,7 +440324,7 @@
   "edge": false,
   "trail_stop": 0.86691,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 29
  },
  {
   "id": "USDCHF-5m-1797290400000",
@@ -441566,7 +441569,7 @@
   "edge": false,
   "trail_stop": 55.79,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "USDJPY-5m-1797301200000",
@@ -442123,7 +442126,7 @@
   "edge": false,
   "trail_stop": 0.8676218048052168,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 36
  },
  {
   "id": "EURUSD-5m-1797306000000",
@@ -442538,9 +442541,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 44624.73227083281,
+  "trail_stop": 44531.27227083281,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "ETHUSD-4h-1797292800000",
@@ -443931,7 +443934,7 @@
   "edge": false,
   "trail_stop": 1382.43,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "XRPUSD-5m-1797310800000",
@@ -444063,9 +444066,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7427,
+  "trail_stop": 0.7423726902492621,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "USDJPY-15m-1797310800000",
@@ -444204,7 +444207,7 @@
   "edge": false,
   "trail_stop": 161.741,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "SOLUSD-5m-1797312600000",
@@ -444340,7 +444343,7 @@
   "edge": false,
   "trail_stop": 55.40213,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "EURUSD-5m-1797313800000",
@@ -444618,7 +444621,7 @@
   "edge": false,
   "trail_stop": 1.0735570573653992,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "GBPUSD-5m-1797315000000",
@@ -444761,6 +444764,143 @@
   "edge": false,
   "trail_stop": 1.284272,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "EURCHF-5m-1797316200000",
+  "logged": "2026-12-15T07:37+01:00",
+  "bar_t": 1797316200000,
+  "bar_time": "Tue 15 Dec 07:30",
+  "sym": "EURCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 26,
+  "entry": 0.93177,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.930893,
+  "tp": [
+   0.932647,
+   0.933524,
+   0.934401
+  ],
+  "inv": 0.93093,
+  "votes": [
+   1,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.53,
+   0.93,
+   0.0,
+   0.7,
+   1.19,
+   0.93,
+   0.94,
+   0.83,
+   0.84,
+   0.0,
+   0.0,
+   0.17,
+   1.0,
+   0.15,
+   0.0,
+   0.67,
+   0.57,
+   0.89,
+   0.0,
+   0.0,
+   0.13,
+   0.51,
+   0.21,
+   0.8,
+   1.21,
+   0.47,
+   0.85
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust",
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0005845665426795224,
+  "filters": {
+   "carry": 2.54,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 52,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 0.93087,
+    "hi": 0.9321,
+    "src": "5m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.93113933,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.9321,
+    "dl": 0.93093002,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
