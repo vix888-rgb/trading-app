@@ -451378,7 +451378,7 @@
   "edge": false,
   "trail_stop": 0.93267,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "EURUSD-15m-1797343200000",
@@ -451740,7 +451740,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.23317092343349496,
@@ -451792,7 +451792,10 @@
   "edge": false,
   "trail_stop": 55.43,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-15T16:28+01:00"
  },
  {
   "id": "XRPUSD-5m-1797347400000",
@@ -451878,7 +451881,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "AB=CD (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00282690226832953,
@@ -451927,6 +451930,11 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.74634,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-15T16:28+01:00"
  }
 ]
