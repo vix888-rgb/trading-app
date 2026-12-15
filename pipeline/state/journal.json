@@ -437815,7 +437815,7 @@
   "edge": false,
   "trail_stop": 0.929765,
   "tp1_hit": false,
-  "bars_open": 34
+  "bars_open": 35
  },
  {
   "id": "EURUSD-5m-1797274500000",
@@ -438089,7 +438089,7 @@
   "edge": false,
   "trail_stop": 45948.90398661809,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "ETHUSD-15m-1797274800000",
@@ -438223,7 +438223,7 @@
   "edge": false,
   "trail_stop": 1396.4677525531715,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "USDJPY-5m-1797276000000",
@@ -438781,7 +438781,7 @@
   "edge": false,
   "trail_stop": 0.7524391810316149,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 28
  },
  {
   "id": "GBPUSD-15m-1797278400000",
@@ -438918,7 +438918,7 @@
   "edge": false,
   "trail_stop": 1.285099,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 28
  },
  {
   "id": "GBPUSD-5m-1797279600000",
@@ -440315,7 +440315,7 @@
   "edge": false,
   "trail_stop": 0.865977,
   "tp1_hit": false,
-  "bars_open": 15
+  "bars_open": 16
  },
  {
   "id": "USDCHF-5m-1797290400000",
@@ -440451,7 +440451,7 @@
   "edge": false,
   "trail_stop": 0.86688,
   "tp1_hit": true,
-  "bars_open": 43
+  "bars_open": 45
  },
  {
   "id": "SOLUSD-5m-1797291600000",
@@ -440585,7 +440585,7 @@
   "edge": false,
   "trail_stop": 55.68,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 42
  },
  {
   "id": "XRPUSD-5m-1797291600000",
@@ -440719,7 +440719,7 @@
   "edge": false,
   "trail_stop": 0.750849,
   "tp1_hit": false,
-  "bars_open": 40
+  "bars_open": 42
  },
  {
   "id": "GBPUSD-5m-1797291600000",
@@ -440995,7 +440995,7 @@
   "edge": false,
   "trail_stop": 45821.07,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 40
  },
  {
   "id": "ETHUSD-5m-1797292200000",
@@ -441129,7 +441129,7 @@
   "edge": false,
   "trail_stop": 1388.01,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 40
  },
  {
   "id": "EURUSD-5m-1797292800000",
@@ -441543,9 +441543,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 56.30873,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 55.79,
+  "tp1_hit": true,
+  "bars_open": 9
  },
  {
   "id": "USDJPY-5m-1797301200000",
@@ -441823,6 +441823,142 @@
   "edge": false,
   "trail_stop": 0.930333,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
+ },
+ {
+  "id": "GBPUSD-5m-1797304200000",
+  "logged": "2026-12-15T04:16+01:00",
+  "bar_t": 1797304200000,
+  "bar_time": "Tue 15 Dec 04:10",
+  "sym": "GBPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -58,
+  "entry": 1.28434,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.284631,
+  "tp": [
+   1.284049,
+   1.283758,
+   1.283467
+  ],
+  "inv": 1.284505,
+  "votes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.32,
+   0.4,
+   1.2,
+   0.0,
+   0.49,
+   1.25,
+   1.4,
+   1.64,
+   0.83,
+   0.84,
+   0.41,
+   0.0,
+   0.32,
+   1.98,
+   0.9,
+   0.0,
+   1.27,
+   0.73,
+   0.9,
+   0.0,
+   0.62,
+   0.13,
+   0.0,
+   0.32,
+   0.85,
+   0.72,
+   0.16,
+   1.64
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.00019403086166419105,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 21,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1.28374648,
+    "hi": 1.28450501,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.28591213,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1.28488457,
+    "dl": 1.28374648,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
