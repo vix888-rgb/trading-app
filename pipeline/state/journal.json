@@ -446072,7 +446072,7 @@
   "edge": false,
   "trail_stop": 161.841,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 24
  },
  {
   "id": "ETHUSD-15m-1797319800000",
@@ -448155,7 +448155,7 @@
   "edge": false,
   "trail_stop": 0.931031,
   "tp1_hit": false,
-  "bars_open": 42
+  "bars_open": 44
  },
  {
   "id": "EURCHF-15m-1797327900000",
@@ -448295,7 +448295,7 @@
   "edge": false,
   "trail_stop": 0.930397,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 15
  },
  {
   "id": "ETHUSD-15m-1797327900000",
@@ -448717,7 +448717,7 @@
   "edge": false,
   "trail_stop": 0.86794,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "GBPUSD-15m-1797328800000",
@@ -448854,7 +448854,7 @@
   "edge": false,
   "trail_stop": 1.2841062914604675,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "USDCHF-5m-1797330600000",
@@ -449353,7 +449353,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0004091039485853334,
@@ -449405,7 +449405,10 @@
   "edge": false,
   "trail_stop": 0.86807,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-15T14:48+01:00"
  },
  {
   "id": "XAUUSD-5m-1797334200000",
@@ -449686,7 +449689,7 @@
   "edge": true,
   "trail_stop": 1.07412,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURUSD-5m-1797336000000",
@@ -450378,7 +450381,7 @@
   "edge": false,
   "trail_stop": 1.282907,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "EURUSD-5m-1797339600000",
@@ -450790,6 +450793,149 @@
     "gate": false,
     "sgate": false,
     "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 161.974,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "XAUUSD-5m-1797342000000",
+  "logged": "2026-12-15T14:48+01:00",
+  "bar_t": 1797342000000,
+  "bar_time": "Tue 15 Dec 14:40",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -65,
+  "entry": 3693.086,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3699.673,
+  "tp": [
+   3686.499,
+   3679.912,
+   3673.325
+  ],
+  "inv": 3712.228,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.14,
+   0.4,
+   1.02,
+   0.04,
+   0.38,
+   1.31,
+   1.33,
+   1.21,
+   0.83,
+   0.84,
+   0.0,
+   0.23,
+   0.0,
+   1.33,
+   0.0,
+   0.0,
+   1.02,
+   0.99,
+   1.29,
+   0.16,
+   0.58,
+   0.13,
+   0.0,
+   0.21,
+   0.74,
+   1.1,
+   0.22,
+   0.85
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "ICT/SMC sweep + CHoCH",
+   "MTF top-down pullback",
+   "TSMOM multi-lookback trend",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 4.391379551174219,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 78,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "Core PPI m/m",
+    "at": "2026-12-15T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3694.8838907,
+    "side200": -1,
+    "stack": 1,
+    "st": -1,
+    "dh": 3712.22808,
+    "dl": 3692.89856,
+    "brk": -1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
     "dgate": false,
     "vx": true,
     "vxgate": false
