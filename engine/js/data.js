@@ -9,6 +9,7 @@ let indexDoc = null;
 let indexAt = 0;
 
 const INTERVAL = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1D": "1d" };
+const BQ = "https://biquote.io/api";
 const LIMITS = { "1m": 1000, "5m": 1500, "15m": 3000, "1h": 2500, "4h": 1500, "1D": 1000 };
 
 async function fetchJson(url, ms = 20000) {
@@ -74,6 +75,42 @@ export async function binanceKlines(code, interval, total) {
   return rowsToBars(pages.flat());
 }
 
+export async function biquoteQuote(symbol) {
+  const row = await fetchJson(`${BQ}/${encodeURIComponent(symbol)}`, 8000);
+  const bid = +row.bid;
+  const ask = +row.ask;
+  if (!(bid > 0)) throw new Error(row.msg || "quote");
+  const time = Date.parse(row.timestamp);
+  return {
+    bid, ask,
+    mid: ask > 0 ? (bid + ask) / 2 : bid,
+    spread: ask > bid ? ask - bid : 0,
+    time: Number.isFinite(time) ? time : Date.now(),
+    dayPct: Number.isFinite(+row.dayDiffPercent) ? +row.dayDiffPercent : null,
+  };
+}
+
+export async function biquoteKlines(symbol, tf, limit) {
+  const interval = INTERVAL[tf] || "15m";
+  const doc = await fetchJson(`${BQ}/${encodeURIComponent(symbol)}/ohlc?interval=${interval}&limit=${Math.min(limit || 300, 1000)}`);
+  const map = new Map();
+  for (const bar of doc.bars || []) {
+    const t = Date.parse(bar.openTime);
+    const o = +bar.open, h = +bar.high, l = +bar.low, c = +bar.close;
+    if (!Number.isFinite(t) || ![o, h, l, c].every(Number.isFinite)) continue;
+    map.set(t, { t, o, h, l, c, v: +bar.tickVolume || +bar.volume || 0, open: !!bar.isOpen });
+  }
+  const all = [...map.values()].sort((a, b) => a.t - b.t);
+  const step = TF_MS[tf] || 900000;
+  const closed = [];
+  let forming = null;
+  for (const bar of all) {
+    if (bar.open || bar.t + step > Date.now()) forming = bar;
+    else closed.push(bar);
+  }
+  return { closed, forming };
+}
+
 export async function ticker(code) {
   const url = `https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${encodeURIComponent(code)}`;
   const row = await fetchJson(url, 8000);
@@ -111,12 +148,27 @@ export async function loadSeries(spec, tf, limit) {
   const want = limit || LIMITS[tf] || 1000;
   const key = `${spec.id}|${tf}`;
   const hit = cache.get(key);
-  const ttl = spec.source === "binance" ? 25_000 : 90_000;
-  if (hit && hit.closed.length >= Math.min(want, 50) && Date.now() - hit.at < ttl && hit.closed.length >= want) {
-    return hit;
-  }
+  const ttl = spec.source === "published" ? 90_000 : 12_000;
+  const enough = hit && (spec.source === "biquote" ? hit.closed.length >= 20 : hit.closed.length >= want);
+  if (enough && Date.now() - hit.at < ttl) return hit;
   let closed, forming, source, generatedAt;
-  if (spec.source === "binance") {
+  if (spec.source === "biquote") {
+    try {
+      const got = await biquoteKlines(spec.code, tf, want);
+      closed = got.closed;
+      forming = got.forming;
+      source = { kind: "live", vendor: "OTC spot", code: spec.code, basis: "biquote" };
+      generatedAt = Date.now();
+    } catch (err) {
+      const index = await loadIndex(true);
+      const got = await publishedSeries(spec.id, tf, index);
+      closed = got.closed;
+      forming = got.forming;
+      source = sourceOf(spec, got.meta, "delayed");
+      source.reason = String(err.message || err);
+      generatedAt = index.generatedAt;
+    }
+  } else if (spec.source === "binance") {
     try {
       const got = await binanceKlines(spec.code, INTERVAL[tf], want);
       closed = got.closed;
@@ -175,6 +227,7 @@ export function clearSeries(id) {
 }
 
 export function loadTail(spec, tf) {
-  if (spec.source !== "binance") return Promise.resolve(null);
-  return binanceKlines(spec.code, INTERVAL[tf], 3);
+  if (spec.source === "binance") return binanceKlines(spec.code, INTERVAL[tf], 3);
+  if (spec.source === "biquote") return biquoteKlines(spec.code, tf, 5);
+  return Promise.resolve(null);
 }

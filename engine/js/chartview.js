@@ -48,6 +48,24 @@ export function mountChart(el, overlay, hooks) {
   let priceLines = [];
   let raf = 0;
   let lastCandleTime = 0;
+  let placed = [];
+
+  function capN() {
+    return Math.max(1, Math.min(12, model?.labelN || 3));
+  }
+
+  function mark(x, y, text, color) {
+    if (x == null || y == null || !text) return;
+    let yy = y;
+    for (let i = 0; i < 8; i++) {
+      if (!placed.some((p) => Math.abs(p.x - x) < 32 && Math.abs(p.y - yy) < 11)) break;
+      yy += 11;
+    }
+    placed.push({ x, y: yy });
+    ctx.fillStyle = color;
+    ctx.font = "10px -apple-system, sans-serif";
+    ctx.fillText(text, x + 2, yy);
+  }
 
   function resize() {
     const w = el.clientWidth;
@@ -172,8 +190,10 @@ export function mountChart(el, overlay, hooks) {
       return;
     }
     const have = new Set(rows.map((r) => r.time));
+    const recent = model.signals.filter((sig) => !sig.waiting).slice(-capN());
+    const ids = new Set(recent.map((sig) => sig.id));
     const markers = [];
-    for (const sig of model.signals) {
+    for (const sig of recent) {
       const time = Math.floor(sig.time / 1000);
       if (!have.has(time)) continue;
       markers.push({
@@ -181,11 +201,11 @@ export function mountChart(el, overlay, hooks) {
         position: sig.dir === 1 ? "belowBar" : "aboveBar",
         color: sig.dir === 1 ? "#1fa971" : "#e24b4b",
         shape: sig.dir === 1 ? "arrowUp" : "arrowDown",
-        text: sig.kind,
+        size: sig.id === model.selectedId ? 0.7 : 0.45,
       });
     }
     for (const trade of model.trades || []) {
-      if (trade.skipped || !trade.exitTime || trade.outcome === "open") continue;
+      if (trade.skipped || !trade.exitTime || trade.outcome === "open" || !ids.has(trade.signal.id)) continue;
       const time = Math.floor(trade.exitTime / 1000);
       if (!have.has(time)) continue;
       const win = trade.outcome === "win";
@@ -194,10 +214,10 @@ export function mountChart(el, overlay, hooks) {
         position: trade.signal.dir === 1 ? "aboveBar" : "belowBar",
         color: win ? "#e0b44c" : "#9a9384",
         shape: "circle",
-        text: win ? "TP" : trade.outcome === "loss" ? "SL" : "EX",
+        size: 0.35,
       });
     }
-    markers.sort((a, b) => a.time - b.time || a.text.localeCompare(b.text));
+    markers.sort((a, b) => a.time - b.time || (a.shape || "").localeCompare(b.shape || ""));
     candles.setMarkers(markers);
   }
 
@@ -215,20 +235,17 @@ export function mountChart(el, overlay, hooks) {
         axisLabelVisible: true,
       }));
     };
+    const items = [];
     if (model.overlays.levels) {
-      add(lv.pdh, "PDH", "#6ea2ff");
-      add(lv.pdl, "PDL", "#6ea2ff");
-      add(lv.mondayHigh, "MonH", "#6ea2ff");
-      add(lv.mondayLow, "MonL", "#6ea2ff");
-      add(lv.pwh, "PWH", "#8eb4ff");
-      add(lv.pwl, "PWL", "#8eb4ff");
-      add(lv.pmh, "PMH", "#b9c8e6");
-      add(lv.pml, "PML", "#b9c8e6");
+      items.push([lv.pdh, "PDH"], [lv.pdl, "PDL"], [lv.mondayHigh, "Mon"], [lv.mondayLow, "Mon"], [lv.pwh, "PWH"], [lv.pwl, "PWL"], [lv.pmh, "PMH"], [lv.pml, "PML"]);
     }
-    if (model.overlays.h4) {
-      add(lv.h4h, "4H H", "#e0b44c");
-      add(lv.h4l, "4H L", "#e0b44c");
-    }
+    if (model.overlays.h4) items.push([lv.h4h, "4H"], [lv.h4l, "4H"]);
+    const px = model.bars.at(-1)?.c;
+    items
+      .filter(([price]) => price != null && Number.isFinite(price))
+      .sort((a, b) => Math.abs(a[0] - px) - Math.abs(b[0] - px))
+      .slice(0, capN())
+      .forEach(([price, title]) => add(price, title, "rgba(110,162,255,0.75)"));
   }
 
   function updateForming(bar) {
@@ -261,6 +278,7 @@ export function mountChart(el, overlay, hooks) {
     const w = el.clientWidth;
     const h = el.clientHeight;
     ctx.clearRect(0, 0, w, h);
+    placed = [];
     const box = pane();
     ctx.save();
     ctx.beginPath();
@@ -292,9 +310,10 @@ export function mountChart(el, overlay, hooks) {
   function drawSessions() {
     const vis = visibleRange();
     if (!vis) return;
-    const colors = { asia: "rgba(140,160,190,0.10)", london: "rgba(224,180,76,0.10)", ny: "rgba(80,140,255,0.10)" };
-    const strokes = { asia: "rgba(140,160,190,0.45)", london: "rgba(224,180,76,0.55)", ny: "rgba(110,162,255,0.5)" };
-    for (const box of model.prep.boxes) {
+    const colors = { asia: "rgba(140,160,190,0.05)", london: "rgba(224,180,76,0.05)", ny: "rgba(80,140,255,0.05)" };
+    const strokes = { asia: "rgba(140,160,190,0.28)", london: "rgba(224,180,76,0.28)", ny: "rgba(110,162,255,0.28)" };
+    const boxes = model.prep.boxes.slice(-capN());
+    for (const box of boxes) {
       const x1 = xOf(Math.floor(box.start / 1000));
       const x2 = xOf(Math.floor(box.end / 1000));
       const y1 = yOf(box.high);
@@ -318,20 +337,18 @@ export function mountChart(el, overlay, hooks) {
     const yE = yOf(range.eq);
     const yL = yOf(range.low);
     if (yH == null || yE == null || yL == null) return;
-    ctx.fillStyle = "rgba(226,75,75,0.07)";
+    ctx.fillStyle = "rgba(226,75,75,0.045)";
     ctx.fillRect(0, Math.min(yH, yE), box.w, Math.abs(yE - yH));
-    ctx.fillStyle = "rgba(31,169,113,0.07)";
+    ctx.fillStyle = "rgba(31,169,113,0.045)";
     ctx.fillRect(0, Math.min(yE, yL), box.w, Math.abs(yL - yE));
-    ctx.strokeStyle = "rgba(224,180,76,0.7)";
+    ctx.strokeStyle = "rgba(224,180,76,0.45)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     ctx.moveTo(0, yE);
     ctx.lineTo(box.w, yE);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = theme.gold || "#e0b44c";
-    ctx.font = "11px -apple-system, sans-serif";
-    ctx.fillText("EQ", 6, yE - 4);
+    mark(6, yE - 3, "EQ", theme.gold || "#e0b44c");
   }
 
   function drawZones(items, kind) {
@@ -339,7 +356,8 @@ export function mountChart(el, overlay, hooks) {
     if (!vis) return;
     const bars = model.prep.bars;
     let shown = 0;
-    for (let n = items.length - 1; n >= 0 && shown < 8; n--) {
+    const limit = capN();
+    for (let n = items.length - 1; n >= 0 && shown < limit; n--) {
       const zone = items[n];
       const endIndex = zone.mitigated ?? zone.filled;
       if (endIndex != null && endIndex < bars.length - 1 && Math.floor(bars[endIndex].t / 1000) < vis.from) continue;
@@ -351,10 +369,12 @@ export function mountChart(el, overlay, hooks) {
       if (x1 == null || y1 == null || y2 == null) continue;
       const bull = zone.dir === 1;
       ctx.fillStyle = kind === "ob"
-        ? (bull ? "rgba(31,169,113,0.16)" : "rgba(226,75,75,0.16)")
-        : (bull ? "rgba(110,162,255,0.16)" : "rgba(176,120,255,0.16)");
+        ? (bull ? "rgba(31,169,113,0.07)" : "rgba(226,75,75,0.07)")
+        : (bull ? "rgba(110,162,255,0.07)" : "rgba(176,120,255,0.07)");
       const right = x2 == null ? el.clientWidth : x2;
-      ctx.fillRect(x1, Math.min(y1, y2), Math.max(4, right - x1), Math.abs(y2 - y1));
+      const top = Math.min(y1, y2);
+      ctx.fillRect(x1, top, Math.max(4, right - x1), Math.abs(y2 - y1));
+      mark(x1, top + 10, kind === "ob" ? "OB" : "FVG", bull ? "rgba(31,169,113,0.85)" : "rgba(226,75,75,0.85)");
       shown++;
     }
   }
@@ -407,7 +427,7 @@ export function mountChart(el, overlay, hooks) {
     const live = liveTrail();
     if (live) pts.push(live);
     if (pts.length < 2) return;
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = 1;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1];
       const b = pts[i];
@@ -439,17 +459,15 @@ export function mountChart(el, overlay, hooks) {
     const vis = visibleRange();
     if (!vis) return;
     const bars = model.prep.bars;
-    ctx.font = "11px -apple-system, sans-serif";
     let shown = 0;
-    for (let n = model.prep.events.length - 1; n >= 0 && shown < 16; n--) {
+    for (let n = model.prep.events.length - 1; n >= 0 && shown < capN(); n--) {
       const ev = model.prep.events[n];
       const sec = Math.floor(bars[ev.i].t / 1000);
       if (sec < vis.from || sec > vis.to) continue;
       const x = xOf(sec);
       const y = yOf(ev.swing);
-      if (x == null || y == null) continue;
-      ctx.fillStyle = ev.dir === 1 ? "#1fa971" : "#e24b4b";
-      ctx.fillText(ev.kind, x + 4, ev.dir === 1 ? y - 6 : y + 12);
+      const label = ev.kind === "CHoCH+" ? "CHoCH+" : ev.kind;
+      mark(x, ev.dir === 1 ? y - 4 : y + 10, label, ev.dir === 1 ? "#1fa971" : "#e24b4b");
       shown++;
     }
   }
@@ -458,17 +476,15 @@ export function mountChart(el, overlay, hooks) {
     const vis = visibleRange();
     if (!vis) return;
     const bars = model.prep.bars;
-    ctx.font = "12px -apple-system, sans-serif";
     let shown = 0;
-    for (let n = model.prep.sweeps.length - 1; n >= 0 && shown < 24; n--) {
+    for (let n = model.prep.sweeps.length - 1; n >= 0 && shown < capN(); n--) {
       const sw = model.prep.sweeps[n];
       const sec = Math.floor(bars[sw.i].t / 1000);
       if (sec < vis.from || sec > vis.to) continue;
       const x = xOf(sec);
       const y = yOf(sw.dir === 1 ? bars[sw.i].l : bars[sw.i].h);
       if (x == null || y == null) continue;
-      ctx.fillStyle = "#e0b44c";
-      ctx.fillText("×", x - 4, sw.dir === 1 ? y + 12 : y - 4);
+      mark(x, sw.dir === 1 ? y + 10 : y - 2, "×", "#e0b44c");
       shown++;
     }
   }
@@ -478,20 +494,14 @@ export function mountChart(el, overlay, hooks) {
     if (!vis) return;
     const list = model.signals.filter((s) => !s.waiting && s.tps && s.tps.length);
     const selected = list.find((s) => s.id === model.selectedId) || list[list.length - 1];
-    const visible = list.filter((s) => {
-      const sec = Math.floor(s.time / 1000);
-      return sec >= vis.from && sec <= vis.to;
-    }).slice(-8);
-    for (const sig of visible) drawFib(sig, sig === selected, box);
-    if (selected && !visible.includes(selected)) drawFib(selected, true, box);
+    if (selected) drawFib(selected, true, box);
   }
 
   function drawFib(sig, strong, box) {
     const x1 = xOf(Math.floor(sig.time / 1000));
     if (x1 == null) return;
     const x2 = box.w;
-    ctx.font = "10px -apple-system, sans-serif";
-    ctx.lineWidth = strong ? 1.4 : 1;
+    ctx.lineWidth = 1;
     const lines = [
       { price: sig.entry, color: strong ? "#e0b44c" : "rgba(224,180,76,0.35)", label: "E" },
       { price: sig.sl, color: strong ? "#e24b4b" : "rgba(226,75,75,0.35)", label: "SL" },
@@ -511,10 +521,7 @@ export function mountChart(el, overlay, hooks) {
       ctx.lineTo(x2, y);
       ctx.stroke();
       ctx.setLineDash([]);
-      if (strong) {
-        ctx.fillStyle = line.color;
-        ctx.fillText(line.label, Math.max(0, x1) + 4, y - 3);
-      }
+      if (strong) mark(Math.max(0, x1), y - 2, line.label, line.color);
     }
   }
 

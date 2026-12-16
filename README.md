@@ -14,6 +14,6 @@ A GitHub Actions scan rebuilds and publishes `data.json` about every 10 minutes.
 
 A separate chart app lives at `/engine/` ([open it](https://vix888-rgb.github.io/trading-app/engine/)). It does not replace this desk.
 
-BTC, ETH, gold (PAXGUSDT), and EUR (EURUSDT) load live from Binance in the browser. USDJPY, USDCHF, EURCHF, GBPUSD, silver, US100, and US30 are Yahoo candles written to `engine/data` about every 30 minutes by `.github/workflows/engine-candles.yml`. Silver and the indices are futures. The economic calendar is the current Forex Factory week via faireconomy.media. No API key is stored in the page.
+BTC and ETH load live from Binance. Gold, silver, FX and the indices load live OTC spot from [biquote](https://biquote.io) (broker-style bid/ask, not Pax Gold and not futures), polled about every 1.5 seconds. If that feed fails, the page falls back to the Yahoo files in `engine/data` and shows a DELAYED badge. Each symbol can store a Vantage bid offset on the phone. The economic calendar is the current Forex Factory week. No API key is stored in the page.
 
 Signals are calculated only after a candle closes. The backtest numbers on the Signals tab are computed from those candles in the browser. They are not financial advice.

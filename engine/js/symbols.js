@@ -24,22 +24,21 @@ export const HTF = {
 };
 
 // basis:
-//   paxg      live Binance PAXGUSDT (1 token ≈ 1 oz allocated gold)
-//   eurusdt   live Binance EURUSDT (EUR/USDT, close to EURUSD)
-//   yahoo-fx  Yahoo mid, published on a delay
-//   yahoo-fut Yahoo futures, published on a delay
+//   biquote   live OTC CFD spot (broker-style bid/ask, not PAXG, not futures)
+//   binance   live exchange crypto
+//   yahoo-fx / yahoo-fut  delayed fallback only
 export const SYMBOLS = [
-  { id: "XAUUSD", name: "XAUUSD", source: "binance", code: "PAXGUSDT", pipMode: "gold", pipSize: 0.1, spread: 0.3, asset: "metal", ccy: ["USD"], decimals: 2, basis: "paxg" },
+  { id: "XAUUSD", name: "XAUUSD", source: "biquote", code: "XAUUSD", pipMode: "gold", pipSize: 0.1, spread: 0.2, asset: "metal", ccy: ["USD"], decimals: 2, basis: "biquote" },
   { id: "BTCUSD", name: "BTCUSD", source: "binance", code: "BTCUSDT", pipMode: "unit", pipSize: 1, spread: 8, asset: "crypto", ccy: ["USD"], decimals: 2, basis: "binance" },
-  { id: "EURUSD", name: "EURUSD", source: "binance", code: "EURUSDT", pipMode: "fx-usd", pipSize: 0.0001, spread: 0.0001, asset: "fx", ccy: ["EUR", "USD"], decimals: 5, basis: "eurusdt" },
-  { id: "USDJPY", name: "USDJPY", source: "published", code: "JPY=X", pipMode: "fx-jpy", pipSize: 0.01, spread: 0.012, asset: "fx", ccy: ["USD", "JPY"], decimals: 3, basis: "yahoo-fx" },
-  { id: "USDCHF", name: "USDCHF", source: "published", code: "CHF=X", pipMode: "fx-chf", pipSize: 0.0001, spread: 0.00012, asset: "fx", ccy: ["USD", "CHF"], decimals: 5, basis: "yahoo-fx" },
-  { id: "EURCHF", name: "EURCHF", source: "published", code: "EURCHF=X", pipMode: "fx-quote-chf", pipSize: 0.0001, spread: 0.00016, asset: "fx", ccy: ["EUR", "CHF"], decimals: 5, basis: "yahoo-fx" },
-  { id: "GBPUSD", name: "GBPUSD", source: "published", code: "GBPUSD=X", pipMode: "fx-usd", pipSize: 0.0001, spread: 0.00012, asset: "fx", ccy: ["GBP", "USD"], decimals: 5, basis: "yahoo-fx" },
-  { id: "XAGUSD", name: "XAGUSD", source: "published", code: "SI=F", pipMode: "silver", pipSize: 0.01, spread: 0.03, asset: "metal", ccy: ["USD"], decimals: 3, basis: "yahoo-fut" },
+  { id: "EURUSD", name: "EURUSD", source: "biquote", code: "EURUSD", pipMode: "fx-usd", pipSize: 0.0001, spread: 0.00008, asset: "fx", ccy: ["EUR", "USD"], decimals: 5, basis: "biquote" },
+  { id: "USDJPY", name: "USDJPY", source: "biquote", code: "USDJPY", pipMode: "fx-jpy", pipSize: 0.01, spread: 0.012, asset: "fx", ccy: ["USD", "JPY"], decimals: 3, basis: "biquote" },
+  { id: "USDCHF", name: "USDCHF", source: "biquote", code: "USDCHF", pipMode: "fx-chf", pipSize: 0.0001, spread: 0.00012, asset: "fx", ccy: ["USD", "CHF"], decimals: 5, basis: "biquote" },
+  { id: "EURCHF", name: "EURCHF", source: "biquote", code: "EURCHF", pipMode: "fx-quote-chf", pipSize: 0.0001, spread: 0.00015, asset: "fx", ccy: ["EUR", "CHF"], decimals: 5, basis: "biquote" },
+  { id: "GBPUSD", name: "GBPUSD", source: "biquote", code: "GBPUSD", pipMode: "fx-usd", pipSize: 0.0001, spread: 0.0001, asset: "fx", ccy: ["GBP", "USD"], decimals: 5, basis: "biquote" },
+  { id: "XAGUSD", name: "XAGUSD", source: "biquote", code: "XAGUSD", pipMode: "silver", pipSize: 0.01, spread: 0.02, asset: "metal", ccy: ["USD"], decimals: 3, basis: "biquote" },
   { id: "ETHUSD", name: "ETHUSD", source: "binance", code: "ETHUSDT", pipMode: "unit", pipSize: 0.1, spread: 0.5, asset: "crypto", ccy: ["USD"], decimals: 2, basis: "binance" },
-  { id: "US100", name: "US100", source: "published", code: "NQ=F", pipMode: "index", pipSize: 1, spread: 2, asset: "index", ccy: ["USD"], decimals: 1, basis: "yahoo-fut" },
-  { id: "US30", name: "US30", source: "published", code: "YM=F", pipMode: "index", pipSize: 1, spread: 3, asset: "index", ccy: ["USD"], decimals: 1, basis: "yahoo-fut" },
+  { id: "US100", name: "US100", source: "biquote", code: "USTEC", pipMode: "index", pipSize: 1, spread: 2, asset: "index", ccy: ["USD"], decimals: 1, basis: "biquote" },
+  { id: "US30", name: "US30", source: "biquote", code: "US30", pipMode: "index", pipSize: 1, spread: 3, asset: "index", ccy: ["USD"], decimals: 1, basis: "biquote" },
 ];
 
 export const DEFAULT_IDS = SYMBOLS.map((s) => s.id);

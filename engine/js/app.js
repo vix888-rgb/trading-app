@@ -3,7 +3,7 @@ import {
   prepare, buildSignals, applyFilters, backtest, defaultFilters, filterPresets, pickBest,
   calendarSpan, trendOf,
 } from "./compute.js";
-import { loadIndex, cachedIndex, loadBundle, loadSeries, loadTail, ticker, clearSeries } from "./data.js";
+import { loadIndex, cachedIndex, loadBundle, loadSeries, loadTail, ticker, biquoteQuote, clearSeries } from "./data.js";
 import { t, setLang, getLang } from "./i18n.js";
 import { LESSONS } from "./lessons.js";
 import { mountChart } from "./chartview.js";
@@ -47,9 +47,16 @@ function loadState() {
     watch: [...DEFAULT_IDS],
     custom: [],
     overlays: {
-      trail: true, structure: true, ob: true, fvg: true, zones: true, levels: true, signals: true,
-      sweeps: false, sessions: false, h4: false, ema: false, vwap: false, fib: true,
+      trail: true, signals: true, fib: true,
+      structure: false, ob: false, fvg: false, zones: false, levels: false,
+      sweeps: false, sessions: false, h4: false, ema: false, vwap: false,
     },
+    labelN: 3,
+    drawOpen: false,
+    planOpen: false,
+    sheet: null,
+    layersRev: 2,
+    offsets: {},
     filters: defaultFilters(0.1),
     risk: 30,
     balance: 4000,
@@ -64,10 +71,15 @@ function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "null");
     if (!raw || typeof raw !== "object") return base;
+    const freshLayers = raw.layersRev !== 2;
     return {
       ...base,
       ...raw,
-      overlays: { ...base.overlays, ...(raw.overlays || {}) },
+      overlays: freshLayers ? base.overlays : { ...base.overlays, ...(raw.overlays || {}) },
+      labelN: freshLayers ? 3 : Math.max(1, Math.min(12, Number(raw.labelN) || 3)),
+      drawOpen: freshLayers ? false : !!raw.drawOpen,
+      layersRev: 2,
+      offsets: raw.offsets && typeof raw.offsets === "object" ? raw.offsets : {},
       filters: {
         ...base.filters,
         ...(raw.filters || {}),
@@ -87,7 +99,7 @@ function loadState() {
 function save() {
   try {
     const copy = { ...state };
-    for (const key of ["bars", "forming", "htf", "prep", "signals", "filtered", "bt", "compare", "source", "error", "change", "news", "hover", "tickTime", "generatedAt"]) {
+    for (const key of ["bars", "forming", "htf", "prep", "signals", "filtered", "bt", "compare", "source", "error", "change", "news", "hover", "tickTime", "generatedAt", "sheet"]) {
       delete copy[key];
     }
     localStorage.setItem(KEY, JSON.stringify(copy));
@@ -184,8 +196,29 @@ function basisText() {
   if (source.basis === "paxg") return t("basisPaxg");
   if (source.basis === "eurusdt") return t("basisEurusdt");
   if (source.basis === "binance") return t("basisBinance");
+  if (source.basis === "biquote") return t("basisBiquote");
   if (source.basis === "yahoo-fut") return t("basisYahooFut");
   return t("basisYahooFx");
+}
+
+function symbolOffset() {
+  const n = Number(state.offsets?.[state.symbol]);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function shiftBar(bar, offset) {
+  if (!bar || !offset) return bar;
+  return { ...bar, o: bar.o + offset, h: bar.h + offset, l: bar.l + offset, c: bar.c + offset };
+}
+
+function freshness() {
+  const stamp = state.tickTime || state.quote?.time || state.rawForming?.t || state.bars?.at(-1)?.t;
+  if (!stamp) return { cls: "delayed", text: "DELAYED" };
+  const sec = Math.max(0, (Date.now() - stamp) / 1000);
+  const live = state.source?.kind === "live" && sec < 8;
+  if (live) return { cls: "live", text: "LIVE" };
+  if (sec < 90) return { cls: "delayed", text: `DELAYED ${Math.max(1, Math.round(sec))}s` };
+  return { cls: "delayed", text: `DELAYED ${Math.max(1, Math.round(sec / 60))}m` };
 }
 
 function lastPrice() {
@@ -231,17 +264,22 @@ function renderQuote() {
   const err = document.getElementById("err");
   err.hidden = !state.error;
   err.textContent = state.error || "";
+  const ohlcBit = state.hover ? `<span class="ohlc" id="ohlc">${ohlcHtml(spec, ohlc)}</span>` : "";
+  const fresh = freshness();
+  const off = symbolOffset();
+  const offBit = off ? ` · Δ ${off > 0 ? "+" : ""}${off.toFixed(spec.decimals)}` : "";
+  const note = fresh.cls === "live" ? "" : `<p class="basis">${esc(basisText())}</p>`;
   document.getElementById("quote").innerHTML = `
-    <div class="q-top">
-      <span class="q-sym">${esc(spec.name)}</span>
-      <span class="q-tf">${esc(state.tf)}</span>
-      <span class="badge ${esc(kind)}">${esc(kind === "live" ? t("live") : kind === "fallback" ? t("fallback") : t("delayed"))}</span>
+    <div class="q-line">
+      <span class="q-px ${ch == null ? "" : up ? "up" : "dn"}">${price == null ? "—" : esc(formatPrice(spec, price))}</span>
+      <span class="q-sub">${ch == null ? "" : `${up ? "+" : ""}${ch.toFixed(2)}%`}</span>
+      <span class="badge ${fresh.cls}">${esc(fresh.text)}</span>
+      <button type="button" class="iconbtn" data-act="cal" aria-label="${esc(t("calibrate"))}">±</button>
+      <span class="fine">${esc(t("disclaimer"))}</span>
     </div>
-    <div class="q-px ${ch == null ? "" : up ? "up" : "dn"}">${price == null ? "—" : esc(formatPrice(spec, price))}</div>
-    <div class="q-sub">${ch == null ? "" : `${up ? "+" : ""}${ch.toFixed(2)}%`} · ${esc(t("countdown"))} <span id="cd">${countdown()}</span> · ${esc(t("dataTime"))} ${esc(belgrade(stamp))}</div>
-    <div class="ohlc" id="ohlc">${ohlcHtml(spec, ohlc)}</div>
-    <div class="fine">${esc(t("disclaimer"))}</div>
-    <p class="basis">${esc(basisText())}</p>`;
+    <div class="q-sub"><span id="cd">${countdown()}</span> · ${esc(belgrade(stamp))}${esc(offBit)} ${ohlcBit}</div>
+    ${note}`;
+  syncChrome();
 }
 
 function ohlcHtml(spec, bar) {
@@ -250,25 +288,74 @@ function ohlcHtml(spec, bar) {
   return `${t("o")} ${f(bar.o)}  ${t("h")} ${f(bar.h)}  ${t("l")} ${f(bar.l)}  ${t("c")} ${f(bar.c)}`;
 }
 
+function syncChrome() {
+  const spec = specOf(state.symbol);
+  const sym = document.getElementById("symBtn");
+  if (sym) sym.textContent = `${spec.name} ▾`;
+  const root = document.getElementById("view-engine");
+  if (root) root.classList.toggle("draw", !!state.drawOpen && state.engineView === "chart");
+  document.getElementById("drawBtn")?.classList.toggle("on", !!state.drawOpen);
+  document.getElementById("layersBtn")?.classList.toggle("on", state.sheet === "layers");
+  for (const button of document.querySelectorAll("#tfs button")) button.classList.toggle("on", button.dataset.tf === state.tf);
+  document.getElementById("sigBtn")?.classList.toggle("on", state.engineView === "signals");
+}
+
 function renderWatch() {
-  document.getElementById("watch").innerHTML = state.watch.map((id) => {
-    const spec = specOf(id);
-    return `<button type="button" class="sym ${id === state.symbol ? "on" : ""}" data-act="symbol" data-id="${esc(id)}">${esc(spec.name)}</button>`;
-  }).join("");
+  syncChrome();
 }
 
 function renderTfs() {
-  const extra = `<button type="button" class="tf ${state.log ? "on" : ""}" data-act="log">${esc(t("log"))}</button>
-    <button type="button" class="tf" data-act="now">${esc(t("resetZoom"))}</button>`;
   document.getElementById("tfs").innerHTML = TFS.map((tf) =>
     `<button type="button" class="tf ${tf === state.tf ? "on" : ""}" data-act="tf" data-tf="${tf}">${tf}</button>`
-  ).join("") + extra;
+  ).join("");
 }
 
 function renderChips() {
-  document.getElementById("chips").innerHTML = OVERLAYS.map((key) =>
-    `<button type="button" class="chip ${state.overlays[key] ? "on" : ""}" data-act="overlay" data-key="${key}">${esc(t(OVERLAY_KEY[key]))}</button>`
-  ).join("");
+  if (state.sheet === "layers") renderSheet();
+}
+
+function renderSheet() {
+  const root = document.getElementById("sheet");
+  const body = document.getElementById("sheetBody");
+  if (!root || !body) return;
+  root.hidden = !state.sheet;
+  if (state.sheet === "symbols") {
+    body.innerHTML = `<h2>${esc(t("symbolsTitle"))}</h2>${state.watch.map((id) => {
+      const spec = specOf(id);
+      return `<button type="button" class="pick ${id === state.symbol ? "on" : ""}" data-act="symbol" data-id="${esc(id)}">${esc(spec.name)}</button>`;
+    }).join("")}`;
+  } else if (state.sheet === "layers") {
+    body.innerHTML = `<h2>${esc(t("layers"))}</h2>
+      <label class="field">${esc(t("labelCount"))}<input id="labelN" type="number" min="1" max="12" step="1" value="${state.labelN}"></label>
+      ${OVERLAYS.map((key) => `<label class="layer"><input type="checkbox" data-overlay="${key}" ${state.overlays[key] ? "checked" : ""}><span><b>${esc(t(OVERLAY_KEY[key]))}</b></span></label>`).join("")}
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="chip ${state.log ? "on" : ""}" data-act="log">${esc(t("log"))}</button>
+        <button type="button" class="chip" data-act="now">${esc(t("resetZoom"))}</button>
+      </div>
+      ${calBlock()}`;
+  } else if (state.sheet === "cal") {
+    body.innerHTML = calBlock();
+  } else body.innerHTML = "";
+  syncChrome();
+}
+
+function calBlock() {
+  const spec = specOf(state.symbol);
+  const off = symbolOffset();
+  const bid = state.quote?.bid;
+  return `<h2>${esc(t("calibrate"))} · ${esc(spec.name)}</h2>
+    <p class="muted">${esc(t("calHint"))}</p>
+    <p class="muted">${esc(t("offsetNow"))}: <b>${off ? `${off > 0 ? "+" : ""}${off.toFixed(spec.decimals)}` : "0"}</b>
+      ${bid ? ` · bid ${esc(formatPrice(spec, bid))}` : ""}</p>
+    <div class="grid2">
+      <label class="field">${esc(t("vantageBid"))}<input id="vanBid" inputmode="decimal" placeholder="${bid ? esc(formatPrice(spec, bid)) : ""}"></label>
+      <label class="field">${esc(t("manualOffset"))}<input id="manOff" inputmode="decimal" value="${off ? off : ""}"></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="chip on" data-act="apply-cal">${esc(t("apply"))}</button>
+      <button type="button" class="chip" data-act="apply-off">${esc(t("manualOffset"))}</button>
+      <button type="button" class="chip" data-act="reset-off">${esc(t("resetOffset"))}</button>
+    </div>`;
 }
 
 function renderDrawbar() {
@@ -299,8 +386,16 @@ function renderPlan() {
     document.getElementById("plan").innerHTML = `<div class="plan"><div class="plan-top"><span>${esc(t("planEmpty"))}</span>${risk}</div></div>`;
     return;
   }
+  const brief = sig.waiting
+    ? esc(t("waiting"))
+    : `${esc(t("entry"))} ${esc(formatPrice(spec, sig.entry))} · SL ${esc(formatPrice(spec, sig.sl))} · ${esc(rFmt(sig.rr))}R`;
+  const head = `<button type="button" class="plan-tap" data-act="plan"><div class="plan-top"><b class="dir ${sig.dir === 1 ? "buy" : "sell"}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b><span>${esc(sig.kind)}</span><span class="muted">${esc(brief)}</span></div></button>`;
+  if (!state.planOpen) {
+    document.getElementById("plan").innerHTML = `<div class="plan">${head}</div>`;
+    return;
+  }
   if (sig.waiting) {
-    document.getElementById("plan").innerHTML = `<div class="plan"><div class="plan-top"><b class="dir ${sig.dir === 1 ? "buy" : "sell"}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b><span>${esc(sig.kind)}</span>${risk}</div><p class="muted">${esc(t("waiting"))}</p></div>`;
+    document.getElementById("plan").innerHTML = `<div class="plan">${head}<p class="muted">${esc(t("waiting"))}</p>${risk}</div>`;
     return;
   }
   const tps = sig.tps.map((tp, i) => `<div><span>${esc(t("tp"))}${i + 1} ${tp.ratio}</span><strong>${tp.passed ? esc(t("passed")) : esc(formatPrice(spec, tp.price))}</strong></div>`).join("");
@@ -448,6 +543,7 @@ function paint(resetView) {
     selectedId: state.selectedId,
     overlays: state.overlays,
     drawings: state.drawings[state.symbol] || [],
+    labelN: state.labelN || 3,
   }, { resetView: !!resetView });
 }
 
@@ -544,20 +640,28 @@ function fullCompute(notify, resetView) {
 async function loadActive(resetView) {
   const token = ++loadToken;
   const spec = specOf(state.symbol);
-  state.error = null;
-  state.hover = null;
-  renderQuote();
-  try {
+    state.error = null;
+    state.hover = null;
+    state.rawClosed = [];
+    state.rawForming = null;
+    state.bars = [];
+    state.forming = null;
+    state.quote = null;
+    state.tickTime = null;
+    renderQuote();
+    try {
     const bundle = await loadBundle(spec, state.tf);
     if (token !== loadToken) return;
-    state.bars = bundle.closed;
-    state.forming = bundle.forming;
+    state.rawClosed = bundle.closed;
+    state.rawForming = bundle.forming;
+    state.quote = null;
+    state.tickTime = Date.now();
     state.htf = bundle.htf;
     state.source = bundle.source;
     state.generatedAt = bundle.generatedAt;
     state.change = null;
-    if (spec.source === "binance") refreshTicker();
-    fullCompute(false, resetView);
+    materialize(false, resetView);
+    refreshLive();
     if (!primed) primed = true;
   } catch (err) {
     if (token !== loadToken) return;
@@ -565,6 +669,40 @@ async function loadActive(resetView) {
     state.error = `${t("loadFail")} ${err && err.message ? err.message : ""}`;
     renderQuote();
   }
+}
+
+function materialize(notify, resetView) {
+  const off = symbolOffset();
+  state.bars = (state.rawClosed || []).map((bar) => shiftBar(bar, off));
+  state.forming = state.rawForming ? shiftBar(state.rawForming, off) : null;
+  if (state.quote?.bid) quotes[state.symbol] = state.quote.bid + off;
+  fullCompute(notify, resetView);
+}
+
+async function refreshLive() {
+  const spec = specOf(state.symbol);
+  try {
+    if (spec.source === "biquote") {
+      const quote = await biquoteQuote(spec.code);
+      if (specOf(state.symbol).id !== spec.id) return;
+      state.quote = quote;
+      state.tickTime = quote.time;
+      if (quote.dayPct != null) state.change = quote.dayPct;
+      const off = symbolOffset();
+      quotes[spec.id] = quote.bid + off;
+      if (state.rawForming) {
+        const px = quote.mid;
+        state.rawForming.c = px;
+        state.rawForming.h = Math.max(state.rawForming.h, px);
+        state.rawForming.l = Math.min(state.rawForming.l, px);
+        state.forming = shiftBar(state.rawForming, off);
+        chartApi?.updateForming(state.forming);
+      }
+      if (!state.hover) renderQuote();
+      return;
+    }
+    if (spec.source === "binance") await refreshTicker();
+  } catch { /* keep the last price */ }
 }
 
 async function refreshTicker() {
@@ -580,13 +718,14 @@ async function refreshTicker() {
 }
 
 async function mergeTail(tail) {
-  if (!tail || !state.bars?.length) return;
-  const last = state.bars[state.bars.length - 1];
+  if (!tail || !state.rawClosed?.length) return;
+  const last = state.rawClosed[state.rawClosed.length - 1];
   const extra = tail.closed.filter((bar) => bar.t > last.t);
   if (!extra.length) {
     if (tail.forming) {
-      state.forming = tail.forming;
-      chartApi?.updateForming(tail.forming);
+      state.rawForming = tail.forming;
+      state.forming = shiftBar(tail.forming, symbolOffset());
+      chartApi?.updateForming(state.forming);
     }
     return;
   }
@@ -596,9 +735,9 @@ async function mergeTail(tail) {
     await loadActive(false);
     return;
   }
-  state.bars.push(...extra);
-  state.forming = tail.forming;
-  fullCompute(true, false);
+  state.rawClosed.push(...extra);
+  state.rawForming = tail.forming;
+  materialize(true, false);
 }
 
 function showTab(tab) {
@@ -606,8 +745,8 @@ function showTab(tab) {
   for (const name of ["engine", "market", "academy", "account"]) {
     document.getElementById(`view-${name}`).hidden = name !== tab;
   }
-  document.getElementById("engineSeg").hidden = tab !== "engine";
   for (const button of document.querySelectorAll("#tabbar button")) button.classList.toggle("on", button.dataset.tab === tab);
+  syncChrome();
   if (tab === "market") ensureMarket();
   if (tab === "academy") renderAcademy();
   if (tab === "account") renderAccount();
@@ -619,14 +758,13 @@ function setEngineView(view) {
   state.engineView = view;
   document.getElementById("view-engine").classList.toggle("chart", view === "chart");
   document.getElementById("view-engine").classList.toggle("signals", view === "signals");
-  for (const button of document.querySelectorAll("#engineSeg button")) button.classList.toggle("on", button.dataset.view === view);
+  syncChrome();
   if (view === "chart") requestAnimationFrame(() => chartApi?.resize());
   save();
 }
 
 function labels() {
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
-  document.getElementById("langBtn").textContent = state.lang === "sq" ? "EN" : "SQ";
   document.documentElement.lang = state.lang === "sq" ? "sq" : "en";
   const hint = document.getElementById("hint");
   if (hint) hint.textContent = t("toolHint");
@@ -856,10 +994,59 @@ function onClick(event) {
   const act = button.dataset.act;
   if (act === "tab") showTab(button.dataset.tab);
   else if (act === "engine-view") setEngineView(button.dataset.view);
-  else if (act === "symbol") {
+  else if (act === "symbols") {
+    state.sheet = state.sheet === "symbols" ? null : "symbols";
+    renderSheet();
+  } else if (act === "layers") {
+    state.sheet = state.sheet === "layers" ? null : "layers";
+    renderSheet();
+  } else if (act === "cal") {
+    state.sheet = "cal";
+    renderSheet();
+  } else if (act === "close-sheet") {
+    state.sheet = null;
+    renderSheet();
+  } else if (act === "draw-toggle") {
+    state.drawOpen = !state.drawOpen;
+    if (!state.drawOpen) {
+      state.tool = "cursor";
+      chartApi?.setTool("cursor");
+      document.getElementById("hint").hidden = true;
+    }
+    save();
+    syncChrome();
+  } else if (act === "plan") {
+    state.planOpen = !state.planOpen;
+    renderPlan();
+  } else if (act === "apply-cal") {
+    const raw = Number(String(document.getElementById("vanBid")?.value || "").replace(",", "."));
+    const bid = state.quote?.bid;
+    if (raw > 0 && bid > 0) {
+      state.offsets[state.symbol] = raw - bid;
+      save();
+      materialize(false, false);
+      renderSheet();
+    }
+  } else if (act === "apply-off") {
+    const raw = Number(String(document.getElementById("manOff")?.value || "").replace(",", "."));
+    if (Number.isFinite(raw)) {
+      state.offsets[state.symbol] = raw;
+      save();
+      materialize(false, false);
+      renderSheet();
+    }
+  } else if (act === "reset-off") {
+    delete state.offsets[state.symbol];
+    save();
+    materialize(false, false);
+    renderSheet();
+  } else if (act === "symbol") {
     state.symbol = button.dataset.id;
     state.hover = null;
+    state.sheet = null;
+    state.quote = null;
     save();
+    renderSheet();
     renderWatch();
     if (state.tab !== "engine") showTab("engine");
     setEngineView("chart");
@@ -964,6 +1151,20 @@ function onClick(event) {
 
 function onChange(event) {
   const el = event.target;
+  if (el.dataset.overlay) {
+    state.overlays[el.dataset.overlay] = el.checked;
+    save();
+    paint(false);
+    return;
+  }
+  if (el.id === "labelN") {
+    const n = Math.max(1, Math.min(12, Number(el.value) || 3));
+    state.labelN = n;
+    save();
+    paint(false);
+    return;
+  }
+  if (el.id === "vanBid" || el.id === "manOff") return;
   if (el.dataset.filter) {
     state.filters[el.dataset.filter] = el.checked;
     fullCompute(false, false);
@@ -1032,11 +1233,11 @@ async function boot() {
   document.body.addEventListener("change", onChange);
   await loadActive(true);
   setInterval(() => { const el = document.getElementById("cd"); if (el) el.textContent = countdown(); }, 1000);
+  setInterval(() => { refreshLive(); }, 1500);
   setInterval(async () => {
     if (document.hidden || state.tab !== "engine") return;
     const spec = specOf(state.symbol);
-    if (spec.source === "binance") {
-      refreshTicker();
+    if (spec.source === "binance" || spec.source === "biquote") {
       try { await mergeTail(await loadTail(spec, state.tf)); } catch { /* next tick */ }
     }
   }, 8000);
