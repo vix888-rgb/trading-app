@@ -139,6 +139,10 @@ input, select { font-size: 16px; }
   background: rgba(12,11,9,.78); border-radius: 3px; padding: 1px 3px;
   font-variant-numeric: tabular-nums;
 }
+#axisTouch {
+  position: absolute; top: 0; right: 0; bottom: 28px; width: 56px;
+  z-index: 4; touch-action: none; background: transparent;
+}
 #textForm {
   position: absolute; left: 46px; top: 36px; z-index: 5;
 }
@@ -173,7 +177,8 @@ input, select { font-size: 16px; }
   border: 0; background: transparent; color: var(--muted);
   font-size: 11px; padding: 0 5px; min-height: 26px; border-radius: 6px; flex: none;
 }
-#rangebar button.on { color: #1a1406; background: var(--gold); }
+#rangebar button.on { color: #1a1406; background: var(--gold); border: 1px solid var(--gold); text-decoration: none; }
+#rangebar button.off { color: var(--muted); background: transparent; border: 1px solid var(--line); text-decoration: line-through; }
 #look {
   position: absolute; right: 6px; bottom: 100%; z-index: 6;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;

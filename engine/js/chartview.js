@@ -234,6 +234,7 @@ export function mountChart(el, overlay, hooks) {
     overlay.style.width = `${ow}px`;
     overlay.style.height = `${oh}px`;
     overlay.style.pointerEvents = "none";
+    placeAxisHit();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawOverlay();
   }
@@ -572,9 +573,9 @@ export function mountChart(el, overlay, hooks) {
     const yE = yOf(range.eq);
     const yL = yOf(range.low);
     if (yH == null || yE == null || yL == null) return;
-    ctx.fillStyle = "rgba(226,75,75,0.045)";
+    ctx.fillStyle = "rgba(226,75,75,0.10)";
     ctx.fillRect(0, Math.min(yH, yE), box.w, Math.abs(yE - yH));
-    ctx.fillStyle = "rgba(31,169,113,0.045)";
+    ctx.fillStyle = "rgba(31,169,113,0.10)";
     ctx.fillRect(0, Math.min(yE, yL), box.w, Math.abs(yL - yE));
     ctx.strokeStyle = "rgba(224,180,76,0.45)";
     ctx.setLineDash([4, 4]);
@@ -583,11 +584,11 @@ export function mountChart(el, overlay, hooks) {
     ctx.lineTo(box.w, yE);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.font = "10px -apple-system, sans-serif";
-    ctx.fillStyle = "rgba(226,75,75,0.9)";
-    ctx.fillText("Premium", 6, Math.min(yH, yE) + 12);
-    ctx.fillStyle = "rgba(31,169,113,0.9)";
-    ctx.fillText("Discount", 6, Math.max(yE, yL) - 4);
+    ctx.font = "700 11px -apple-system, sans-serif";
+    ctx.fillStyle = "rgba(255,110,110,1)";
+    ctx.fillText("Premium", 6, Math.min(yH, yE) + 13);
+    ctx.fillStyle = "rgba(80,220,140,1)";
+    ctx.fillText("Discount", 6, Math.max(yE, yL) - 5);
     mark(6, yE - 3, "EQ", theme.gold || "#e0b44c");
   }
 
@@ -875,8 +876,23 @@ export function mountChart(el, overlay, hooks) {
     if (model && !opt.silent) setModel(model, {});
   }
 
+  let manualScale = false;
+
   function setAuto(on) {
+    manualScale = !on;
+    if (on) {
+      const reset = () => null;
+      candles.applyOptions({ autoscaleInfoProvider: reset });
+      lineSeries.applyOptions({ autoscaleInfoProvider: reset });
+      areaSeries.applyOptions({ autoscaleInfoProvider: reset });
+    }
     chart.priceScale("right").applyOptions({ autoScale: !!on });
+  }
+
+  function markManual() {
+    if (manualScale) return;
+    manualScale = true;
+    hooks.onAuto?.(false);
   }
 
   function setMagnet(on) {
@@ -901,39 +917,121 @@ export function mountChart(el, overlay, hooks) {
     return candles.priceToCoordinate(price);
   }
 
-  function onAxis(ev) {
-    const rect = el.getBoundingClientRect();
-    let pw = 56;
-    try { pw = chart.priceScale("right").width() || 56; } catch (err) { warn(err); }
-    return ev.clientX >= rect.right - pw - 2;
+  function priceScale() {
+    try { return chart.priceScale("right").Ii?.() || null; } catch (err) { warn(err); return null; }
   }
 
-  let axisAt = 0;
+  function captureRange() {
+    const scale = priceScale();
+    const range = scale?.Ih?.();
+    if (!range?.Th) return null;
+    return range.Th();
+  }
+
+  function applyFactor(snap, factor) {
+    const scale = priceScale();
+    if (!scale || !snap?.Th) return false;
+    const next = snap.Th();
+    next.Oh(Math.max(0.08, Math.min(30, factor)));
+    scale.Ro({ Wn: false });
+    scale.Ao(next, true);
+    chart.priceScale("right").applyOptions({ autoScale: false });
+    return true;
+  }
+
+  function placeAxisHit() {
+    const hit = el.parentElement?.querySelector("#axisTouch");
+    if (!hit) return;
+    let pw = 56;
+    let th = 28;
+    try { pw = chart.priceScale("right").width() || 56; } catch (err) { warn(err); }
+    try { th = chart.timeScale().height() || 28; } catch (err) { warn(err); }
+    hit.style.width = `${Math.max(48, pw)}px`;
+    hit.style.bottom = `${th}px`;
+  }
+
+  const axisHit = el.parentElement?.querySelector("#axisTouch");
+  let axisGesture = null;
+  let pinchGesture = null;
   let lastAxisTap = 0;
-  el.addEventListener("pointerdown", (ev) => {
-    if (!onAxis(ev)) return;
-    axisAt = ev.clientY;
-  });
-  el.addEventListener("pointerup", (ev) => {
-    if (!onAxis(ev)) { axisAt = 0; return; }
-    const moved = Math.abs(ev.clientY - axisAt) > 6;
-    axisAt = 0;
+
+  function localY(clientY) {
+    return clientY - el.getBoundingClientRect().top;
+  }
+
+  function beginAxis(clientY) {
+    const snap = captureRange();
+    if (!snap) return;
+    axisGesture = { y: localY(clientY), snap, moved: false, h: pane().h || el.clientHeight };
+  }
+
+  function dragAxis(clientY) {
+    if (!axisGesture) return;
+    const y = localY(clientY);
+    if (Math.abs(y - axisGesture.y) > 3) axisGesture.moved = true;
+    const fromBottom0 = Math.max(12, axisGesture.h - axisGesture.y);
+    const fromBottom = Math.max(12, axisGesture.h - y);
+    applyFactor(axisGesture.snap, fromBottom0 / fromBottom);
+    if (axisGesture.moved) markManual();
+  }
+
+  function endAxis() {
+    const moved = !!axisGesture?.moved;
+    axisGesture = null;
     if (moved) {
-      chart.priceScale("right").applyOptions({ autoScale: false });
       hooks.onAuto?.(false);
       return;
     }
     const now = Date.now();
-    if (now - lastAxisTap < 350) {
-      chart.priceScale("right").applyOptions({ autoScale: true });
+    if (now - lastAxisTap < 320) {
+      setAuto(true);
       hooks.onAuto?.(true);
       lastAxisTap = 0;
     } else lastAxisTap = now;
-  });
-  el.addEventListener("dblclick", (ev) => {
-    if (!onAxis(ev)) return;
-    chart.priceScale("right").applyOptions({ autoScale: true });
-    hooks.onAuto?.(true);
+  }
+
+  if (axisHit) {
+    axisHit.addEventListener("touchstart", (ev) => {
+      if (ev.touches.length !== 1) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      beginAxis(ev.touches[0].clientY);
+    }, { passive: false });
+    axisHit.addEventListener("touchmove", (ev) => {
+      if (!axisGesture || ev.touches.length !== 1) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      dragAxis(ev.touches[0].clientY);
+    }, { passive: false });
+    axisHit.addEventListener("touchend", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      endAxis();
+    }, { passive: false });
+    axisHit.addEventListener("touchcancel", () => { axisGesture = null; });
+  }
+
+  const wrap = el.parentElement;
+  wrap?.addEventListener("touchstart", (ev) => {
+    if (ev.touches.length !== 2) return;
+    const snap = captureRange();
+    if (!snap) return;
+    pinchGesture = {
+      dy: Math.abs(ev.touches[0].clientY - ev.touches[1].clientY),
+      snap,
+    };
+  }, { passive: true });
+  wrap?.addEventListener("touchmove", (ev) => {
+    if (!pinchGesture || ev.touches.length !== 2) return;
+    const dy = Math.abs(ev.touches[0].clientY - ev.touches[1].clientY);
+    const factor = pinchGesture.dy / Math.max(16, dy);
+    if (Math.abs(factor - 1) > 0.04) {
+      applyFactor(pinchGesture.snap, factor);
+      markManual();
+    }
+  }, { passive: true });
+  wrap?.addEventListener("touchend", (ev) => {
+    if (ev.touches.length < 2) pinchGesture = null;
   });
 
   function scrollTo(sec, step) {

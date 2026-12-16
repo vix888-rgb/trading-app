@@ -579,7 +579,6 @@ function paint(resetView, keep) {
   ensureChart();
   chartApi.setTheme(readTheme());
   chartApi.setLog(state.log);
-  chartApi.setAuto?.(state.autoScale !== false);
   chartApi.setChartType?.(state.chartType || "candles", { silent: true });
   chartApi.setMagnet?.(!!state.magnet);
   chartApi.setTool(state.tool === "share" || state.tool === "undo" || state.tool === "clear" ? "cursor" : state.tool);
@@ -628,7 +627,7 @@ function ensureChart() {
     },
     onDraft: (on) => { document.getElementById("hint").hidden = !on; },
     onHistory: () => { loadOlderHistory(); },
-    onAuto: (on) => { state.autoScale = !!on; save(); },
+    onAuto: (on) => { state.autoScale = !!on; save(); renderDock(); },
     onText: (point) => { openText(point); },
     onDrawing: (drawing) => {
       const list = state.drawings[state.symbol] || [];
@@ -1088,6 +1087,14 @@ function labels() {
   if (hint) hint.textContent = t("toolHint");
   const back = document.getElementById("backChart");
   if (back) back.textContent = `← ${t("backChart")}`;
+  renderDock();
+}
+
+function renderDock() {
+  const bar = document.getElementById("rangebar");
+  if (!bar) return;
+  const on = state.autoScale !== false;
+  bar.innerHTML = `<button type="button" id="autoBtn" data-act="auto" class="${on ? "on" : "off"}" aria-pressed="${on}">${esc(t("autoScale"))}</button>`;
 }
 
 function applyLanguage() {
@@ -1423,6 +1430,12 @@ function onClick(event) {
     save();
     renderChips();
     paint(false);
+  } else if (act === "auto") {
+    const next = state.autoScale === false;
+    state.autoScale = next;
+    chartApi?.setAuto(next);
+    save();
+    renderDock();
   } else if (act === "log") {
     state.log = !state.log;
     save();
@@ -1642,6 +1655,15 @@ async function boot() {
       busy: () => histBusy,
       seam: () => seamOff,
       auto: () => chartApi?.chart.priceScale("right").options().autoScale,
+      span: () => {
+        const series = chartApi?.candles;
+        if (!series) return null;
+        const top = series.coordinateToPrice(30);
+        const mid = series.coordinateToPrice(180);
+        if (top == null || mid == null) return null;
+        return Math.abs(mid - top);
+      },
+      autoBtn: () => document.getElementById("autoBtn")?.className || "",
     };
   }
   setInterval(() => {

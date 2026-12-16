@@ -1,4 +1,4 @@
-const CACHE = "fl-engine-v4";
+const CACHE = "fl-engine-v5";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
