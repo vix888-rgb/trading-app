@@ -460960,7 +460960,7 @@
    0.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0036186574645447906,
@@ -461012,7 +461012,10 @@
   "edge": false,
   "trail_stop": 0.7388746298581792,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 3.52,
+  "exit": "time exit",
+  "closed_at": "2026-12-16T16:20+01:00"
  },
  {
   "id": "USDCHF-5m-1797391800000",
@@ -467869,7 +467872,7 @@
   "edge": false,
   "trail_stop": 55.290117841972304,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "USDJPY-1h-1797418800000",
@@ -468416,9 +468419,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 44223.89,
+  "trail_stop": 44182.63062504902,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "USDCHF-15m-1797423300000",
@@ -468554,7 +468557,7 @@
   "edge": false,
   "trail_stop": 0.87044,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "ETHUSD-15m-1797424200000",
@@ -468688,9 +468691,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1363.8044298675873,
+  "trail_stop": 1357.4344298675874,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "GBPUSD-5m-1797424800000",
@@ -468966,7 +468969,7 @@
   "edge": false,
   "trail_stop": 3655.1554417724956,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "SOLUSD-5m-1797426000000",
@@ -469526,9 +469529,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 43738.963156107995,
+  "trail_stop": 43651.543156108,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 23
  },
  {
   "id": "USDCHF-5m-1797427200000",
@@ -470371,7 +470374,7 @@
   "edge": false,
   "trail_stop": 54.72,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 9
  },
  {
   "id": "XRPUSD-5m-1797431400000",
@@ -470510,7 +470513,7 @@
   "edge": false,
   "trail_stop": 0.7297,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 9
  },
  {
   "id": "USDCHF-5m-1797432000000",
@@ -470652,5 +470655,281 @@
   "exit": "stop",
   "tp1_hit": false,
   "closed_at": "2026-12-16T16:00+01:00"
+ },
+ {
+  "id": "USDCHF-5m-1797434100000",
+  "logged": "2026-12-16T16:20+01:00",
+  "bar_t": 1797434100000,
+  "bar_time": "Wed 16 Dec 16:15",
+  "sym": "USDCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 69,
+  "entry": 0.87209,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.871271,
+  "tp": [
+   0.872909,
+   0.873728,
+   0.874548
+  ],
+  "inv": 0.87049,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "weights": [
+   1.71,
+   1.27,
+   1.51,
+   0.15,
+   0.28,
+   2.0,
+   1.7,
+   1.94,
+   0.83,
+   0.84,
+   1.0,
+   0.47,
+   0.0,
+   1.44,
+   0.66,
+   0.0,
+   1.2,
+   0.57,
+   1.82,
+   0.0,
+   0.48,
+   0.84,
+   0.0,
+   1.01,
+   1.53,
+   1.48,
+   0.16,
+   1.35
+  ],
+  "strategies": [
+   "ICT/SMC sweep + CHoCH",
+   "Wyckoff spring / upthrust",
+   "TSMOM multi-lookback trend",
+   "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0005461444531120469,
+  "filters": {
+   "carry": 4.18,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 94,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 0.87050003,
+    "hi": 0.87202001
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.87031158,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.87215,
+    "dl": 0.87049001,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "XRPUSD-15m-1797433200000",
+  "logged": "2026-12-16T16:20+01:00",
+  "bar_t": 1797433200000,
+  "bar_time": "Wed 16 Dec 16:00",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -86,
+  "entry": 0.7273,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.732824,
+  "tp": [
+   0.721776,
+   0.716252,
+   0.710728
+  ],
+  "inv": 0.7399,
+  "votes": [
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.15,
+   0.4,
+   1.09,
+   0.11,
+   0.28,
+   1.0,
+   1.33,
+   1.5,
+   0.68,
+   1.01,
+   0.55,
+   0.0,
+   0.0,
+   1.0,
+   0.15,
+   0.0,
+   0.84,
+   0.92,
+   0.9,
+   0.0,
+   0.0,
+   0.13,
+   0.0,
+   0.21,
+   0.85,
+   0.56,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0036826192386253836,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 79,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": true,
+    "blockShort": false,
+    "dir": -1,
+    "alert": true,
+    "lo": 0.7333,
+    "hi": 0.7397
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.74966807,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.7418,
+    "dl": 0.7244,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
