@@ -151,6 +151,118 @@ class NeonArrows {
   }
 }
 
+class PlanPane {
+  constructor(host) {
+    this.host = host;
+    this._renderer = { draw: (target) => this.draw(target) };
+  }
+  zOrder() { return "top"; }
+  renderer() { return this._renderer; }
+  draw(target) {
+    const host = this.host;
+    const model = host.model;
+    const chart = host.chart;
+    const series = host.series;
+    if (!model || !chart || !series) return;
+    target.useBitmapCoordinateSpace((scope) => {
+      const ctx = scope.context;
+      const hr = scope.horizontalPixelRatio || 1;
+      const vr = scope.verticalPixelRatio || 1;
+      const width = scope.bitmapSize?.width || 0;
+      const checks = [];
+      if (model.overlays?.zones && model.prep?.range) {
+        const range = model.prep.range;
+        const yH = series.priceToCoordinate(range.high);
+        const yE = series.priceToCoordinate(range.eq);
+        const yL = series.priceToCoordinate(range.low);
+        if ([yH, yE, yL].every((v) => v != null)) {
+          ctx.fillStyle = "rgba(226,75,75,0.10)";
+          ctx.fillRect(0, Math.min(yH, yE) * vr, width, Math.abs(yE - yH) * vr);
+          ctx.fillStyle = "rgba(31,169,113,0.10)";
+          ctx.fillRect(0, Math.min(yE, yL) * vr, width, Math.abs(yL - yE) * vr);
+          ctx.save();
+          ctx.strokeStyle = "rgba(224,180,76,0.85)";
+          ctx.setLineDash([4 * hr, 4 * hr]);
+          ctx.beginPath();
+          ctx.moveTo(0, yE * vr);
+          ctx.lineTo(width, yE * vr);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = `700 ${Math.round(11 * vr)}px -apple-system, sans-serif`;
+          ctx.fillStyle = "rgba(255,110,110,1)";
+          ctx.fillText("Premium", 6 * hr, Math.min(yH, yE) * vr + 13 * vr);
+          ctx.fillStyle = "rgba(80,220,140,1)";
+          ctx.fillText("Discount", 6 * hr, Math.max(yE, yL) * vr - 5 * vr);
+          ctx.fillStyle = "#e0b44c";
+          ctx.fillText("EQ", 6 * hr, yE * vr - 3 * vr);
+          ctx.restore();
+          checks.push({ price: range.eq, y: yE, label: "EQ" });
+        }
+      }
+      if (model.overlays?.fib !== false) {
+        const list = (model.signals || []).filter((sig) => !sig.waiting && sig.tps && sig.tps.length);
+        const sig = list.find((item) => item.id === model.selectedId) || list[list.length - 1];
+        if (sig) {
+          const x1 = chart.timeScale().timeToCoordinate(Math.floor(sig.time / 1000));
+          const lines = [
+            { price: sig.entry, color: "#e0b44c", label: "E" },
+            { price: sig.sl, color: "#e24b4b", label: "SL" },
+            ...sig.tps.map((tp, i) => ({ price: tp.price, color: "rgba(31,169,113,0.95)", label: `TP${i + 1}` })),
+          ];
+          ctx.save();
+          ctx.lineWidth = Math.max(1, hr);
+          ctx.font = `700 ${Math.round(11 * vr)}px -apple-system, sans-serif`;
+          ctx.textBaseline = "bottom";
+          for (const line of lines) {
+            if (line.price == null || !Number.isFinite(line.price)) continue;
+            const y = series.priceToCoordinate(line.price);
+            if (y == null) continue;
+            const yb = y * vr;
+            const xb = x1 == null ? 0 : x1 * hr;
+            ctx.strokeStyle = line.color;
+            ctx.beginPath();
+            ctx.moveTo(Math.max(0, xb), yb);
+            ctx.lineTo(width, yb);
+            ctx.stroke();
+            ctx.fillStyle = line.color;
+            ctx.fillText(line.label, Math.max(0, xb) + 4 * hr, yb - 2 * vr);
+            checks.push({ price: line.price, y, label: line.label });
+          }
+          ctx.restore();
+        }
+      }
+      host.lineYs = checks;
+    });
+  }
+}
+
+class PlanLevels {
+  constructor() {
+    this.model = null;
+    this.chart = null;
+    this.series = null;
+    this.requestUpdate = null;
+    this.view = new PlanPane(this);
+    this.lineYs = [];
+  }
+  attached(param) {
+    this.chart = param.chart;
+    this.series = param.series;
+    this.requestUpdate = param.requestUpdate;
+  }
+  detached() {
+    this.chart = null;
+    this.series = null;
+    this.requestUpdate = null;
+  }
+  updateAllViews() {}
+  paneViews() { return [this.view]; }
+  sync(model) {
+    this.model = model;
+    this.requestUpdate?.();
+  }
+}
+
 export function mountChart(el, overlay, hooks) {
   const LW = window.LightweightCharts;
   const chart = LW.createChart(el, {
@@ -188,7 +300,9 @@ export function mountChart(el, overlay, hooks) {
     lineWidth: 2, visible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
   });
   const neon = new NeonArrows();
+  const plan = new PlanLevels();
   candles.attachPrimitive(neon);
+  candles.attachPrimitive(plan);
   let chartType = "candles";
   let magnet = false;
   let levelSeries = candles;
@@ -257,12 +371,11 @@ export function mountChart(el, overlay, hooks) {
   }
 
   function schedule() {
-    if (raf) return;
-    raf = requestAnimationFrame(() => { raf = 0; drawOverlay(); });
+    drawOverlay();
   }
 
   chart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
-    schedule();
+    drawOverlay();
     if (range && range.from < 40) hooks.onHistory?.();
   });
   function snapPoint(time, price, y) {
@@ -344,12 +457,13 @@ export function mountChart(el, overlay, hooks) {
 
   function bindNeon() {
     const next = hostSeries();
-    if (neon.series === next) return;
-    try { neon.series?.detachPrimitive?.(neon); } catch (err) { warn(err); }
-    try { candles.detachPrimitive(neon); } catch (err) { /* not attached */ }
-    try { lineSeries.detachPrimitive(neon); } catch (err) { /* not attached */ }
-    try { areaSeries.detachPrimitive(neon); } catch (err) { /* not attached */ }
-    next.attachPrimitive(neon);
+    for (const prim of [neon, plan]) {
+      if (prim.series === next) continue;
+      try { candles.detachPrimitive(prim); } catch (err) { /* not attached */ }
+      try { lineSeries.detachPrimitive(prim); } catch (err) { /* not attached */ }
+      try { areaSeries.detachPrimitive(prim); } catch (err) { /* not attached */ }
+      next.attachPrimitive(prim);
+    }
   }
 
   function heikinRows(bars, forming) {
@@ -482,6 +596,7 @@ export function mountChart(el, overlay, hooks) {
     vwapLine.setData(next.overlays.vwap ? lineRows(next.bars, next.prep.vwap) : []);
     candles.setMarkers([]);
     neon.sync(next);
+    plan.sync(next);
     paintLevels();
     restoreView(saved, !!opt.resetView);
     requestAnimationFrame(() => restoreView(saved, !!opt.resetView));
@@ -574,13 +689,11 @@ export function mountChart(el, overlay, hooks) {
     ctx.clip();
     try {
       if (model.overlays.sessions) drawSessions(box);
-      if (model.overlays.zones) drawRange(box);
       if (model.overlays.ob) drawZones(model.prep.obs, "ob");
       if (model.overlays.fvg) drawZones(model.prep.gaps, "fvg");
       if (model.overlays.trail) drawTrail(box);
       if (model.overlays.structure) drawEvents();
       if (model.overlays.sweeps) drawSweeps();
-      if (model.overlays.fib) drawSignalFibs(box);
       drawUser(box);
       if (draft) drawDraft(box);
     } catch (err) {
@@ -986,6 +1099,7 @@ export function mountChart(el, overlay, hooks) {
     scale.Ro({ Wn: false });
     scale.Ao(next, true);
     chart.priceScale("right").applyOptions({ autoScale: false });
+    drawOverlay();
     return true;
   }
 
@@ -1094,6 +1208,7 @@ export function mountChart(el, overlay, hooks) {
   resize();
   return {
     setModel, setTheme, setTool, setLog, setAuto, setChartType, setRange, setMagnet, priceY, logicalRange,
+    planYs: () => plan.lineYs || [],
     updateForming, resize, screenshot, scrollTo, chart, candles,
   };
 }

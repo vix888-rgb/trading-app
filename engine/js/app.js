@@ -420,7 +420,7 @@ function renderPlan() {
     document.getElementById("plan").innerHTML = `<div class="plan ${side}">${head}<p class="muted">${esc(t("waiting"))}</p></div>`;
     return;
   }
-  const tps = sig.tps.map((tp, i) => `<div><span>${esc(t("tp"))}${i + 1} ${tp.ratio}</span><strong>${tp.passed ? esc(t("passed")) : esc(formatPrice(spec, tp.price))}</strong></div>`).join("");
+  const tps = sig.tps.map((tp, i) => `<div><span>TP${i + 1}</span><strong>${tp.passed ? esc(t("passed")) : esc(formatPrice(spec, tp.price))}</strong></div>`).join("");
   const approx = sig.approx ? `<p class="muted">${esc(t("approx"))}</p>` : "";
   document.getElementById("plan").innerHTML = `<div class="plan ${side}">
     <div class="plan-top">
@@ -1616,6 +1616,8 @@ async function boot() {
         return Math.abs(mid - top);
       },
       autoBtn: () => document.getElementById("autoBtn")?.className || "",
+      planYs: () => chartApi?.planYs?.() || [],
+      y: (price) => chartApi?.candles?.priceToCoordinate(price),
     };
   }
   setInterval(() => {
