@@ -460160,7 +460160,7 @@
   "edge": false,
   "trail_stop": 3694.365,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "USDJPY-5m-1797388800000",
@@ -460299,7 +460299,7 @@
   "edge": false,
   "trail_stop": 161.888,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "EURCHF-5m-1797389400000",
@@ -460436,7 +460436,7 @@
   "edge": false,
   "trail_stop": 0.93388,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "EURUSD-5m-1797390000000",
@@ -460518,7 +460518,7 @@
    1.0
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0001878542158827342,
@@ -460573,7 +460573,10 @@
   "edge": false,
   "trail_stop": 1.074691,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-16T04:59+01:00"
  },
  {
   "id": "EURUSD-1h-1797386400000",
@@ -461065,7 +461068,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00031921173051101183,
@@ -461117,6 +461120,142 @@
   "edge": false,
   "trail_stop": 0.8703,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-16T04:59+01:00"
+ },
+ {
+  "id": "USDCHF-5m-1797393000000",
+  "logged": "2026-12-16T04:59+01:00",
+  "bar_t": 1797393000000,
+  "bar_time": "Wed 16 Dec 04:50",
+  "sym": "USDCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 80,
+  "entry": 0.87004,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.869467,
+  "tp": [
+   0.870613,
+   0.871187,
+   0.87176
+  ],
+  "inv": 0.86899,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.71,
+   1.27,
+   1.51,
+   0.15,
+   0.28,
+   2.0,
+   1.7,
+   1.94,
+   0.83,
+   0.84,
+   1.0,
+   0.47,
+   0.0,
+   1.44,
+   0.66,
+   0.0,
+   1.2,
+   0.57,
+   1.82,
+   0.0,
+   0.48,
+   0.84,
+   0.0,
+   1.01,
+   1.53,
+   1.48,
+   0.16,
+   1.35
+  ],
+  "strategies": [
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0003822712363153745,
+  "filters": {
+   "carry": 4.18,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 49,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.86793595,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.87114,
+    "dl": 0.86848003,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
