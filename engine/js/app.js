@@ -982,12 +982,6 @@ async function mergeTail(tail) {
     }
     return;
   }
-  const step = TF_MS[state.tf];
-  if (extra[0].t - last.t > step * 2.5) {
-    clearSeries(state.symbol);
-    await loadActive(false);
-    return;
-  }
   state.rawClosed.push(...extra);
   state.rawForming = tail.forming;
   materialize(true, false);
@@ -1648,6 +1642,7 @@ async function boot() {
   if (new URLSearchParams(location.search).has("probe")) {
     window.__fl = {
       logical: () => chartApi?.logicalRange?.() || null,
+      time: () => chartApi?.chart.timeScale().getVisibleRange() || null,
       setLogical: (range) => chartApi?.chart.timeScale().setVisibleLogicalRange(range),
       first: () => state.rawClosed?.[0]?.t || null,
       count: () => state.rawClosed?.length || 0,
@@ -1691,25 +1686,13 @@ async function boot() {
     }
   }, 8000);
   setInterval(async () => {
-    const spec = specOf(state.symbol);
-    if (spec.source === "binance" || document.hidden) return;
+    if (document.hidden) return;
     try {
       const index = await loadIndex(true);
       state.news = index.calendar || state.news;
-      if (index.generatedAt && index.generatedAt !== state.generatedAt) {
-        clearSeries(spec.id);
-        await loadActive(false);
-      }
-    } catch { /* keep the snapshot */ }
+    } catch { /* keep the candles that are already on screen */ }
   }, 60000);
   if ("serviceWorker" in navigator) {
-    const hadController = !!navigator.serviceWorker.controller;
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!hadController || refreshing) return;
-      refreshing = true;
-      location.reload();
-    });
     navigator.serviceWorker.register(`./sw.js?v=${BUILD}`, { updateViaCache: "none" }).then((reg) => {
       if (reg.waiting) reg.waiting.postMessage({ type: "skip-waiting" });
       reg.update().catch(() => {});

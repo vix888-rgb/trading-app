@@ -201,6 +201,8 @@ export function mountChart(el, overlay, hooks) {
   let priceLines = [];
   let raf = 0;
   let lastCandleTime = 0;
+  let lastRowCount = 0;
+  let manualScale = false;
   let placed = [];
 
   function capN() {
@@ -224,7 +226,22 @@ export function mountChart(el, overlay, hooks) {
     const w = el.clientWidth;
     const h = el.clientHeight;
     if (w < 2 || h < 2) return;
+    const savedTime = visibleTime();
+    const savedPrice = manualScale ? captureRange() : null;
     chart.resize(w, h);
+    if (savedTime) {
+      try { chart.timeScale().setVisibleRange(savedTime); } catch (err) { warn(err); }
+    }
+    if (savedPrice) {
+      try {
+        const scale = priceScale();
+        if (scale?.Ao) {
+          scale.Ro({ Wn: false });
+          scale.Ao(savedPrice.Th(), true);
+          chart.priceScale("right").applyOptions({ autoScale: false });
+        }
+      } catch (err) { warn(err); }
+    }
     const box = pane();
     const dpr = window.devicePixelRatio || 1;
     const ow = Math.max(1, box.w);
@@ -407,13 +424,55 @@ export function mountChart(el, overlay, hooks) {
     return rows;
   }
 
+  function visibleTime() {
+    try { return chart.timeScale().getVisibleRange(); } catch (err) { warn(err); return null; }
+  }
+
+  function restoreView(saved, resetView) {
+    try {
+      if (resetView) {
+        const n = lastRowCount || 0;
+        chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 5 });
+        return;
+      }
+      if (saved?.time) {
+        let from = Number(saved.time.from);
+        let to = Number(saved.time.to);
+        if (saved.stickRight && saved.last != null && lastCandleTime > saved.last) {
+          const shift = lastCandleTime - saved.last;
+          from += shift;
+          to += shift;
+        }
+        chart.timeScale().setVisibleRange({ from, to });
+      }
+      if (saved?.price && manualScale) {
+        const scale = priceScale();
+        if (scale?.Ao) {
+          scale.Ro({ Wn: false });
+          scale.Ao(saved.price.Th(), true);
+          chart.priceScale("right").applyOptions({ autoScale: false });
+        }
+      }
+    } catch (err) { warn(err); }
+  }
+
   function setModel(next, opt = {}) {
     model = next;
     const rows = chartType === "ha" ? heikinRows(next.bars, next.forming) : candleRows(next.bars, next.forming);
     if (chartType !== "ha") neon.wick = new Map();
     if (!rows.length) return;
+    const saved = opt.resetView ? null : {
+      time: visibleTime(),
+      price: manualScale ? captureRange() : null,
+      stickRight: (() => {
+        const logical = logicalRange();
+        return !!(logical && lastRowCount && logical.to >= lastRowCount - 1);
+      })(),
+      last: lastCandleTime || null,
+    };
     showSeries(rows);
     lastCandleTime = rows[rows.length - 1].time;
+    lastRowCount = rows.length;
     const spec = next.spec;
     candles.applyOptions({
       priceFormat: { type: "price", precision: spec.decimals, minMove: 10 ** -spec.decimals },
@@ -424,16 +483,9 @@ export function mountChart(el, overlay, hooks) {
     candles.setMarkers([]);
     neon.sync(next);
     paintLevels();
-    if (opt.keep) {
-      const apply = () => {
-        try { chart.timeScale().setVisibleLogicalRange(opt.keep); } catch (err) { warn(err); }
-      };
-      apply();
-      requestAnimationFrame(apply);
-    } else if (opt.resetView) {
-      const n = rows.length;
-      chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 5 });
-    }
+    restoreView(saved, !!opt.resetView);
+    requestAnimationFrame(() => restoreView(saved, !!opt.resetView));
+    setTimeout(() => restoreView(saved, !!opt.resetView), 80);
     drawOverlay();
   }
 
@@ -875,8 +927,6 @@ export function mountChart(el, overlay, hooks) {
     chartType = next === "ha" || next === "line" || next === "area" ? next : "candles";
     if (model && !opt.silent) setModel(model, {});
   }
-
-  let manualScale = false;
 
   function setAuto(on) {
     manualScale = !on;
