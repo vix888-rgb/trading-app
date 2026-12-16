@@ -99,6 +99,8 @@ function loadState() {
       alarmTfs: Array.isArray(raw.alarmTfs) && raw.alarmTfs.length ? raw.alarmTfs : [...new Set([raw.tf || base.tf, "15m", "1h"])],
       alerted: Array.isArray(raw.alerted) ? raw.alerted.slice(-800) : [],
       alarmPrimed: raw.alarmPrimed && typeof raw.alarmPrimed === "object" ? raw.alarmPrimed : {},
+      risk: 30,
+      balance: 4000,
     };
   } catch {
     return base;
@@ -198,18 +200,6 @@ function signalOpt() {
   };
 }
 
-function basisText() {
-  const source = state.source;
-  if (!source) return "";
-  if (source.kind === "fallback") return t("basisFallback");
-  if (source.basis === "paxg") return t("basisPaxg");
-  if (source.basis === "eurusdt") return t("basisEurusdt");
-  if (source.basis === "binance") return t("basisBinance");
-  if (source.basis === "biquote") return t("basisBiquote");
-  if (source.basis === "yahoo-fut") return t("basisYahooFut");
-  return t("basisYahooFx");
-}
-
 function symbolOffset() {
   const n = Number(state.offsets?.[state.symbol]);
   return Number.isFinite(n) ? n : 0;
@@ -218,16 +208,6 @@ function symbolOffset() {
 function shiftBar(bar, offset) {
   if (!bar || !offset) return bar;
   return { ...bar, o: bar.o + offset, h: bar.h + offset, l: bar.l + offset, c: bar.c + offset };
-}
-
-function freshness() {
-  const stamp = state.tickTime || state.quote?.time || state.rawForming?.t || state.bars?.at(-1)?.t;
-  if (!stamp) return { cls: "delayed", text: "DELAYED" };
-  const sec = Math.max(0, (Date.now() - stamp) / 1000);
-  const live = state.source?.kind === "live" && sec < 8;
-  if (live) return { cls: "live", text: "LIVE" };
-  if (sec < 90) return { cls: "delayed", text: `DELAYED ${Math.max(1, Math.round(sec))}s` };
-  return { cls: "delayed", text: `DELAYED ${Math.max(1, Math.round(sec / 60))}m` };
 }
 
 function lastPrice() {
@@ -269,31 +249,26 @@ function renderQuote() {
   const up = ch != null && ch >= 0;
   const ohlc = ohlcOf();
   const stamp = state.tickTime || state.bars?.at(-1)?.t;
-  const kind = state.source?.kind || "delayed";
   const err = document.getElementById("err");
   err.hidden = !state.error;
   err.textContent = state.error || "";
   const ohlcBit = state.hover ? `<span class="ohlc" id="ohlc">${ohlcHtml(spec, ohlc)}</span>` : "";
-  const fresh = freshness();
   const off = symbolOffset();
   const offBit = off ? ` · Δ ${off > 0 ? "+" : ""}${off.toFixed(spec.decimals)}` : "";
-  const note = fresh.cls === "live" ? "" : `<p class="basis">${esc(basisText())}</p>`;
   document.getElementById("quote").innerHTML = `
     <div class="q-line">
       <span class="q-px ${ch == null ? "" : up ? "up" : "dn"}">${price == null ? "—" : esc(formatPrice(spec, price))}</span>
       <span class="q-sub">${ch == null ? "" : `${up ? "+" : ""}${ch.toFixed(2)}%`}</span>
-      <span class="badge ${fresh.cls}">${esc(fresh.text)}</span>
       <button type="button" class="iconbtn" data-act="cal" aria-label="${esc(t("calibrate"))}">±</button>
       <span class="fine">${esc(t("disclaimer"))}</span>
     </div>
-    <div class="q-sub"><span id="cd">${countdown()}</span> · ${esc(belgrade(stamp))}${esc(offBit)} · ${esc(BUILD)} ${ohlcBit}</div>
-    ${note}`;
+    <div class="q-sub"><span id="cd">${countdown()}</span> · ${esc(belgrade(stamp))}${esc(offBit)} · ${esc(BUILD)} ${ohlcBit}</div>`;
   const legend = document.getElementById("legend");
   if (legend) {
     const bar = ohlcOf();
     const chTxt = ch == null ? "" : `${up ? "+" : ""}${ch.toFixed(2)}%`;
     legend.innerHTML = bar
-      ? `O ${esc(formatPrice(spec, bar.o))} H ${esc(formatPrice(spec, bar.h))} L ${esc(formatPrice(spec, bar.l))} C ${esc(formatPrice(spec, bar.c))} ${esc(chTxt)} <span class="badge ${fresh.cls}">${esc(fresh.text)}</span>`
+      ? `O ${esc(formatPrice(spec, bar.o))} H ${esc(formatPrice(spec, bar.h))} L ${esc(formatPrice(spec, bar.l))} C ${esc(formatPrice(spec, bar.c))} ${esc(chTxt)}`
       : "";
   }
   placeAxis();
@@ -426,35 +401,32 @@ function selectedSignal() {
 function renderPlan() {
   const spec = specOf(state.symbol);
   const sig = selectedSignal();
-  const risk = `<div class="steps"><button type="button" class="step" data-act="risk" data-delta="-5">−</button><b>${esc(money(state.risk))}</b><button type="button" class="step" data-act="risk" data-delta="5">+</button></div>`;
   if (!sig) {
-    document.getElementById("plan").innerHTML = `<div class="plan"><div class="plan-top"><span>${esc(t("planEmpty"))}</span>${risk}</div></div>`;
+    document.getElementById("plan").innerHTML = `<div class="plan"><div class="plan-top"><span>${esc(t("planEmpty"))}</span></div></div>`;
     return;
   }
   const side = sig.dir === 1 ? "buy" : "sell";
   const rCls = sig.rr > 0 ? "up" : sig.rr < 0 ? "dn" : "";
+  const lotBit = sig.lots == null ? "" : ` · ${esc(formatLots(sig.lots))} ${esc(t("lots"))}`;
   const nums = sig.waiting
     ? `<span class="px">${esc(t("waiting"))}</span>`
-    : `<span class="px">${esc(t("entry"))} ${esc(formatPrice(spec, sig.entry))} · SL ${esc(formatPrice(spec, sig.sl))} · <b class="r ${rCls}">${esc(rFmt(sig.rr))}R</b></span>`;
+    : `<span class="px">${esc(t("entry"))} ${esc(formatPrice(spec, sig.entry))} · SL ${esc(formatPrice(spec, sig.sl))} · <b class="r ${rCls}">${esc(rFmt(sig.rr))}R</b>${lotBit}</span>`;
   const head = `<button type="button" class="plan-tap" data-act="plan"><div class="plan-top"><b class="dir ${side}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b><span class="kind">${esc(sig.kind)}</span>${nums}</div></button>`;
   if (!state.planOpen) {
     document.getElementById("plan").innerHTML = `<div class="plan ${side}">${head}</div>`;
     return;
   }
   if (sig.waiting) {
-    document.getElementById("plan").innerHTML = `<div class="plan ${side}">${head}<p class="muted">${esc(t("waiting"))}</p>${risk}</div>`;
+    document.getElementById("plan").innerHTML = `<div class="plan ${side}">${head}<p class="muted">${esc(t("waiting"))}</p></div>`;
     return;
   }
   const tps = sig.tps.map((tp, i) => `<div><span>${esc(t("tp"))}${i + 1} ${tp.ratio}</span><strong>${tp.passed ? esc(t("passed")) : esc(formatPrice(spec, tp.price))}</strong></div>`).join("");
-  const warn = sig.notional && sig.notional > state.balance * 3
-    ? `<p class="warn">${esc(t("leverageWarn"))} ${esc(money(sig.notional))}</p>` : "";
   const approx = sig.approx ? `<p class="muted">${esc(t("approx"))}</p>` : "";
   document.getElementById("plan").innerHTML = `<div class="plan ${side}">
     <div class="plan-top">
       <b class="dir ${sig.dir === 1 ? "buy" : "sell"}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b>
       <span>${esc(sig.kind)}</span>
       <span class="muted">${esc(belgrade(sig.time))}</span>
-      ${risk}
     </div>
     <div class="plan-nums">
       <div><span>${esc(t("entry"))}</span><strong>${esc(formatPrice(spec, sig.entry))}</strong></div>
@@ -465,7 +437,7 @@ function renderPlan() {
       <div><span>${esc(t("pips"))}</span><strong>${sig.slPips == null ? "—" : sig.slPips.toFixed(1)}</strong></div>
     </div>
     ${sig.lag > 0 ? `<p class="muted">${esc(t("kindLag", { n: sig.lag }))}</p>` : ""}
-    ${warn}${approx}
+    ${approx}
   </div>`;
 }
 
@@ -1231,13 +1203,6 @@ function rootAccount(standalone, list, addable) {
     <div class="card"><h2>${esc(t("theme"))}</h2><div class="themes">${THEMES.map(([id, bg, gold]) =>
       `<button type="button" class="swatch ${state.theme === id ? "on" : ""}" data-act="theme" data-theme="${id}" style="background:${bg};color:${gold}" aria-label="${id}">●</button>`
     ).join("")}</div></div>
-    <div class="card"><h2>${esc(t("risk"))}</h2>
-      <p class="muted">${esc(t("accountRisk"))}</p>
-      <div class="grid2">
-        <label class="field">${esc(t("risk"))} $<input id="riskInput" type="number" min="1" max="500" step="1" value="${state.risk}"></label>
-        <label class="field">${esc(t("balance"))} $<input id="balanceInput" type="number" min="100" step="100" value="${state.balance}"></label>
-      </div>
-    </div>
     <div class="card"><h2>${esc(t("alerts"))}</h2>
       <label class="row"><input id="alertToggle" type="checkbox" ${state.alerts ? "checked" : ""}> <span>${esc(t("alerts"))}</span></label>
       <p class="muted">${esc(t("alertsHelp"))}</p>
@@ -1276,10 +1241,6 @@ function readNumbers() {
   if (target) state.filters.target = target.value;
   const fibs = ["fib1", "fib2", "fib3"].map((id) => document.getElementById(id)).filter(Boolean).map((el) => Number(el.value));
   if (fibs.length === 3 && fibs.every((n) => n > 0.2 && n < 8)) state.filters.fibs = fibs;
-  const risk = document.getElementById("riskInput");
-  if (risk && Number(risk.value) > 0) state.risk = Number(risk.value);
-  const balance = document.getElementById("balanceInput");
-  if (balance && Number(balance.value) > 0) state.balance = Number(balance.value);
 }
 
 async function addSymbol(raw) {
@@ -1462,10 +1423,6 @@ function onClick(event) {
     renderDrawbar();
     chartApi?.setTool(tool);
     document.getElementById("hint").hidden = tool === "cursor" || tool === "hline";
-  } else if (act === "risk") {
-    state.risk = Math.min(500, Math.max(1, state.risk + Number(button.dataset.delta)));
-    save();
-    fullCompute(false, false);
   } else if (act === "select") {
     state.selectedId = button.dataset.id;
     const sig = selectedSignal();

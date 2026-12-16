@@ -19,17 +19,17 @@ export const LESSONS = [
   },
   {
     id: "data",
-    title: { sq: "Live dhe e vonuar", en: "Live and delayed" },
+    title: { sq: "Nga vijnë çmimet", en: "Where prices come from" },
     body: {
       sq: [
         "BTC, ETH, ari dhe euro lexohen live nga Binance, pa çelës. Ari është PAXGUSDT: një token që mban ar të alokuar, afër një ounce, jo domosdoshmërisht çmimi i brokerit tënd. Euro është EURUSDT.",
         "USDJPY, USDCHF, EURCHF, GBPUSD, argjendi, US100 dhe US30 vijnë nga Yahoo përmes një pune që ruan skedarët JSON afërsisht çdo 30 minuta. Argjendi dhe indekset janë futures, jo çmimi cash.",
-        "Ora te çmimi është ora e qiriut të fundit ose e çmimit live. Nëse shikon «e vonuar», mos e trajto si tick të brokerit.",
+        "Ora te çmimi është ora e qiriut të fundit ose e çmimit të fundit. Kalibroje me bid-in e Vantage nëse do që të përputhet me MT5.",
       ],
       en: [
         "BTC, ETH, gold, and euro are read live from Binance, with no key. Gold is PAXGUSDT: a token backed by allocated gold, near one ounce, not necessarily your broker's price. Euro is EURUSDT.",
         "USDJPY, USDCHF, EURCHF, GBPUSD, silver, US100, and US30 come from Yahoo through a job that stores JSON about every 30 minutes. Silver and the indices are futures, not the cash price.",
-        "The clock by the price is the last candle or the live price. If it says delayed, do not treat it as your broker's tick.",
+        "The clock by the price is the last candle or the latest price. Calibrate with the Vantage bid if you want it to match MT5.",
       ],
     },
   },
