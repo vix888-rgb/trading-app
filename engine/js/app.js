@@ -16,7 +16,7 @@ const OVERLAY_KEY = {
   h4: "ovH4", ema: "ovEma", vwap: "ovVwap", fib: "ovFib",
 };
 const PRESET_KEY = {
-  off: "pOff", htf: "pHtf", session: "pSession", news: "pNews", atr: "pAtr", compression: "pComp",
+  current: "pCurrent", off: "pOff", htf: "pHtf", session: "pSession", news: "pNews", atr: "pAtr", compression: "pComp",
   sweep: "pSweep", rr: "pRr", strong: "pStrong", combo: "pCombo", all: "pAll",
 };
 const THEMES = [
@@ -378,7 +378,8 @@ function renderStats() {
   const box = document.getElementById("stats");
   const cmp = state.compare;
   if (!cmp) { box.innerHTML = ""; return; }
-  const rows = cmp.rows.map((row) => {
+  const shown = state.bt?.stats ? [{ id: "current", stats: state.bt.stats }, ...cmp.rows] : cmp.rows;
+  const rows = shown.map((row) => {
     const best = cmp.best && cmp.best.best && cmp.best.best.id === row.id;
     const s = row.stats;
     return `<tr class="${best ? "best" : ""}"><td>${esc(t(PRESET_KEY[row.id]))}</td><td>${s.n}</td><td>${pct(s.winRate)}</td><td>${pfFmt(s.pf)}</td><td>${rFmt(s.avgR)}</td><td>${s.maxDD.toFixed(2)}</td></tr>`;
@@ -403,7 +404,8 @@ function renderStats() {
     <p class="muted">${esc(t("rules"))}</p>
     <h2>${esc(t("compare"))}</h2>
     <div class="scroll"><table><thead><tr><th></th><th>${esc(t("n"))}</th><th>${esc(t("wins"))}</th><th>PF</th><th>R</th><th>DD</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p>${esc(verdict)}</p>${news}</div>`;
+    <p>${esc(verdict)}</p>
+    <p class="muted">${esc(t("compareNote"))}</p>${news}</div>`;
 }
 
 function outcomePill(trade) {
