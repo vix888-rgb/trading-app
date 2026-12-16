@@ -811,6 +811,12 @@ export function signalPasses(prep, sig, filters) {
   return failed;
 }
 
+export function isStrong(prep, sig) {
+  if (!sig || sig.waiting) return false;
+  if (sig.kind === "CHoCH+") return true;
+  return !!(htfDecision(prep, sig) && (sweepOk(prep, sig, 12) || fvgOk(prep, sig)));
+}
+
 export function applyFilters(prep, signals, filters) {
   return signals.filter((sig) => signalPasses(prep, sig, filters).length === 0);
 }

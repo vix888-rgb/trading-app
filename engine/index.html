@@ -12,8 +12,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<meta name="fl-build" content="20261216d">
-<link rel="stylesheet" href="./css/app.css?v=20261216d">
+<meta name="fl-build" content="20261216f">
+<link rel="stylesheet" href="./css/app.css?v=20261216f">
 </head>
 <body>
 <header class="topbar">
@@ -39,8 +39,16 @@
     <div id="chartWrap">
       <div id="chart"></div>
       <canvas id="overlay"></canvas>
+      <div id="legend"></div>
+      <div id="hist" hidden>duke ngarkuar...</div>
+      <div id="axisCd"></div>
       <div id="drawbar"></div>
       <div id="hint" hidden></div>
+      <form id="textForm" hidden><input id="textIn" maxlength="32" enterkeyhint="done" placeholder="Tekst"></form>
+    </div>
+    <div id="dock">
+      <div id="look" hidden></div>
+      <div id="rangebar"></div>
     </div>
     <div id="chips" class="scroller"></div>
     <div id="plan"></div>
@@ -79,7 +87,8 @@
 </div>
 <div id="alarmPop" hidden></div>
 <div id="toast" hidden></div>
-<script src="./vendor/lightweight-charts.js?v=20261216d"></script>
-<script type="module" src="./js/app.js?v=20261216d"></script>
+<button type="button" id="fsExit" data-act="fullscreen" aria-label="Mbyll">✕</button>
+<script src="./vendor/lightweight-charts.js?v=20261216f"></script>
+<script type="module" src="./js/app.js?v=20261216f"></script>
 </body>
 </html>

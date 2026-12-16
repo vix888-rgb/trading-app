@@ -53,26 +53,47 @@ function rowsToBars(rows) {
   return { closed, forming };
 }
 
+async function binancePage(code, interval, endTime, limit) {
+  const url = new URL("https://data-api.binance.vision/api/v3/klines");
+  url.searchParams.set("symbol", code);
+  url.searchParams.set("interval", interval);
+  url.searchParams.set("limit", String(Math.min(1000, limit)));
+  if (endTime != null) url.searchParams.set("endTime", String(endTime));
+  const rows = await fetchJson(url);
+  if (!Array.isArray(rows)) throw new Error(rows.msg || "Binance");
+  if (!rows.length) return [];
+  const parsed = rowsToBars(rows);
+  return parsed.forming ? [...parsed.closed, parsed.forming] : parsed.closed;
+}
+
 export async function binanceKlines(code, interval, total) {
   const pages = [];
   let end = null;
   let left = total;
   while (left > 0) {
     const limit = Math.min(1000, left);
-    const url = new URL("https://data-api.binance.vision/api/v3/klines");
-    url.searchParams.set("symbol", code);
-    url.searchParams.set("interval", interval);
-    url.searchParams.set("limit", String(limit));
-    if (end != null) url.searchParams.set("endTime", String(end));
-    const rows = await fetchJson(url);
-    if (!Array.isArray(rows)) throw new Error(rows.msg || "Binance");
-    if (!rows.length) break;
-    pages.unshift(rows);
-    end = rows[0][0] - 1;
-    left -= rows.length;
-    if (rows.length < limit) break;
+    const closed = await binancePage(code, interval, end, limit);
+    if (!closed.length) break;
+    pages.unshift(...closed);
+    end = closed[0].t - 1;
+    left -= closed.length;
+    if (closed.length < limit) break;
   }
-  return rowsToBars(pages.flat());
+  const map = new Map(pages.map((bar) => [bar.t, bar]));
+  const all = [...map.values()].sort((a, b) => a.t - b.t);
+  let forming = null;
+  const now = Date.now();
+  const closed = [];
+  for (const bar of all) {
+    if (bar.ct >= now) forming = bar;
+    else closed.push(bar);
+  }
+  return { closed, forming };
+}
+
+export async function binanceOlder(code, interval, beforeMs) {
+  const closed = await binancePage(code, interval, beforeMs - 1, 1000);
+  return closed.filter((bar) => bar.t < beforeMs);
 }
 
 export async function biquoteQuote(symbol) {
@@ -222,8 +243,20 @@ export async function loadBundle(spec, tf) {
   return { tf, closed: main.closed, forming: main.forming, htf, source: main.source, generatedAt: main.generatedAt };
 }
 
+const publishedCache = new Map();
+
+export async function publishedBars(id, tf) {
+  const key = `${id}|${tf}`;
+  if (publishedCache.has(key)) return publishedCache.get(key);
+  const index = await loadIndex();
+  const got = await publishedSeries(id, tf, index);
+  publishedCache.set(key, got.closed);
+  return got.closed;
+}
+
 export function clearSeries(id) {
   for (const key of cache.keys()) if (key.startsWith(`${id}|`)) cache.delete(key);
+  for (const key of publishedCache.keys()) if (key.startsWith(`${id}|`)) publishedCache.delete(key);
 }
 
 export function loadTail(spec, tf) {

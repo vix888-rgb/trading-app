@@ -102,11 +102,22 @@ class NeonPane {
         const sec = Math.floor(sig.time / 1000);
         const bar = byTime.get(sec);
         if (!bar) continue;
+        const shown = host.chartType === "ha" ? host.wick?.get(sec) : null;
+        const tip = sig.dir === 1 ? (shown ? shown.l : bar.l) : (shown ? shown.h : bar.h);
         const xCss = chart.timeScale().timeToCoordinate(sec);
-        const yCss = series.priceToCoordinate(sig.dir === 1 ? bar.l : bar.h);
+        const yCss = series.priceToCoordinate(tip);
         if (xCss == null || yCss == null) continue;
         const y = sig.dir === 1 ? yCss * vr + gap : yCss * vr - gap;
         paintNeonArrow(ctx, xCss * hr, y, sig.dir, sig.id === model.selectedId, hr, vr);
+        if (sig.strong) {
+          ctx.save();
+          ctx.fillStyle = sig.dir === 1 ? NEON.buy : NEON.sell;
+          ctx.shadowColor = sig.dir === 1 ? NEON.buyGlow : NEON.sellGlow;
+          ctx.shadowBlur = 8 * hr;
+          ctx.font = `700 ${Math.round(13 * vr)}px -apple-system, sans-serif`;
+          ctx.fillText("+", xCss * hr + 16 * hr, y + (sig.dir === 1 ? 10 * vr : 4 * vr));
+          ctx.restore();
+        }
       }
     });
   }
@@ -119,6 +130,8 @@ class NeonArrows {
     this.series = null;
     this.requestUpdate = null;
     this.view = new NeonPane(this);
+    this.chartType = "candles";
+    this.wick = new Map();
   }
   attached(param) {
     this.chart = param.chart;
@@ -151,7 +164,12 @@ export function mountChart(el, overlay, hooks) {
     rightPriceScale: { borderColor: "#322e24", scaleMargins: { top: 0.18, bottom: 0.16 } },
     timeScale: { borderColor: "#322e24", timeVisible: true, secondsVisible: false, rightOffset: 5, barSpacing: 7 },
     handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
-    handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+    handleScale: {
+      mouseWheel: true,
+      pinch: true,
+      axisPressedMouseMove: { time: true, price: true },
+      axisDoubleClickReset: { time: true, price: true },
+    },
     kineticScroll: { touch: true, mouse: false },
     localization: { timeFormatter: (time) => hooks.formatTime(Number(time)) },
   });
@@ -164,8 +182,16 @@ export function mountChart(el, overlay, hooks) {
   const ema50 = chart.addLineSeries({ color: "#e0b44c", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
   const ema200 = chart.addLineSeries({ color: "#7aa2ff", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
   const vwapLine = chart.addLineSeries({ color: "#c084fc", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+  const lineSeries = chart.addLineSeries({ color: "#e0b44c", lineWidth: 2, visible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+  const areaSeries = chart.addAreaSeries({
+    lineColor: "#e0b44c", topColor: "rgba(224,180,76,0.35)", bottomColor: "rgba(224,180,76,0.02)",
+    lineWidth: 2, visible: false, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false,
+  });
   const neon = new NeonArrows();
   candles.attachPrimitive(neon);
+  let chartType = "candles";
+  let magnet = false;
+  let levelSeries = candles;
 
   const ctx = overlay.getContext("2d");
   let model = null;
@@ -199,11 +225,15 @@ export function mountChart(el, overlay, hooks) {
     const h = el.clientHeight;
     if (w < 2 || h < 2) return;
     chart.resize(w, h);
+    const box = pane();
     const dpr = window.devicePixelRatio || 1;
-    overlay.width = Math.round(w * dpr);
-    overlay.height = Math.round(h * dpr);
-    overlay.style.width = `${w}px`;
-    overlay.style.height = `${h}px`;
+    const ow = Math.max(1, box.w);
+    const oh = Math.max(1, box.h);
+    overlay.width = Math.round(ow * dpr);
+    overlay.height = Math.round(oh * dpr);
+    overlay.style.width = `${ow}px`;
+    overlay.style.height = `${oh}px`;
+    overlay.style.pointerEvents = "none";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawOverlay();
   }
@@ -213,15 +243,44 @@ export function mountChart(el, overlay, hooks) {
     raf = requestAnimationFrame(() => { raf = 0; drawOverlay(); });
   }
 
-  chart.timeScale().subscribeVisibleLogicalRangeChange(schedule);
+  chart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+    schedule();
+    if (range && range.from < 40) hooks.onHistory?.();
+  });
+  function snapPoint(time, price, y) {
+    if (!magnet || !model?.bars?.length) return { time, price };
+    let best = null;
+    let bestDt = Infinity;
+    for (const bar of model.bars) {
+      const dt = Math.abs(bar.t / 1000 - time);
+      if (dt < bestDt) { bestDt = dt; best = bar; }
+    }
+    if (!best) return { time, price };
+    const sec = Math.floor(best.t / 1000);
+    let chosen = price;
+    let bestDy = 14;
+    for (const value of [best.o, best.h, best.l, best.c]) {
+      const yy = candles.priceToCoordinate(value);
+      if (yy == null) continue;
+      const dy = Math.abs(yy - y);
+      if (dy <= bestDy) { bestDy = dy; chosen = value; }
+    }
+    return { time: sec, price: chosen };
+  }
+
   chart.subscribeClick((param) => {
-    if (tool === "cursor" || !param.point || param.time == null) return;
-    const price = candles.coordinateToPrice(param.point.y);
-    if (price == null) return;
-    const point = { time: Number(param.time), price };
+    if (tool === "cursor" || tool === "magnet" || !param.point || param.time == null) return;
+    const raw = hostSeries().coordinateToPrice(param.point.y);
+    if (raw == null) return;
+    const point = snapPoint(Number(param.time), raw, param.point.y);
     if (tool === "hline") {
       draft = null;
       hooks.onDrawing({ type: "hline", a: point, b: null });
+      return;
+    }
+    if (tool === "text") {
+      draft = null;
+      hooks.onText(point);
       return;
     }
     if (!draft) {
@@ -235,9 +294,11 @@ export function mountChart(el, overlay, hooks) {
   });
   chart.subscribeCrosshairMove((param) => {
     if (!param.time || !param.seriesData) { hooks.onCross(null); return; }
-    const row = param.seriesData.get(candles);
+    const row = param.seriesData.get(hostSeries()) || param.seriesData.get(candles);
     if (!row) { hooks.onCross(null); return; }
-    hooks.onCross({ time: Number(param.time) * 1000, o: row.open, h: row.high, l: row.low, c: row.close });
+    const open = row.open ?? row.value;
+    const close = row.close ?? row.value;
+    hooks.onCross({ time: Number(param.time) * 1000, o: open, h: row.high ?? close, l: row.low ?? close, c: close });
   });
 
   new ResizeObserver(resize).observe(el);
@@ -245,11 +306,67 @@ export function mountChart(el, overlay, hooks) {
   function setTool(next) {
     tool = next;
     if (next === "cursor") draft = null;
-    const drawing = next !== "cursor";
+    const drawing = next !== "cursor" && next !== "magnet";
     chart.applyOptions({
       handleScroll: { mouseWheel: true, pressedMouseMove: !drawing, horzTouchDrag: !drawing, vertTouchDrag: false },
-      handleScale: { mouseWheel: true, pinch: !drawing, axisPressedMouseMove: !drawing },
+      handleScale: {
+        mouseWheel: true,
+        pinch: true,
+        axisPressedMouseMove: { time: !drawing, price: true },
+        axisDoubleClickReset: { time: true, price: true },
+      },
     });
+  }
+
+  function hostSeries() {
+    if (chartType === "line") return lineSeries;
+    if (chartType === "area") return areaSeries;
+    return candles;
+  }
+
+  function bindNeon() {
+    const next = hostSeries();
+    if (neon.series === next) return;
+    try { neon.series?.detachPrimitive?.(neon); } catch (err) { warn(err); }
+    try { candles.detachPrimitive(neon); } catch (err) { /* not attached */ }
+    try { lineSeries.detachPrimitive(neon); } catch (err) { /* not attached */ }
+    try { areaSeries.detachPrimitive(neon); } catch (err) { /* not attached */ }
+    next.attachPrimitive(neon);
+  }
+
+  function heikinRows(bars, forming) {
+    const src = bars.slice();
+    if (forming && (!src.length || forming.t > src[src.length - 1].t)) src.push(forming);
+    const rows = [];
+    const map = new Map();
+    let prevO = null;
+    let prevC = null;
+    for (const b of src) {
+      const close = (b.o + b.h + b.l + b.c) / 4;
+      const open = prevO == null ? (b.o + b.c) / 2 : (prevO + prevC) / 2;
+      const high = Math.max(b.h, open, close);
+      const low = Math.min(b.l, open, close);
+      const time = Math.floor(b.t / 1000);
+      rows.push({ time, open, high, low, close });
+      map.set(time, { h: high, l: low });
+      prevO = open;
+      prevC = close;
+    }
+    neon.wick = map;
+    return rows;
+  }
+
+  function showSeries(rows) {
+    const closes = rows.map((row) => ({ time: row.time, value: row.close }));
+    const candleOn = chartType === "candles" || chartType === "ha";
+    candles.applyOptions({ visible: candleOn, priceLineVisible: candleOn, lastValueVisible: candleOn });
+    lineSeries.applyOptions({ visible: chartType === "line", priceLineVisible: chartType === "line", lastValueVisible: chartType === "line" });
+    areaSeries.applyOptions({ visible: chartType === "area", priceLineVisible: chartType === "area", lastValueVisible: chartType === "area" });
+    candles.setData(candleOn ? rows : []);
+    lineSeries.setData(chartType === "line" ? closes : []);
+    areaSeries.setData(chartType === "area" ? closes : []);
+    neon.chartType = chartType;
+    bindNeon();
   }
 
   function setTheme(next) {
@@ -291,9 +408,10 @@ export function mountChart(el, overlay, hooks) {
 
   function setModel(next, opt = {}) {
     model = next;
-    const rows = candleRows(next.bars, next.forming);
+    const rows = chartType === "ha" ? heikinRows(next.bars, next.forming) : candleRows(next.bars, next.forming);
+    if (chartType !== "ha") neon.wick = new Map();
     if (!rows.length) return;
-    candles.setData(rows);
+    showSeries(rows);
     lastCandleTime = rows[rows.length - 1].time;
     const spec = next.spec;
     candles.applyOptions({
@@ -305,38 +423,54 @@ export function mountChart(el, overlay, hooks) {
     candles.setMarkers([]);
     neon.sync(next);
     paintLevels();
-    if (opt.resetView) {
+    if (opt.keep) {
+      const apply = () => {
+        try { chart.timeScale().setVisibleLogicalRange(opt.keep); } catch (err) { warn(err); }
+      };
+      apply();
+      requestAnimationFrame(apply);
+    } else if (opt.resetView) {
       const n = rows.length;
       chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 5 });
     }
     drawOverlay();
   }
 
+  function logicalRange() {
+    return chart.timeScale().getVisibleLogicalRange();
+  }
+
   function paintLevels() {
-    for (const line of priceLines) candles.removePriceLine(line);
+    for (const line of priceLines) {
+      try { levelSeries.removePriceLine(line); } catch (err) { warn(err); }
+    }
     priceLines = [];
+    levelSeries = hostSeries();
     if (!model.overlays.levels && !model.overlays.h4) return;
     const lv = model.prep.levels;
     const add = (price, title, color) => {
       if (price == null || !Number.isFinite(price)) return;
-      priceLines.push(candles.createPriceLine({
+      priceLines.push(levelSeries.createPriceLine({
         price, title, color,
         lineWidth: 1,
         lineStyle: LW.LineStyle.Dashed,
         axisLabelVisible: true,
+        axisLabelColor: color,
+        axisLabelTextColor: "#0c0b09",
       }));
     };
-    const items = [];
     if (model.overlays.levels) {
-      items.push([lv.pdh, "PDH"], [lv.pdl, "PDL"], [lv.mondayHigh, "Mon"], [lv.mondayLow, "Mon"], [lv.pwh, "PWH"], [lv.pwl, "PWL"], [lv.pmh, "PMH"], [lv.pml, "PML"]);
+      add(lv.pdh, "PDH", "#ff6b6b");
+      add(lv.pdl, "PDL", "#3dd68c");
+      add(lv.mondayHigh, "MonH", "#c084fc");
+      add(lv.mondayLow, "MonL", "#a78bfa");
+      add(lv.pwh, "PWH", "#6ea2ff");
+      add(lv.pwl, "PWL", "#67e8f9");
     }
-    if (model.overlays.h4) items.push([lv.h4h, "4H"], [lv.h4l, "4H"]);
-    const px = model.bars.at(-1)?.c;
-    items
-      .filter(([price]) => price != null && Number.isFinite(price))
-      .sort((a, b) => Math.abs(a[0] - px) - Math.abs(b[0] - px))
-      .slice(0, capN())
-      .forEach(([price, title]) => add(price, title, "rgba(110,162,255,0.75)"));
+    if (model.overlays.h4) {
+      add(lv.h4h, "4H", "rgba(224,180,76,0.9)");
+      add(lv.h4l, "4H", "rgba(224,180,76,0.9)");
+    }
   }
 
   function updateForming(bar) {
@@ -344,7 +478,16 @@ export function mountChart(el, overlay, hooks) {
     const time = Math.floor(bar.t / 1000);
     if (time < lastCandleTime) return;
     model.forming = bar;
-    candles.update({ time, open: bar.o, high: bar.h, low: bar.l, close: bar.c });
+    if (chartType === "ha") {
+      const rows = heikinRows(model.bars, bar);
+      if (rows.length) candles.update(rows[rows.length - 1]);
+    } else if (chartType === "line") {
+      lineSeries.update({ time, value: bar.c });
+    } else if (chartType === "area") {
+      areaSeries.update({ time, value: bar.c });
+    } else {
+      candles.update({ time, open: bar.o, high: bar.h, low: bar.l, close: bar.c });
+    }
     lastCandleTime = time;
     neon.sync(model);
     schedule();
@@ -440,6 +583,11 @@ export function mountChart(el, overlay, hooks) {
     ctx.lineTo(box.w, yE);
     ctx.stroke();
     ctx.setLineDash([]);
+    ctx.font = "10px -apple-system, sans-serif";
+    ctx.fillStyle = "rgba(226,75,75,0.9)";
+    ctx.fillText("Premium", 6, Math.min(yH, yE) + 12);
+    ctx.fillStyle = "rgba(31,169,113,0.9)";
+    ctx.fillText("Discount", 6, Math.max(yE, yL) - 4);
     mark(6, yE - 3, "EQ", theme.gold || "#e0b44c");
   }
 
@@ -645,17 +793,45 @@ export function mountChart(el, overlay, hooks) {
       ctx.stroke();
       return;
     }
+    if (d.type === "text") {
+      const x = xOf(d.a.time);
+      const y = yOf(d.a.price);
+      if (x == null || y == null) return;
+      ctx.fillStyle = "#fff";
+      ctx.font = "12px -apple-system, sans-serif";
+      ctx.fillText(d.text || "", x, y);
+      return;
+    }
     if (!d.b) return;
     const x1 = xOf(d.a.time);
     const x2 = xOf(d.b.time);
     const y1 = yOf(d.a.price);
     const y2 = yOf(d.b.price);
     if ([x1, x2, y1, y2].some((v) => v == null)) return;
-    if (d.type === "trend") {
+    if (d.type === "trend" || d.type === "ray" || d.type === "measure") {
+      let xEnd = x2;
+      let yEnd = y2;
+      if (d.type === "ray" && Math.abs(x2 - x1) > 0.5) {
+        const span = (box.w - x1) / (x2 - x1);
+        const scale = Math.max(span, 1);
+        xEnd = x1 + (x2 - x1) * scale;
+        yEnd = y1 + (y2 - y1) * scale;
+      }
       ctx.beginPath();
       ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
+      ctx.lineTo(xEnd, yEnd);
       ctx.stroke();
+      if (d.type === "measure") {
+        const bars = model?.bars || [];
+        const lo = Math.min(d.a.time, d.b.time);
+        const hi = Math.max(d.a.time, d.b.time);
+        const count = bars.filter((bar) => bar.t / 1000 >= lo && bar.t / 1000 <= hi).length;
+        const delta = Math.abs(d.a.price - d.b.price);
+        const digits = model?.spec?.decimals ?? 2;
+        ctx.fillStyle = "#fff";
+        ctx.font = "10px -apple-system, sans-serif";
+        ctx.fillText(`Δ ${delta.toFixed(digits)} · ${count}`, (x1 + x2) / 2, (y1 + y2) / 2 - 4);
+      }
     } else if (d.type === "rect") {
       ctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
       ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
@@ -694,6 +870,72 @@ export function mountChart(el, overlay, hooks) {
     return out;
   }
 
+  function setChartType(next, opt = {}) {
+    chartType = next === "ha" || next === "line" || next === "area" ? next : "candles";
+    if (model && !opt.silent) setModel(model, {});
+  }
+
+  function setAuto(on) {
+    chart.priceScale("right").applyOptions({ autoScale: !!on });
+  }
+
+  function setMagnet(on) {
+    magnet = !!on;
+  }
+
+  function setRange(ms) {
+    if (!model?.bars?.length) return;
+    if (!ms) {
+      chart.timeScale().fitContent();
+      return;
+    }
+    const last = model.bars[model.bars.length - 1].t / 1000;
+    const step = model.bars.length > 1 ? (model.bars.at(-1).t - model.bars.at(-2).t) / 1000 : 900;
+    try {
+      chart.timeScale().setVisibleRange({ from: last - ms / 1000, to: last + step * 4 });
+    } catch (err) { warn(err); }
+  }
+
+  function priceY(price) {
+    if (price == null) return null;
+    return candles.priceToCoordinate(price);
+  }
+
+  function onAxis(ev) {
+    const rect = el.getBoundingClientRect();
+    let pw = 56;
+    try { pw = chart.priceScale("right").width() || 56; } catch (err) { warn(err); }
+    return ev.clientX >= rect.right - pw - 2;
+  }
+
+  let axisAt = 0;
+  let lastAxisTap = 0;
+  el.addEventListener("pointerdown", (ev) => {
+    if (!onAxis(ev)) return;
+    axisAt = ev.clientY;
+  });
+  el.addEventListener("pointerup", (ev) => {
+    if (!onAxis(ev)) { axisAt = 0; return; }
+    const moved = Math.abs(ev.clientY - axisAt) > 6;
+    axisAt = 0;
+    if (moved) {
+      chart.priceScale("right").applyOptions({ autoScale: false });
+      hooks.onAuto?.(false);
+      return;
+    }
+    const now = Date.now();
+    if (now - lastAxisTap < 350) {
+      chart.priceScale("right").applyOptions({ autoScale: true });
+      hooks.onAuto?.(true);
+      lastAxisTap = 0;
+    } else lastAxisTap = now;
+  });
+  el.addEventListener("dblclick", (ev) => {
+    if (!onAxis(ev)) return;
+    chart.priceScale("right").applyOptions({ autoScale: true });
+    hooks.onAuto?.(true);
+  });
+
   function scrollTo(sec, step) {
     const width = step > 0 ? step : 900;
     try {
@@ -702,5 +944,8 @@ export function mountChart(el, overlay, hooks) {
   }
 
   resize();
-  return { setModel, setTheme, setTool, setLog, updateForming, resize, screenshot, scrollTo, chart, candles };
+  return {
+    setModel, setTheme, setTool, setLog, setAuto, setChartType, setRange, setMagnet, priceY, logicalRange,
+    updateForming, resize, screenshot, scrollTo, chart, candles,
+  };
 }

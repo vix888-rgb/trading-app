@@ -87,6 +87,7 @@ input, select { font-size: 16px; }
 #view-engine { display: flex; flex-direction: column; overflow: hidden; height: 100%; padding: 0; }
 #view-engine.signals #chartWrap,
 #view-engine.signals #plan,
+#view-engine.signals #dock,
 #view-engine.signals #drawbar { display: none; }
 #view-engine.chart #signalPane { display: none; }
 #watch, #chips { display: none; }
@@ -114,10 +115,37 @@ input, select { font-size: 16px; }
 .fine { color: var(--gold); margin-left: auto; white-space: nowrap; }
 .basis { color: var(--muted); font-size: 10px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-#chartWrap { flex: 1; min-height: 220px; position: relative; touch-action: none; }
-#chart, #overlay { position: absolute; inset: 0; }
-#chart { z-index: 1; }
-#overlay { width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+#chartWrap { flex: 1; min-height: 180px; position: relative; touch-action: none; }
+#chart { position: absolute; inset: 0; z-index: 1; }
+#overlay {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  pointer-events: none; touch-action: none;
+}
+#legend, #axisCd, #hist { position: absolute; z-index: 3; pointer-events: none; touch-action: none; }
+#hist {
+  left: 6px; top: 18px; font-size: 10px; color: var(--gold);
+  background: rgba(12,11,9,.8); border-radius: 6px; padding: 2px 6px;
+}
+#legend {
+  left: 6px; top: 4px; max-width: calc(100% - 72px);
+  font-size: 9px; line-height: 1.2; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0,0,0,.85);
+}
+#legend .badge { font-size: 8px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+#axisCd {
+  right: 1px; top: 40px; width: max-content;
+  font-size: 9px; line-height: 1; color: #fff;
+  background: rgba(12,11,9,.78); border-radius: 3px; padding: 1px 3px;
+  font-variant-numeric: tabular-nums;
+}
+#textForm {
+  position: absolute; left: 46px; top: 36px; z-index: 5;
+}
+#textForm input {
+  width: 140px; background: var(--card); border: 1px solid var(--gold);
+  border-radius: 8px; padding: 6px 8px; font-size: 13px;
+}
 .build-ver { font-size: 11px; text-align: center; padding: 4px 0 12px; }
 #drawbar {
   position: absolute; left: 6px; top: 8px; z-index: 3;
@@ -136,13 +164,53 @@ input, select { font-size: 16px; }
 }
 #chips { padding-top: 6px; flex: none; }
 .chip { white-space: nowrap; font-size: 13px; }
-#plan { padding: 0 8px 6px; flex: none; }
+#dock { position: relative; flex: none; }
+#rangebar {
+  display: flex; gap: 2px; align-items: center;
+  padding: 0 6px 2px; overflow-x: auto; scrollbar-width: none;
+}
+#rangebar button {
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 11px; padding: 0 5px; min-height: 26px; border-radius: 6px; flex: none;
+}
+#rangebar button.on { color: #1a1406; background: var(--gold); }
+#look {
+  position: absolute; right: 6px; bottom: 100%; z-index: 6;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 168px;
+}
+#look .row { display: flex; gap: 4px; flex-wrap: wrap; }
+#fsExit {
+  display: none; position: fixed; z-index: 41;
+  top: calc(8px + env(safe-area-inset-top)); right: 8px;
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--tx);
+}
+body.fs header.topbar, body.fs #tabbar, body.fs #quote, body.fs #plan, body.fs #dock { display: none !important; }
+body.fs #fsExit { display: grid; place-items: center; }
+body.fs #chartWrap { position: fixed; inset: 0; z-index: 40; min-height: 0; }
+
+#plan { padding: 0 8px 4px; flex: none; }
 .plan {
   background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px;
 }
+.plan.buy {
+  border-color: #39FF14;
+  box-shadow: 0 0 10px rgba(57,255,20,.55), 0 0 16px rgba(0,240,255,.35);
+}
+.plan.sell {
+  border-color: #FF2BD6;
+  box-shadow: 0 0 10px rgba(255,43,214,.6), 0 0 16px rgba(255,23,68,.4);
+}
 .plan-tap { background: none; border: 0; color: inherit; padding: 0; width: 100%; text-align: left; }
-.plan-top { display: flex; gap: 8px; align-items: center; }
-.plan-top b { font-size: 14px; }
+.plan-top { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.plan-top b { font-size: 14px; font-weight: 800; }
+.plan .px { color: #fff; font-weight: 650; font-size: 12px; }
+.plan .r.up { color: #39FF14; font-weight: 750; }
+.plan .r.dn { color: #FF1744; font-weight: 750; }
+.plan .kind { color: var(--muted); font-size: 11px; flex: none; }
+.plan.buy .dir { color: #39FF14; text-shadow: 0 0 8px #00F0FF; }
+.plan.sell .dir { color: #FF2BD6; text-shadow: 0 0 8px #FF1744; }
 .dir.buy { color: var(--up); }
 .dir.sell { color: var(--dn); }
 .plan-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }

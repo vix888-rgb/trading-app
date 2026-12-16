@@ -1,9 +1,9 @@
 import { TFS, TF_MS, SYMBOLS, ADD_PRESETS, DEFAULT_IDS, getSymbol, inferBinanceSpec, formatPrice, formatLots } from "./symbols.js";
 import {
   prepare, buildSignals, applyFilters, backtest, defaultFilters, filterPresets, pickBest,
-  calendarSpan, trendOf,
+  calendarSpan, trendOf, isStrong,
 } from "./compute.js";
-import { loadIndex, cachedIndex, loadBundle, loadSeries, loadTail, ticker, biquoteQuote, clearSeries } from "./data.js";
+import { loadIndex, cachedIndex, loadBundle, loadSeries, loadTail, ticker, biquoteQuote, clearSeries, binanceOlder, publishedBars } from "./data.js";
 import { t, setLang, getLang } from "./i18n.js";
 import { LESSONS } from "./lessons.js";
 import { mountChart } from "./chartview.js";
@@ -288,7 +288,27 @@ function renderQuote() {
     </div>
     <div class="q-sub"><span id="cd">${countdown()}</span> · ${esc(belgrade(stamp))}${esc(offBit)} · ${esc(BUILD)} ${ohlcBit}</div>
     ${note}`;
+  const legend = document.getElementById("legend");
+  if (legend) {
+    const bar = ohlcOf();
+    const chTxt = ch == null ? "" : `${up ? "+" : ""}${ch.toFixed(2)}%`;
+    legend.innerHTML = bar
+      ? `O ${esc(formatPrice(spec, bar.o))} H ${esc(formatPrice(spec, bar.h))} L ${esc(formatPrice(spec, bar.l))} C ${esc(formatPrice(spec, bar.c))} ${esc(chTxt)} <span class="badge ${fresh.cls}">${esc(fresh.text)}</span>`
+      : "";
+  }
+  placeAxis();
   syncChrome();
+}
+
+function placeAxis() {
+  const el = document.getElementById("axisCd");
+  if (!el) return;
+  const y = chartApi?.priceY?.(lastPrice());
+  el.textContent = countdown();
+  if (y == null) { el.hidden = true; return; }
+  el.hidden = false;
+  const h = document.getElementById("chart")?.clientHeight || 400;
+  el.style.top = `${Math.max(8, Math.min(h - 16, y + 12))}px`;
 }
 
 function ohlcHtml(spec, bar) {
@@ -411,23 +431,25 @@ function renderPlan() {
     document.getElementById("plan").innerHTML = `<div class="plan"><div class="plan-top"><span>${esc(t("planEmpty"))}</span>${risk}</div></div>`;
     return;
   }
-  const brief = sig.waiting
-    ? esc(t("waiting"))
-    : `${esc(t("entry"))} ${esc(formatPrice(spec, sig.entry))} · SL ${esc(formatPrice(spec, sig.sl))} · ${esc(rFmt(sig.rr))}R`;
-  const head = `<button type="button" class="plan-tap" data-act="plan"><div class="plan-top"><b class="dir ${sig.dir === 1 ? "buy" : "sell"}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b><span>${esc(sig.kind)}</span><span class="muted">${esc(brief)}</span></div></button>`;
+  const side = sig.dir === 1 ? "buy" : "sell";
+  const rCls = sig.rr > 0 ? "up" : sig.rr < 0 ? "dn" : "";
+  const nums = sig.waiting
+    ? `<span class="px">${esc(t("waiting"))}</span>`
+    : `<span class="px">${esc(t("entry"))} ${esc(formatPrice(spec, sig.entry))} · SL ${esc(formatPrice(spec, sig.sl))} · <b class="r ${rCls}">${esc(rFmt(sig.rr))}R</b></span>`;
+  const head = `<button type="button" class="plan-tap" data-act="plan"><div class="plan-top"><b class="dir ${side}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b><span class="kind">${esc(sig.kind)}</span>${nums}</div></button>`;
   if (!state.planOpen) {
-    document.getElementById("plan").innerHTML = `<div class="plan">${head}</div>`;
+    document.getElementById("plan").innerHTML = `<div class="plan ${side}">${head}</div>`;
     return;
   }
   if (sig.waiting) {
-    document.getElementById("plan").innerHTML = `<div class="plan">${head}<p class="muted">${esc(t("waiting"))}</p>${risk}</div>`;
+    document.getElementById("plan").innerHTML = `<div class="plan ${side}">${head}<p class="muted">${esc(t("waiting"))}</p>${risk}</div>`;
     return;
   }
   const tps = sig.tps.map((tp, i) => `<div><span>${esc(t("tp"))}${i + 1} ${tp.ratio}</span><strong>${tp.passed ? esc(t("passed")) : esc(formatPrice(spec, tp.price))}</strong></div>`).join("");
   const warn = sig.notional && sig.notional > state.balance * 3
     ? `<p class="warn">${esc(t("leverageWarn"))} ${esc(money(sig.notional))}</p>` : "";
   const approx = sig.approx ? `<p class="muted">${esc(t("approx"))}</p>` : "";
-  document.getElementById("plan").innerHTML = `<div class="plan">
+  document.getElementById("plan").innerHTML = `<div class="plan ${side}">
     <div class="plan-top">
       <b class="dir ${sig.dir === 1 ? "buy" : "sell"}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b>
       <span>${esc(sig.kind)}</span>
@@ -552,11 +574,14 @@ function renderList() {
   document.getElementById("sigList").innerHTML = rows || `<p class="muted">${esc(t("planEmpty"))}</p>`;
 }
 
-function paint(resetView) {
+function paint(resetView, keep) {
   if (!state.prep) return;
   ensureChart();
   chartApi.setTheme(readTheme());
   chartApi.setLog(state.log);
+  chartApi.setAuto?.(state.autoScale !== false);
+  chartApi.setChartType?.(state.chartType || "candles", { silent: true });
+  chartApi.setMagnet?.(!!state.magnet);
   chartApi.setTool(state.tool === "share" || state.tool === "undo" || state.tool === "clear" ? "cursor" : state.tool);
   chartApi.setModel({
     spec: specOf(state.symbol),
@@ -569,7 +594,27 @@ function paint(resetView) {
     overlays: state.overlays,
     drawings: state.drawings[state.symbol] || [],
     labelN: state.labelN || 3,
-  }, { resetView: !!resetView });
+  }, { resetView: !!resetView && !keep, keep: keep || null });
+}
+
+function openText(point) {
+  const form = document.getElementById("textForm");
+  const input = document.getElementById("textIn");
+  if (!form || !input) return;
+  form.hidden = false;
+  input.value = "";
+  input.focus();
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    form.hidden = true;
+    if (!text) return;
+    const list = state.drawings[state.symbol] || [];
+    list.push({ type: "text", a: point, b: null, text, id: Date.now().toString(36) });
+    state.drawings[state.symbol] = list.slice(-80);
+    save();
+    paint(false);
+  };
 }
 
 function ensureChart() {
@@ -582,6 +627,9 @@ function ensureChart() {
       if (el) el.innerHTML = ohlcHtml(specOf(state.symbol), ohlcOf());
     },
     onDraft: (on) => { document.getElementById("hint").hidden = !on; },
+    onHistory: () => { loadOlderHistory(); },
+    onAuto: (on) => { state.autoScale = !!on; save(); },
+    onText: (point) => { openText(point); },
     onDrawing: (drawing) => {
       const list = state.drawings[state.symbol] || [];
       list.push({ ...drawing, id: Date.now().toString(36) });
@@ -720,7 +768,7 @@ async function scanAlarms() {
   save();
 }
 
-function fullCompute(notify, resetView) {
+function fullCompute(notify, resetView, keep) {
   const spec = specOf(state.symbol);
   if (!state.bars || state.bars.length < 10) {
     state.error = t("noData");
@@ -732,6 +780,7 @@ function fullCompute(notify, resetView) {
   if (state.bars.at(-1)) quotes[spec.id] = state.forming?.c || state.bars.at(-1).c;
   state.prep = prepare(state.bars, state.tf, { htf: state.htf || {}, news: state.news || [], ccy: spec.ccy });
   state.signals = buildSignals(state.prep, signalOpt());
+  for (const sig of state.signals) sig.strong = isStrong(state.prep, sig);
   state.filtered = applyFilters(state.prep, state.signals, state.filters);
   if (!state.filtered.some((sig) => sig.id === state.selectedId)) {
     const last = [...state.filtered].reverse().find((sig) => !sig.waiting) || state.filtered.at(-1);
@@ -741,7 +790,7 @@ function fullCompute(notify, resetView) {
   state.compare = runCompare();
   noteSignals();
   if (state.alerts) absorbSignals(state.symbol, state.tf, state.filtered);
-  paint(resetView);
+  paint(resetView, keep);
   renderPlan();
   renderStats();
   renderList();
@@ -756,6 +805,10 @@ async function loadActive(resetView) {
     state.hover = null;
     state.rawClosed = [];
     state.rawForming = null;
+    histBusy = false;
+    histDone = false;
+    seamOff = null;
+    showHist(false);
     state.bars = [];
     state.forming = null;
     state.quote = null;
@@ -783,12 +836,101 @@ async function loadActive(resetView) {
   }
 }
 
-function materialize(notify, resetView) {
+function materialize(notify, resetView, keep) {
   const off = symbolOffset();
   state.bars = (state.rawClosed || []).map((bar) => shiftBar(bar, off));
   state.forming = state.rawForming ? shiftBar(state.rawForming, off) : null;
   if (state.quote?.bid) quotes[state.symbol] = state.quote.bid + off;
-  fullCompute(notify, resetView);
+  fullCompute(notify, resetView, keep);
+}
+
+let histBusy = false;
+let histDone = false;
+let histAt = 0;
+let seamOff = null;
+
+function showHist(on) {
+  const el = document.getElementById("hist");
+  if (!el) return;
+  el.textContent = t("loadingOlder");
+  el.hidden = !on;
+}
+
+function medianGap(live, older) {
+  const byTime = new Map(live.map((bar) => [bar.t, bar.c]));
+  const diffs = [];
+  for (const bar of older) {
+    if (byTime.has(bar.t)) diffs.push(byTime.get(bar.t) - bar.c);
+  }
+  if (diffs.length < 3) {
+    const step = TF_MS[state.tf] || 900000;
+    for (const bar of live.slice(0, 40)) {
+      const near = older.find((item) => Math.abs(item.t - bar.t) <= step * 0.51);
+      if (near) diffs.push(bar.c - near.c);
+    }
+  }
+  if (!diffs.length) return 0;
+  diffs.sort((a, b) => a - b);
+  return diffs[diffs.length >> 1];
+}
+
+function shiftRaw(bar, delta) {
+  if (!delta) return bar;
+  return { ...bar, o: bar.o + delta, h: bar.h + delta, l: bar.l + delta, c: bar.c + delta };
+}
+
+async function loadOlderHistory() {
+  if (histBusy || histDone || !state.rawClosed?.length || !chartApi) return;
+  if (Date.now() - histAt < 350) return;
+  histAt = Date.now();
+  const token = loadToken;
+  const spec = specOf(state.symbol);
+  const first = state.rawClosed[0].t;
+  const before = chartApi.logicalRange?.();
+  histBusy = true;
+  showHist(true);
+  try {
+    let incoming = [];
+    if (spec.source === "binance") {
+      incoming = await binanceOlder(spec.code, INTERVAL_OF(state.tf), first);
+      if (incoming.length < 20) histDone = true;
+    } else {
+      const published = await publishedBars(spec.id, state.tf);
+      if (!published.length || published[0].t >= first) {
+        histDone = true;
+        return;
+      }
+      if (seamOff == null) seamOff = medianGap(state.rawClosed, published);
+      const older = published.filter((bar) => bar.t < first).map((bar) => shiftRaw(bar, seamOff));
+      incoming = older.slice(-1800);
+      if (!incoming.length) histDone = true;
+      else if (incoming[0].t <= published[0].t) histDone = true;
+    }
+    if (token !== loadToken || !incoming.length) return;
+    const have = new Set(state.rawClosed.map((bar) => bar.t));
+    const fresh = incoming.filter((bar) => bar.t < first && !have.has(bar.t));
+    if (!fresh.length) {
+      histDone = true;
+      return;
+    }
+    fresh.sort((a, b) => a.t - b.t);
+    state.rawClosed = fresh.concat(state.rawClosed);
+    const added = fresh.length;
+    const keep = before ? { from: before.from + added, to: before.to + added } : null;
+    materialize(false, false, keep);
+  } catch (err) {
+    console.error(err);
+    histDone = true;
+  } finally {
+    if (token === loadToken) {
+      histBusy = false;
+      showHist(false);
+    }
+  }
+}
+
+function INTERVAL_OF(tf) {
+  return { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "4h": "4h", "1D": "1d" }[tf] || "15m";
 }
 
 async function refreshLive() {
@@ -1490,7 +1632,23 @@ async function boot() {
   document.body.addEventListener("click", onClick);
   document.body.addEventListener("change", onChange);
   await loadActive(true);
-  setInterval(() => { const el = document.getElementById("cd"); if (el) el.textContent = countdown(); }, 1000);
+  if (new URLSearchParams(location.search).has("probe")) {
+    window.__fl = {
+      logical: () => chartApi?.logicalRange?.() || null,
+      setLogical: (range) => chartApi?.chart.timeScale().setVisibleLogicalRange(range),
+      first: () => state.rawClosed?.[0]?.t || null,
+      count: () => state.rawClosed?.length || 0,
+      done: () => histDone,
+      busy: () => histBusy,
+      seam: () => seamOff,
+      auto: () => chartApi?.chart.priceScale("right").options().autoScale,
+    };
+  }
+  setInterval(() => {
+    const el = document.getElementById("cd");
+    if (el) el.textContent = countdown();
+    placeAxis();
+  }, 1000);
   setInterval(() => { refreshLive(); }, 1500);
   setInterval(() => { scanAlarms(); }, 25000);
   navigator.serviceWorker?.addEventListener("message", (event) => {
