@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0b09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FL Engine">
+<title>FL Engine</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">FL <b>Engine</b></div>
+  <div class="seg" id="engineSeg">
+    <button type="button" data-act="engine-view" data-view="chart" class="on" data-i18n="analysis">Analiza</button>
+    <button type="button" data-act="engine-view" data-view="signals" data-i18n="signals">Sinjalet</button>
+  </div>
+  <button type="button" id="langBtn" data-act="lang-toggle">EN</button>
+</header>
+<div id="views">
+  <section id="view-engine" class="view chart">
+    <div id="quote"></div>
+    <div id="err" class="err" hidden></div>
+    <div id="watch" class="scroller"></div>
+    <div id="tfs" class="scroller"></div>
+    <div id="chartWrap">
+      <div id="chart"></div>
+      <canvas id="overlay"></canvas>
+      <div id="drawbar"></div>
+      <div id="hint" hidden></div>
+    </div>
+    <div id="chips" class="scroller"></div>
+    <div id="plan"></div>
+    <div id="signalPane">
+      <div id="filters"></div>
+      <div id="stats"></div>
+      <div id="sigList"></div>
+    </div>
+  </section>
+  <section id="view-market" class="view" hidden></section>
+  <section id="view-academy" class="view" hidden></section>
+  <section id="view-account" class="view" hidden></section>
+</div>
+<nav id="tabbar">
+  <button type="button" data-act="tab" data-tab="engine" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+    <span data-i18n="engine">Motori</span>
+  </button>
+  <button type="button" data-act="tab" data-tab="market">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+    <span data-i18n="market">Tregu</span>
+  </button>
+  <button type="button" data-act="tab" data-tab="academy">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9 12 5l9 4-9 4-9-4z"/><path d="M7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg>
+    <span data-i18n="academy">Akademia</span>
+  </button>
+  <button type="button" data-act="tab" data-tab="account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3"/><path d="M5 19c1.4-3 3.8-4.5 7-4.5S17.6 16 19 19"/></svg>
+    <span data-i18n="account">Llogaria</span>
+  </button>
+</nav>
+<div id="toast" hidden></div>
+<script src="./vendor/lightweight-charts.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

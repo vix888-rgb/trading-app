@@ -1,0 +1,607 @@
+// Candles, lines, and markers live in lightweight-charts.
+// Zones, the trail cloud, labels, and drawings are painted on a canvas above the pane.
+
+import { TRAIL_MULT } from "./compute.js";
+
+const FIB_DRAW = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
+const seen = new Set();
+
+function warn(err) {
+  const message = String(err && err.stack || err);
+  if (seen.has(message)) return;
+  seen.add(message);
+  console.error(message);
+}
+
+export function mountChart(el, overlay, hooks) {
+  const LW = window.LightweightCharts;
+  const chart = LW.createChart(el, {
+    layout: {
+      background: { type: "solid", color: "#0c0b09" },
+      textColor: "#a89f8c",
+      fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+    },
+    grid: { vertLines: { color: "#221f1a" }, horzLines: { color: "#221f1a" } },
+    crosshair: { mode: LW.CrosshairMode.Normal },
+    rightPriceScale: { borderColor: "#322e24", scaleMargins: { top: 0.1, bottom: 0.12 } },
+    timeScale: { borderColor: "#322e24", timeVisible: true, secondsVisible: false, rightOffset: 5, barSpacing: 7 },
+    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+    handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+    kineticScroll: { touch: true, mouse: false },
+    localization: { timeFormatter: (time) => hooks.formatTime(Number(time)) },
+  });
+  const candles = chart.addCandlestickSeries({
+    upColor: "#1fa971", downColor: "#e24b4b",
+    borderUpColor: "#1fa971", borderDownColor: "#e24b4b",
+    wickUpColor: "#1fa971", wickDownColor: "#e24b4b",
+    priceLineColor: "#e0b44c",
+  });
+  const ema50 = chart.addLineSeries({ color: "#e0b44c", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+  const ema200 = chart.addLineSeries({ color: "#7aa2ff", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+  const vwapLine = chart.addLineSeries({ color: "#c084fc", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+
+  const ctx = overlay.getContext("2d");
+  let model = null;
+  let theme = {};
+  let tool = "cursor";
+  let draft = null;
+  let priceLines = [];
+  let raf = 0;
+  let lastCandleTime = 0;
+
+  function resize() {
+    const w = el.clientWidth;
+    const h = el.clientHeight;
+    if (w < 2 || h < 2) return;
+    chart.resize(w, h);
+    const dpr = window.devicePixelRatio || 1;
+    overlay.width = Math.round(w * dpr);
+    overlay.height = Math.round(h * dpr);
+    overlay.style.width = `${w}px`;
+    overlay.style.height = `${h}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawOverlay();
+  }
+
+  function schedule() {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; drawOverlay(); });
+  }
+
+  chart.timeScale().subscribeVisibleLogicalRangeChange(schedule);
+  chart.subscribeClick((param) => {
+    if (tool === "cursor" || !param.point || param.time == null) return;
+    const price = candles.coordinateToPrice(param.point.y);
+    if (price == null) return;
+    const point = { time: Number(param.time), price };
+    if (tool === "hline") {
+      draft = null;
+      hooks.onDrawing({ type: "hline", a: point, b: null });
+      return;
+    }
+    if (!draft) {
+      draft = point;
+      hooks.onDraft(true);
+      return;
+    }
+    hooks.onDrawing({ type: tool, a: draft, b: point });
+    draft = null;
+    hooks.onDraft(false);
+  });
+  chart.subscribeCrosshairMove((param) => {
+    if (!param.time || !param.seriesData) { hooks.onCross(null); return; }
+    const row = param.seriesData.get(candles);
+    if (!row) { hooks.onCross(null); return; }
+    hooks.onCross({ time: Number(param.time) * 1000, o: row.open, h: row.high, l: row.low, c: row.close });
+  });
+
+  new ResizeObserver(resize).observe(el);
+
+  function setTool(next) {
+    tool = next;
+    if (next === "cursor") draft = null;
+    const drawing = next !== "cursor";
+    chart.applyOptions({
+      handleScroll: { mouseWheel: true, pressedMouseMove: !drawing, horzTouchDrag: !drawing, vertTouchDrag: false },
+      handleScale: { mouseWheel: true, pinch: !drawing, axisPressedMouseMove: !drawing },
+    });
+  }
+
+  function setTheme(next) {
+    theme = next;
+    chart.applyOptions({
+      layout: { background: { type: "solid", color: next.bg }, textColor: next.muted },
+      grid: { vertLines: { color: next.grid }, horzLines: { color: next.grid } },
+      rightPriceScale: { borderColor: next.line },
+      timeScale: { borderColor: next.line },
+    });
+    candles.applyOptions({ priceLineColor: next.gold });
+    ema50.applyOptions({ color: next.gold });
+    drawOverlay();
+  }
+
+  function setLog(on) {
+    chart.priceScale("right").applyOptions({
+      mode: on ? LW.PriceScaleMode.Logarithmic : LW.PriceScaleMode.Normal,
+    });
+  }
+
+  function candleRows(bars, forming) {
+    const rows = bars.map((b) => ({ time: Math.floor(b.t / 1000), open: b.o, high: b.h, low: b.l, close: b.c }));
+    if (forming && rows.length && Math.floor(forming.t / 1000) > rows[rows.length - 1].time) {
+      rows.push({ time: Math.floor(forming.t / 1000), open: forming.o, high: forming.h, low: forming.l, close: forming.c });
+    }
+    return rows;
+  }
+
+  function lineRows(bars, values) {
+    const rows = [];
+    const n = Math.min(bars.length, values.length);
+    for (let i = 0; i < n; i++) {
+      if (values[i] == null || !Number.isFinite(values[i])) continue;
+      rows.push({ time: Math.floor(bars[i].t / 1000), value: values[i] });
+    }
+    return rows;
+  }
+
+  function setModel(next, opt = {}) {
+    model = next;
+    const rows = candleRows(next.bars, next.forming);
+    if (!rows.length) return;
+    candles.setData(rows);
+    lastCandleTime = rows[rows.length - 1].time;
+    const spec = next.spec;
+    candles.applyOptions({
+      priceFormat: { type: "price", precision: spec.decimals, minMove: 10 ** -spec.decimals },
+    });
+    ema50.setData(next.overlays.ema ? lineRows(next.bars, next.prep.ema50) : []);
+    ema200.setData(next.overlays.ema ? lineRows(next.bars, next.prep.ema200) : []);
+    vwapLine.setData(next.overlays.vwap ? lineRows(next.bars, next.prep.vwap) : []);
+    paintMarkers(rows);
+    paintLevels();
+    if (opt.resetView) {
+      const n = rows.length;
+      chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 5 });
+    }
+    drawOverlay();
+  }
+
+  function paintMarkers(rows) {
+    if (!model.overlays.signals) {
+      candles.setMarkers([]);
+      return;
+    }
+    const have = new Set(rows.map((r) => r.time));
+    const markers = [];
+    for (const sig of model.signals) {
+      const time = Math.floor(sig.time / 1000);
+      if (!have.has(time)) continue;
+      markers.push({
+        time,
+        position: sig.dir === 1 ? "belowBar" : "aboveBar",
+        color: sig.dir === 1 ? "#1fa971" : "#e24b4b",
+        shape: sig.dir === 1 ? "arrowUp" : "arrowDown",
+        text: sig.kind,
+      });
+    }
+    for (const trade of model.trades || []) {
+      if (trade.skipped || !trade.exitTime || trade.outcome === "open") continue;
+      const time = Math.floor(trade.exitTime / 1000);
+      if (!have.has(time)) continue;
+      const win = trade.outcome === "win";
+      markers.push({
+        time,
+        position: trade.signal.dir === 1 ? "aboveBar" : "belowBar",
+        color: win ? "#e0b44c" : "#9a9384",
+        shape: "circle",
+        text: win ? "TP" : trade.outcome === "loss" ? "SL" : "EX",
+      });
+    }
+    markers.sort((a, b) => a.time - b.time || a.text.localeCompare(b.text));
+    candles.setMarkers(markers);
+  }
+
+  function paintLevels() {
+    for (const line of priceLines) candles.removePriceLine(line);
+    priceLines = [];
+    if (!model.overlays.levels && !model.overlays.h4) return;
+    const lv = model.prep.levels;
+    const add = (price, title, color) => {
+      if (price == null || !Number.isFinite(price)) return;
+      priceLines.push(candles.createPriceLine({
+        price, title, color,
+        lineWidth: 1,
+        lineStyle: LW.LineStyle.Dashed,
+        axisLabelVisible: true,
+      }));
+    };
+    if (model.overlays.levels) {
+      add(lv.pdh, "PDH", "#6ea2ff");
+      add(lv.pdl, "PDL", "#6ea2ff");
+      add(lv.mondayHigh, "MonH", "#6ea2ff");
+      add(lv.mondayLow, "MonL", "#6ea2ff");
+      add(lv.pwh, "PWH", "#8eb4ff");
+      add(lv.pwl, "PWL", "#8eb4ff");
+      add(lv.pmh, "PMH", "#b9c8e6");
+      add(lv.pml, "PML", "#b9c8e6");
+    }
+    if (model.overlays.h4) {
+      add(lv.h4h, "4H H", "#e0b44c");
+      add(lv.h4l, "4H L", "#e0b44c");
+    }
+  }
+
+  function updateForming(bar) {
+    if (!model || !bar) return;
+    const time = Math.floor(bar.t / 1000);
+    if (time < lastCandleTime) return;
+    model.forming = bar;
+    candles.update({ time, open: bar.o, high: bar.h, low: bar.l, close: bar.c });
+    lastCandleTime = time;
+    schedule();
+  }
+
+  function pane() {
+    let pw = 56;
+    let th = 28;
+    try { pw = chart.priceScale("right").width(); } catch (err) { warn(err); }
+    try { th = chart.timeScale().height(); } catch (err) { warn(err); }
+    return { w: el.clientWidth - pw, h: el.clientHeight - th };
+  }
+
+  function xOf(sec) {
+    return chart.timeScale().timeToCoordinate(sec);
+  }
+  function yOf(price) {
+    return candles.priceToCoordinate(price);
+  }
+
+  function drawOverlay() {
+    if (!model) return;
+    const w = el.clientWidth;
+    const h = el.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    const box = pane();
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, Math.max(0, box.w), Math.max(0, box.h));
+    ctx.clip();
+    try {
+      if (model.overlays.sessions) drawSessions(box);
+      if (model.overlays.zones) drawRange(box);
+      if (model.overlays.ob) drawZones(model.prep.obs, "ob");
+      if (model.overlays.fvg) drawZones(model.prep.gaps, "fvg");
+      if (model.overlays.trail) drawTrail(box);
+      if (model.overlays.structure) drawEvents();
+      if (model.overlays.sweeps) drawSweeps();
+      if (model.overlays.fib) drawSignalFibs(box);
+      drawUser(box);
+      if (draft) drawDraft(box);
+    } catch (err) {
+      warn(err);
+    }
+    ctx.restore();
+  }
+
+  function visibleRange() {
+    const range = chart.timeScale().getVisibleRange();
+    if (!range) return null;
+    return { from: Number(range.from), to: Number(range.to) };
+  }
+
+  function drawSessions() {
+    const vis = visibleRange();
+    if (!vis) return;
+    const colors = { asia: "rgba(140,160,190,0.10)", london: "rgba(224,180,76,0.10)", ny: "rgba(80,140,255,0.10)" };
+    const strokes = { asia: "rgba(140,160,190,0.45)", london: "rgba(224,180,76,0.55)", ny: "rgba(110,162,255,0.5)" };
+    for (const box of model.prep.boxes) {
+      const x1 = xOf(Math.floor(box.start / 1000));
+      const x2 = xOf(Math.floor(box.end / 1000));
+      const y1 = yOf(box.high);
+      const y2 = yOf(box.low);
+      if (x1 == null || x2 == null || y1 == null || y2 == null) continue;
+      if (x2 < 0 && x1 < 0) continue;
+      ctx.fillStyle = colors[box.name];
+      ctx.strokeStyle = strokes[box.name];
+      ctx.lineWidth = 1;
+      const left = Math.min(x1, x2);
+      const width = Math.max(2, Math.abs(x2 - x1));
+      ctx.fillRect(left, Math.min(y1, y2), width, Math.abs(y2 - y1));
+      ctx.strokeRect(left, Math.min(y1, y2), width, Math.abs(y2 - y1));
+    }
+  }
+
+  function drawRange(box) {
+    const range = model.prep.range;
+    if (!range) return;
+    const yH = yOf(range.high);
+    const yE = yOf(range.eq);
+    const yL = yOf(range.low);
+    if (yH == null || yE == null || yL == null) return;
+    ctx.fillStyle = "rgba(226,75,75,0.07)";
+    ctx.fillRect(0, Math.min(yH, yE), box.w, Math.abs(yE - yH));
+    ctx.fillStyle = "rgba(31,169,113,0.07)";
+    ctx.fillRect(0, Math.min(yE, yL), box.w, Math.abs(yL - yE));
+    ctx.strokeStyle = "rgba(224,180,76,0.7)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(0, yE);
+    ctx.lineTo(box.w, yE);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = theme.gold || "#e0b44c";
+    ctx.font = "11px -apple-system, sans-serif";
+    ctx.fillText("EQ", 6, yE - 4);
+  }
+
+  function drawZones(items, kind) {
+    const vis = visibleRange();
+    if (!vis) return;
+    const bars = model.prep.bars;
+    let shown = 0;
+    for (let n = items.length - 1; n >= 0 && shown < 8; n--) {
+      const zone = items[n];
+      const endIndex = zone.mitigated ?? zone.filled;
+      if (endIndex != null && endIndex < bars.length - 1 && Math.floor(bars[endIndex].t / 1000) < vis.from) continue;
+      const x1 = xOf(Math.floor(bars[zone.i].t / 1000));
+      const endTime = endIndex != null && bars[endIndex] ? Math.floor(bars[endIndex].t / 1000) : vis.to;
+      const x2 = xOf(endTime);
+      const y1 = yOf(zone.top);
+      const y2 = yOf(zone.bottom);
+      if (x1 == null || y1 == null || y2 == null) continue;
+      const bull = zone.dir === 1;
+      ctx.fillStyle = kind === "ob"
+        ? (bull ? "rgba(31,169,113,0.16)" : "rgba(226,75,75,0.16)")
+        : (bull ? "rgba(110,162,255,0.16)" : "rgba(176,120,255,0.16)");
+      const right = x2 == null ? el.clientWidth : x2;
+      ctx.fillRect(x1, Math.min(y1, y2), Math.max(4, right - x1), Math.abs(y2 - y1));
+      shown++;
+    }
+  }
+
+  function trailPoint(i, bar) {
+    const prep = model.prep;
+    const base = prep.trail.trail[i];
+    const dir = prep.trail.dir[i];
+    const a = prep.atrTrail[i];
+    if (base == null || !dir || a == null) return null;
+    return { dir, trail: base, band: a * 0.85 };
+  }
+
+  function liveTrail() {
+    const prep = model.prep;
+    const forming = model.forming;
+    const i = prep.bars.length - 1;
+    if (!forming || i < 0) return null;
+    const a = prep.atrTrail[i];
+    const prev = prep.trail.trail[i];
+    let dir = prep.trail.dir[i];
+    if (a == null || prev == null || !dir) return null;
+    const c = forming.c;
+    const nup = c - TRAIL_MULT * a;
+    const ndn = c + TRAIL_MULT * a;
+    let trail;
+    if (dir === 1) {
+      trail = Math.max(nup, prev);
+      if (c < trail) { dir = -1; trail = ndn; }
+    } else {
+      trail = Math.min(ndn, prev);
+      if (c > trail) { dir = 1; trail = nup; }
+    }
+    return { time: Math.floor(forming.t / 1000), dir, trail, band: a * 0.85 };
+  }
+
+  function drawTrail(box) {
+    const prep = model.prep;
+    const vis = visibleRange();
+    if (!vis) return;
+    const pts = [];
+    for (let i = 0; i < prep.bars.length; i++) {
+      const sec = Math.floor(prep.bars[i].t / 1000);
+      if (sec < vis.from - 3600) continue;
+      if (sec > vis.to + 3600) break;
+      const p = trailPoint(i);
+      if (!p) continue;
+      pts.push({ time: sec, ...p });
+    }
+    const live = liveTrail();
+    if (live) pts.push(live);
+    if (pts.length < 2) return;
+    ctx.lineWidth = 1.4;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1];
+      const b = pts[i];
+      const x1 = xOf(a.time);
+      const x2 = xOf(b.time);
+      const yT1 = yOf(a.trail);
+      const yT2 = yOf(b.trail);
+      const yB1 = yOf(a.dir === 1 ? a.trail - a.band : a.trail + a.band);
+      const yB2 = yOf(b.dir === 1 ? b.trail - b.band : b.trail + b.band);
+      if ([x1, x2, yT1, yT2, yB1, yB2].some((v) => v == null)) continue;
+      const bull = b.dir === 1;
+      ctx.fillStyle = bull ? "rgba(70,140,230,0.38)" : "rgba(190,55,55,0.40)";
+      ctx.beginPath();
+      ctx.moveTo(x1, yT1);
+      ctx.lineTo(x2, yT2);
+      ctx.lineTo(x2, yB2);
+      ctx.lineTo(x1, yB1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = bull ? "rgba(120,170,255,0.9)" : "rgba(226,90,90,0.9)";
+      ctx.beginPath();
+      ctx.moveTo(x1, yT1);
+      ctx.lineTo(x2, yT2);
+      ctx.stroke();
+    }
+  }
+
+  function drawEvents() {
+    const vis = visibleRange();
+    if (!vis) return;
+    const bars = model.prep.bars;
+    ctx.font = "11px -apple-system, sans-serif";
+    let shown = 0;
+    for (let n = model.prep.events.length - 1; n >= 0 && shown < 16; n--) {
+      const ev = model.prep.events[n];
+      const sec = Math.floor(bars[ev.i].t / 1000);
+      if (sec < vis.from || sec > vis.to) continue;
+      const x = xOf(sec);
+      const y = yOf(ev.swing);
+      if (x == null || y == null) continue;
+      ctx.fillStyle = ev.dir === 1 ? "#1fa971" : "#e24b4b";
+      ctx.fillText(ev.kind, x + 4, ev.dir === 1 ? y - 6 : y + 12);
+      shown++;
+    }
+  }
+
+  function drawSweeps() {
+    const vis = visibleRange();
+    if (!vis) return;
+    const bars = model.prep.bars;
+    ctx.font = "12px -apple-system, sans-serif";
+    let shown = 0;
+    for (let n = model.prep.sweeps.length - 1; n >= 0 && shown < 24; n--) {
+      const sw = model.prep.sweeps[n];
+      const sec = Math.floor(bars[sw.i].t / 1000);
+      if (sec < vis.from || sec > vis.to) continue;
+      const x = xOf(sec);
+      const y = yOf(sw.dir === 1 ? bars[sw.i].l : bars[sw.i].h);
+      if (x == null || y == null) continue;
+      ctx.fillStyle = "#e0b44c";
+      ctx.fillText("×", x - 4, sw.dir === 1 ? y + 12 : y - 4);
+      shown++;
+    }
+  }
+
+  function drawSignalFibs(box) {
+    const vis = visibleRange();
+    if (!vis) return;
+    const list = model.signals.filter((s) => !s.waiting && s.tps && s.tps.length);
+    const selected = list.find((s) => s.id === model.selectedId) || list[list.length - 1];
+    const visible = list.filter((s) => {
+      const sec = Math.floor(s.time / 1000);
+      return sec >= vis.from && sec <= vis.to;
+    }).slice(-8);
+    for (const sig of visible) drawFib(sig, sig === selected, box);
+    if (selected && !visible.includes(selected)) drawFib(selected, true, box);
+  }
+
+  function drawFib(sig, strong, box) {
+    const x1 = xOf(Math.floor(sig.time / 1000));
+    if (x1 == null) return;
+    const x2 = box.w;
+    ctx.font = "10px -apple-system, sans-serif";
+    ctx.lineWidth = strong ? 1.4 : 1;
+    const lines = [
+      { price: sig.entry, color: strong ? "#e0b44c" : "rgba(224,180,76,0.35)", label: "E" },
+      { price: sig.sl, color: strong ? "#e24b4b" : "rgba(226,75,75,0.35)", label: "SL" },
+      ...sig.tps.map((tp, i) => ({
+        price: tp.price,
+        color: strong ? "rgba(31,169,113,0.95)" : "rgba(31,169,113,0.28)",
+        label: `TP${i + 1}`,
+      })),
+    ];
+    for (const line of lines) {
+      const y = yOf(line.price);
+      if (y == null) continue;
+      ctx.strokeStyle = line.color;
+      ctx.setLineDash(strong ? [] : [3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(Math.max(0, x1), y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (strong) {
+        ctx.fillStyle = line.color;
+        ctx.fillText(line.label, Math.max(0, x1) + 4, y - 3);
+      }
+    }
+  }
+
+  function drawUser(box) {
+    for (const d of model.drawings || []) strokeDrawing(d, box, false);
+  }
+
+  function drawDraft(box) {
+    if (!draft) return;
+    const y = yOf(draft.price);
+    const x = xOf(draft.time);
+    if (x == null || y == null) return;
+    ctx.fillStyle = "#e0b44c";
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function strokeDrawing(d, box, ghost) {
+    ctx.strokeStyle = ghost ? "rgba(224,180,76,0.5)" : "#e0b44c";
+    ctx.fillStyle = "rgba(224,180,76,0.12)";
+    ctx.lineWidth = 1.3;
+    if (d.type === "hline") {
+      const y = yOf(d.a.price);
+      if (y == null) return;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(box.w, y);
+      ctx.stroke();
+      return;
+    }
+    if (!d.b) return;
+    const x1 = xOf(d.a.time);
+    const x2 = xOf(d.b.time);
+    const y1 = yOf(d.a.price);
+    const y2 = yOf(d.b.price);
+    if ([x1, x2, y1, y2].some((v) => v == null)) return;
+    if (d.type === "trend") {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    } else if (d.type === "rect") {
+      ctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+      ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+    } else if (d.type === "fib") {
+      ctx.font = "10px -apple-system, sans-serif";
+      for (const level of FIB_DRAW) {
+        const price = d.b.price + (d.a.price - d.b.price) * level;
+        const y = yOf(price);
+        if (y == null) continue;
+        ctx.beginPath();
+        ctx.moveTo(Math.min(x1, x2), y);
+        ctx.lineTo(Math.max(x1, x2), y);
+        ctx.stroke();
+        ctx.fillStyle = "#e0b44c";
+        ctx.fillText(String(level), Math.max(x1, x2) + 4, y - 2);
+      }
+    }
+  }
+
+  function screenshot(title, footer) {
+    const shot = chart.takeScreenshot();
+    const out = document.createElement("canvas");
+    out.width = shot.width;
+    out.height = shot.height + 36;
+    const g = out.getContext("2d");
+    g.fillStyle = theme.bg || "#0c0b09";
+    g.fillRect(0, 0, out.width, out.height);
+    g.drawImage(shot, 0, 0);
+    const dw = shot.width;
+    const dh = shot.height * (el.clientHeight ? (el.clientWidth / el.clientWidth) : 1);
+    g.drawImage(overlay, 0, 0, overlay.width, overlay.height, 0, 0, dw, shot.height);
+    g.fillStyle = "#e0b44c";
+    g.font = "15px -apple-system, sans-serif";
+    const line = `${title}  ·  ${footer}`;
+    g.fillText(line, 12, shot.height + 24);
+    return out;
+  }
+
+  function scrollTo(sec, step) {
+    const width = step > 0 ? step : 900;
+    try {
+      chart.timeScale().setVisibleRange({ from: sec - width * 50, to: sec + width * 18 });
+    } catch (err) { warn(err); }
+  }
+
+  resize();
+  return { setModel, setTheme, setTool, setLog, updateForming, resize, screenshot, scrollTo, chart, candles };
+}

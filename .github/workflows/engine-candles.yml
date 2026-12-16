@@ -1,0 +1,46 @@
+name: Publish engine candles
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+# Pushes with GITHUB_TOKEN do not trigger pages.yml, so this job dispatches it.
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: engine-candles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Publish candle JSON
+        run: python3 pipeline/publish_engine_candles.py
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add engine/data
+          if git diff --cached --quiet; then
+            echo "no candle changes"
+            exit 0
+          fi
+          git commit -m "Update engine candle data"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Deploy Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
