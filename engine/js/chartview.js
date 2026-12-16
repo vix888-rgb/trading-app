@@ -13,6 +13,131 @@ function warn(err) {
   console.error(message);
 }
 
+const NEON = {
+  buy: "#39FF14",
+  buyGlow: "#00F0FF",
+  sell: "#FF2BD6",
+  sellGlow: "#FF1744",
+};
+
+function traceArrow(ctx, x, y, dir, h, w) {
+  const head = h * 0.58;
+  const shaft = w * 0.36;
+  ctx.beginPath();
+  if (dir === 1) {
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - w, y + head);
+    ctx.lineTo(x - shaft, y + head);
+    ctx.lineTo(x - shaft, y + h);
+    ctx.lineTo(x + shaft, y + h);
+    ctx.lineTo(x + shaft, y + head);
+    ctx.lineTo(x + w, y + head);
+  } else {
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - w, y - head);
+    ctx.lineTo(x - shaft, y - head);
+    ctx.lineTo(x - shaft, y - h);
+    ctx.lineTo(x + shaft, y - h);
+    ctx.lineTo(x + shaft, y - head);
+    ctx.lineTo(x + w, y - head);
+  }
+  ctx.closePath();
+}
+
+function paintNeonArrow(ctx, x, y, dir, hot, hr, vr) {
+  const h = (hot ? 46 : 36) * vr;
+  const w = (hot ? 18 : 14) * hr;
+  const buy = dir === 1;
+  const fill = buy ? NEON.buy : NEON.sell;
+  const glow = buy ? NEON.buyGlow : NEON.sellGlow;
+  ctx.save();
+  ctx.shadowColor = glow;
+  ctx.shadowBlur = 16 * hr;
+  ctx.fillStyle = glow;
+  traceArrow(ctx, x, y, dir, h * 1.08, w * 1.12);
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.shadowColor = fill;
+  ctx.shadowBlur = 10 * hr;
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = Math.max(1.5, 1.6 * hr);
+  traceArrow(ctx, x, y, dir, h, w);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+class NeonPane {
+  constructor(host) {
+    this.host = host;
+    this._renderer = { draw: (target) => this.draw(target) };
+  }
+  zOrder() { return "top"; }
+  renderer() { return this._renderer; }
+  draw(target) {
+    const host = this.host;
+    const model = host.model;
+    const chart = host.chart;
+    const series = host.series;
+    if (!model || !chart || !series || !model.overlays?.signals) return;
+    const bars = model.bars || [];
+    const byTime = new Map(bars.map((bar) => [Math.floor(bar.t / 1000), bar]));
+    let vis = null;
+    try { vis = chart.timeScale().getVisibleRange(); } catch (err) { warn(err); }
+    const signals = (model.signals || []).filter((sig) => !sig.waiting).filter((sig) => {
+      if (!vis) return true;
+      const sec = Math.floor(sig.time / 1000);
+      return sec >= Number(vis.from) - 60 && sec <= Number(vis.to) + 60;
+    }).slice(-60);
+    if (!signals.length) return;
+    target.useBitmapCoordinateSpace((scope) => {
+      const ctx = scope.context;
+      const hr = scope.horizontalPixelRatio || 1;
+      const vr = scope.verticalPixelRatio || 1;
+      const gap = 8 * vr;
+      for (const sig of signals) {
+        const sec = Math.floor(sig.time / 1000);
+        const bar = byTime.get(sec);
+        if (!bar) continue;
+        const xCss = chart.timeScale().timeToCoordinate(sec);
+        const yCss = series.priceToCoordinate(sig.dir === 1 ? bar.l : bar.h);
+        if (xCss == null || yCss == null) continue;
+        const y = sig.dir === 1 ? yCss * vr + gap : yCss * vr - gap;
+        paintNeonArrow(ctx, xCss * hr, y, sig.dir, sig.id === model.selectedId, hr, vr);
+      }
+    });
+  }
+}
+
+class NeonArrows {
+  constructor() {
+    this.model = null;
+    this.chart = null;
+    this.series = null;
+    this.requestUpdate = null;
+    this.view = new NeonPane(this);
+  }
+  attached(param) {
+    this.chart = param.chart;
+    this.series = param.series;
+    this.requestUpdate = param.requestUpdate;
+  }
+  detached() {
+    this.chart = null;
+    this.series = null;
+    this.requestUpdate = null;
+  }
+  updateAllViews() {}
+  paneViews() { return [this.view]; }
+  sync(model) {
+    this.model = model;
+    this.requestUpdate?.();
+  }
+}
+
 export function mountChart(el, overlay, hooks) {
   const LW = window.LightweightCharts;
   const chart = LW.createChart(el, {
@@ -23,7 +148,7 @@ export function mountChart(el, overlay, hooks) {
     },
     grid: { vertLines: { color: "#221f1a" }, horzLines: { color: "#221f1a" } },
     crosshair: { mode: LW.CrosshairMode.Normal },
-    rightPriceScale: { borderColor: "#322e24", scaleMargins: { top: 0.1, bottom: 0.12 } },
+    rightPriceScale: { borderColor: "#322e24", scaleMargins: { top: 0.18, bottom: 0.16 } },
     timeScale: { borderColor: "#322e24", timeVisible: true, secondsVisible: false, rightOffset: 5, barSpacing: 7 },
     handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
     handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
@@ -39,6 +164,8 @@ export function mountChart(el, overlay, hooks) {
   const ema50 = chart.addLineSeries({ color: "#e0b44c", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
   const ema200 = chart.addLineSeries({ color: "#7aa2ff", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
   const vwapLine = chart.addLineSeries({ color: "#c084fc", lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+  const neon = new NeonArrows();
+  candles.attachPrimitive(neon);
 
   const ctx = overlay.getContext("2d");
   let model = null;
@@ -175,39 +302,14 @@ export function mountChart(el, overlay, hooks) {
     ema50.setData(next.overlays.ema ? lineRows(next.bars, next.prep.ema50) : []);
     ema200.setData(next.overlays.ema ? lineRows(next.bars, next.prep.ema200) : []);
     vwapLine.setData(next.overlays.vwap ? lineRows(next.bars, next.prep.vwap) : []);
-    paintMarkers(rows);
+    candles.setMarkers([]);
+    neon.sync(next);
     paintLevels();
     if (opt.resetView) {
       const n = rows.length;
       chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 5 });
     }
     drawOverlay();
-  }
-
-  function paintMarkers(rows) {
-    if (!model.overlays.signals) {
-      candles.setMarkers([]);
-      return;
-    }
-    const have = new Set(rows.map((r) => r.time));
-    const recent = model.signals.filter((sig) => !sig.waiting).slice(-capN());
-    const ids = new Set(recent.map((sig) => sig.id));
-    const markers = [];
-    for (const trade of model.trades || []) {
-      if (trade.skipped || !trade.exitTime || trade.outcome === "open" || !ids.has(trade.signal.id)) continue;
-      const time = Math.floor(trade.exitTime / 1000);
-      if (!have.has(time)) continue;
-      const win = trade.outcome === "win";
-      markers.push({
-        time,
-        position: trade.signal.dir === 1 ? "aboveBar" : "belowBar",
-        color: win ? "rgba(224,180,76,0.45)" : "rgba(154,147,132,0.35)",
-        shape: "circle",
-        size: 0.28,
-      });
-    }
-    markers.sort((a, b) => a.time - b.time || (a.shape || "").localeCompare(b.shape || ""));
-    candles.setMarkers(markers);
   }
 
   function paintLevels() {
@@ -244,6 +346,7 @@ export function mountChart(el, overlay, hooks) {
     model.forming = bar;
     candles.update({ time, open: bar.o, high: bar.h, low: bar.l, close: bar.c });
     lastCandleTime = time;
+    neon.sync(model);
     schedule();
   }
 
@@ -282,7 +385,6 @@ export function mountChart(el, overlay, hooks) {
       if (model.overlays.structure) drawEvents();
       if (model.overlays.sweeps) drawSweeps();
       if (model.overlays.fib) drawSignalFibs(box);
-      if (model.overlays.signals) drawNeonArrows();
       drawUser(box);
       if (draft) drawDraft(box);
     } catch (err) {
@@ -477,53 +579,6 @@ export function mountChart(el, overlay, hooks) {
       mark(x, sw.dir === 1 ? y + 10 : y - 2, "×", "#e0b44c");
       shown++;
     }
-  }
-
-  function drawNeonArrows() {
-    const bars = model.bars || [];
-    const byTime = new Map(bars.map((bar) => [Math.floor(bar.t / 1000), bar]));
-    const vis = visibleRange();
-    const recent = model.signals.filter((sig) => !sig.waiting).filter((sig) => {
-      if (!vis) return true;
-      const sec = Math.floor(sig.time / 1000);
-      return sec >= vis.from - 120 && sec <= vis.to + 120;
-    }).slice(-8);
-    for (const sig of recent) {
-      const sec = Math.floor(sig.time / 1000);
-      const bar = byTime.get(sec);
-      if (!bar) continue;
-      const x = xOf(sec);
-      const yPrice = yOf(sig.dir === 1 ? bar.l : bar.h);
-      if (x == null || yPrice == null) continue;
-      const gap = 8;
-      drawNeonArrow(x, sig.dir === 1 ? yPrice + gap : yPrice - gap, sig.dir, sig.id === model.selectedId);
-    }
-  }
-
-  function drawNeonArrow(x, y, dir, hot) {
-    const h = hot ? 20 : 16;
-    const w = hot ? 11 : 9;
-    const buy = dir === 1;
-    ctx.save();
-    ctx.shadowColor = buy ? "#39ffd4" : "#ff3d9a";
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = buy ? "#7CFFB2" : "#FF4DDE";
-    ctx.strokeStyle = buy ? "#E8FFF4" : "#FFE6F7";
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    if (buy) {
-      ctx.moveTo(x, y);
-      ctx.lineTo(x - w, y + h);
-      ctx.lineTo(x + w, y + h);
-    } else {
-      ctx.moveTo(x, y);
-      ctx.lineTo(x - w, y - h);
-      ctx.lineTo(x + w, y - h);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
   }
 
   function drawSignalFibs(box) {

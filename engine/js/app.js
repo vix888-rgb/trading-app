@@ -7,6 +7,7 @@ import { loadIndex, cachedIndex, loadBundle, loadSeries, loadTail, ticker, biquo
 import { t, setLang, getLang } from "./i18n.js";
 import { LESSONS } from "./lessons.js";
 import { mountChart } from "./chartview.js";
+import { BUILD } from "./version.js";
 
 const KEY = "fl-engine-v1";
 const OVERLAYS = ["trail", "structure", "ob", "fvg", "zones", "levels", "signals", "sweeps", "sessions", "h4", "ema", "vwap", "fib"];
@@ -285,7 +286,7 @@ function renderQuote() {
       <button type="button" class="iconbtn" data-act="cal" aria-label="${esc(t("calibrate"))}">±</button>
       <span class="fine">${esc(t("disclaimer"))}</span>
     </div>
-    <div class="q-sub"><span id="cd">${countdown()}</span> · ${esc(belgrade(stamp))}${esc(offBit)} ${ohlcBit}</div>
+    <div class="q-sub"><span id="cd">${countdown()}</span> · ${esc(belgrade(stamp))}${esc(offBit)} · ${esc(BUILD)} ${ohlcBit}</div>
     ${note}`;
   syncChrome();
 }
@@ -1113,6 +1114,7 @@ function rootAccount(standalone, list, addable) {
       <p class="muted">${state.generatedAt ? esc(belgrade(state.generatedAt)) : ""}</p>
     </div>
     <p class="fine">${esc(t("disclaimerLong"))}</p>
+    <p class="muted build-ver" id="buildTag">${esc(t("build"))} ${esc(BUILD)}</p>
   </div>`;
 }
 
@@ -1520,7 +1522,23 @@ async function boot() {
       }
     } catch { /* keep the snapshot */ }
   }, 60000);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register(`./sw.js?v=${BUILD}`, { updateViaCache: "none" }).then((reg) => {
+      if (reg.waiting) reg.waiting.postMessage({ type: "skip-waiting" });
+      reg.update().catch(() => {});
+    }).catch(() => {});
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") return;
+      navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => {});
+    });
+  }
 }
 
 boot();

@@ -208,6 +208,7 @@ const STR = {
     alertTitle: "Sinjal i ri",
     kindLag: "Struktura u mbyll {n} qiri më parë; shigjeta u vu kur u rreshtua trail-i.",
     dataTime: "të dhënat",
+    build: "Versioni",
   },
   en: {
     appName: "FL Engine",
@@ -416,6 +417,7 @@ const STR = {
     alertTitle: "New signal",
     kindLag: "Structure closed {n} candles earlier; the arrow was placed when the trail aligned.",
     dataTime: "data",
+    build: "Build",
   },
 };
 

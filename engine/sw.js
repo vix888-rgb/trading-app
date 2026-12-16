@@ -1,4 +1,4 @@
-const CACHE = "fl-engine-v2";
+const CACHE = "fl-engine-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -13,10 +13,16 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+function isCode(url) {
+  const path = url.pathname;
+  return path.endsWith("/") || path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css") || path.endsWith(".webmanifest");
+}
+
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
+  const url = new URL(request.url);
   try {
-    const fresh = await fetch(request);
+    const fresh = await fetch(request, isCode(url) ? { cache: "no-cache" } : undefined);
     if (fresh && fresh.ok && request.method === "GET") cache.put(request, fresh.clone());
     return fresh;
   } catch (err) {
@@ -28,6 +34,10 @@ async function networkFirst(request) {
 
 self.addEventListener("message", (event) => {
   const data = event.data || {};
+  if (data.type === "skip-waiting") {
+    self.skipWaiting();
+    return;
+  }
   if (data.type !== "notify") return;
   event.waitUntil(self.registration.showNotification(data.title, {
     body: data.body,
