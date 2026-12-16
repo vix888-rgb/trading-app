@@ -61,6 +61,10 @@ function loadState() {
     risk: 30,
     balance: 4000,
     alerts: false,
+    alarmSymbols: ["XAUUSD"],
+    alarmTfs: ["15m", "1h"],
+    alerted: [],
+    alarmPrimed: {},
     drawings: {},
     tool: "cursor",
     log: false,
@@ -90,6 +94,10 @@ function loadState() {
       custom: Array.isArray(raw.custom) ? raw.custom : [],
       drawings: raw.drawings && typeof raw.drawings === "object" ? raw.drawings : {},
       seen: Array.isArray(raw.seen) ? raw.seen.slice(-400) : [],
+      alarmSymbols: Array.isArray(raw.alarmSymbols) && raw.alarmSymbols.length ? raw.alarmSymbols : base.alarmSymbols,
+      alarmTfs: Array.isArray(raw.alarmTfs) && raw.alarmTfs.length ? raw.alarmTfs : [...new Set([raw.tf || base.tf, "15m", "1h"])],
+      alerted: Array.isArray(raw.alerted) ? raw.alerted.slice(-800) : [],
+      alarmPrimed: raw.alarmPrimed && typeof raw.alarmPrimed === "object" ? raw.alarmPrimed : {},
     };
   } catch {
     return base;
@@ -296,6 +304,7 @@ function syncChrome() {
   if (root) root.classList.toggle("draw", !!state.drawOpen && state.engineView === "chart");
   document.getElementById("drawBtn")?.classList.toggle("on", !!state.drawOpen);
   document.getElementById("layersBtn")?.classList.toggle("on", state.sheet === "layers");
+  document.getElementById("alarmBtn")?.classList.toggle("on", !!state.alerts);
   for (const button of document.querySelectorAll("#tfs button")) button.classList.toggle("on", button.dataset.tf === state.tf);
   document.getElementById("sigBtn")?.classList.toggle("on", state.engineView === "signals");
 }
@@ -314,18 +323,22 @@ function renderChips() {
   if (state.sheet === "layers") renderSheet();
 }
 
+function sheetHead(title) {
+  return `<div class="sheet-head"><button type="button" class="iconbtn" data-act="back" aria-label="${esc(t("close"))}">✕</button><h2>${esc(title)}</h2></div>`;
+}
+
 function renderSheet() {
   const root = document.getElementById("sheet");
   const body = document.getElementById("sheetBody");
   if (!root || !body) return;
   root.hidden = !state.sheet;
   if (state.sheet === "symbols") {
-    body.innerHTML = `<h2>${esc(t("symbolsTitle"))}</h2>${state.watch.map((id) => {
+    body.innerHTML = `${sheetHead(t("symbolsTitle"))}${state.watch.map((id) => {
       const spec = specOf(id);
       return `<button type="button" class="pick ${id === state.symbol ? "on" : ""}" data-act="symbol" data-id="${esc(id)}">${esc(spec.name)}</button>`;
     }).join("")}`;
   } else if (state.sheet === "layers") {
-    body.innerHTML = `<h2>${esc(t("layers"))}</h2>
+    body.innerHTML = `${sheetHead(t("layers"))}
       <label class="field">${esc(t("labelCount"))}<input id="labelN" type="number" min="1" max="12" step="1" value="${state.labelN}"></label>
       ${OVERLAYS.map((key) => `<label class="layer"><input type="checkbox" data-overlay="${key}" ${state.overlays[key] ? "checked" : ""}><span><b>${esc(t(OVERLAY_KEY[key]))}</b></span></label>`).join("")}
       <div class="row" style="margin-top:10px">
@@ -335,6 +348,17 @@ function renderSheet() {
       ${calBlock()}`;
   } else if (state.sheet === "cal") {
     body.innerHTML = calBlock();
+  } else if (state.sheet === "alarms") {
+    const symbols = [...SYMBOLS, ...state.custom];
+    const picked = new Set(state.alarmSymbols || []);
+    const times = new Set(state.alarmTfs || []);
+    body.innerHTML = `${sheetHead(t("alarmTitle"))}
+      <label class="layer"><input id="alarmMaster" type="checkbox" ${state.alerts ? "checked" : ""}><span><b>${esc(t("alarmMaster"))}</b></span></label>
+      <p class="muted">${esc(t("alarmHint"))}</p>
+      <b>${esc(t("alarmPairs"))}</b>
+      <div class="checks">${symbols.map((spec) => `<label><input type="checkbox" data-alarm-symbol="${esc(spec.id)}" ${picked.has(spec.id) ? "checked" : ""}>${esc(spec.name)}</label>`).join("")}</div>
+      <b>${esc(t("alarmTimes"))}</b>
+      <div class="checks">${TFS.map((tf) => `<label><input type="checkbox" data-alarm-tf="${tf}" ${times.has(tf) ? "checked" : ""}>${tf}</label>`).join("")}</div>`;
   } else body.innerHTML = "";
   syncChrome();
 }
@@ -343,7 +367,7 @@ function calBlock() {
   const spec = specOf(state.symbol);
   const off = symbolOffset();
   const bid = state.quote?.bid;
-  return `<h2>${esc(t("calibrate"))} · ${esc(spec.name)}</h2>
+  return `${sheetHead(t("calibrate"))}<p class="muted">${esc(spec.name)}</p>
     <p class="muted">${esc(t("calHint"))}</p>
     <p class="muted">${esc(t("offsetNow"))}: <b>${off ? `${off > 0 ? "+" : ""}${off.toFixed(spec.decimals)}` : "0"}</b>
       ${bid ? ` · bid ${esc(formatPrice(spec, bid))}` : ""}</p>
@@ -588,25 +612,111 @@ function runCompare() {
   return { rows, best: pickBest(rows), newsWindow };
 }
 
-function noteSignals(notify) {
-  const fresh = [];
-  const now = Date.now();
-  const windowMs = (TF_MS[state.tf] || 900000) * 2 + 15000;
-  const passing = new Set(state.filtered || []);
+function noteSignals() {
   for (const sig of state.signals || []) {
-    const isNew = !state.seen.includes(sig.id);
-    if (isNew) state.seen.push(sig.id);
-    if (notify && isNew && !sig.waiting && passing.has(sig) && now - sig.time < windowMs) fresh.push(sig);
+    if (!state.seen.includes(sig.id)) state.seen.push(sig.id);
   }
   state.seen = state.seen.slice(-400);
-  if (!fresh.length || !state.alerts || !("Notification" in window) || Notification.permission !== "granted") return;
-  const sig = fresh[fresh.length - 1];
-  const spec = specOf(state.symbol);
-  new Notification(t("alertTitle"), {
-    body: `${spec.name} ${state.tf} · ${sig.dir === 1 ? t("buy") : t("sell")} · ${sig.kind}`,
-    icon: "./icons/icon-192.png",
-    tag: sig.id,
-  });
+}
+
+function alarmKey(symbol, tf, sig) {
+  return `${symbol}|${tf}|${sig.id}`;
+}
+
+function absorbSignals(symbol, tf, signals) {
+  const primed = !!state.alarmPrimed[`${symbol}|${tf}`];
+  const windowMs = (TF_MS[tf] || 900000) * 2 + 20000;
+  const now = Date.now();
+  let fired = null;
+  for (const sig of signals || []) {
+    if (sig.waiting || !sig.validTarget) continue;
+    const key = alarmKey(symbol, tf, sig);
+    if (state.alerted.includes(key)) continue;
+    state.alerted.push(key);
+    if (primed && now - sig.time < windowMs) fired = sig;
+  }
+  state.alarmPrimed[`${symbol}|${tf}`] = true;
+  state.alerted = state.alerted.slice(-800);
+  if (fired && state.alerts && (state.alarmSymbols || []).includes(symbol) && (state.alarmTfs || []).includes(tf)) {
+    showAlarm(specOf(symbol), tf, fired);
+  }
+}
+
+let audioCtx = null;
+function beep(dir) {
+  try {
+    audioCtx = audioCtx || new AudioContext();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = dir === 1 ? 880 : 494;
+    gain.gain.value = 0.06;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.22);
+    osc.stop(audioCtx.currentTime + 0.24);
+  } catch { /* autoplay blocked */ }
+  try { navigator.vibrate?.(dir === 1 ? [50, 40, 50] : [90]); } catch { /* no vibration */ }
+}
+
+let alarmTimer = 0;
+function showAlarm(spec, tf, sig) {
+  const pop = document.getElementById("alarmPop");
+  if (!pop) return;
+  const side = sig.dir === 1 ? "buy" : "sell";
+  const tps = (sig.tps || []).slice(0, 3).map((tp, i) => `TP${i + 1} ${tp.passed ? "—" : formatPrice(spec, tp.price)}`).join(" · ");
+  pop.innerHTML = `<button type="button" class="alarm-card ${side}" data-act="open-alarm" data-id="${esc(spec.id)}" data-tf="${esc(tf)}">
+    <b class="${side}">${esc(sig.dir === 1 ? t("buy") : t("sell"))}</b> ${esc(spec.name)} · ${esc(tf)} · ${esc(sig.kind)}
+    <div class="rowline">${esc(t("entry"))} ${sig.entry == null ? "—" : esc(formatPrice(spec, sig.entry))} · ${esc(t("sl"))} ${sig.sl == null ? "—" : esc(formatPrice(spec, sig.sl))}</div>
+    <div class="rowline">${esc(tps)} · ${esc(t("lots"))} ${esc(formatLots(sig.lots))}</div>
+  </button>`;
+  pop.hidden = false;
+  clearTimeout(alarmTimer);
+  alarmTimer = setTimeout(() => { pop.hidden = true; }, 12000);
+  beep(sig.dir);
+  const title = `${sig.dir === 1 ? t("buy") : t("sell")} ${spec.name} ${tf}`;
+  const body = `${t("entry")} ${sig.entry == null ? "—" : formatPrice(spec, sig.entry)} · ${t("sl")} ${sig.sl == null ? "—" : formatPrice(spec, sig.sl)} · ${tps}`;
+  const payload = { type: "notify", title, body, tag: alarmKey(spec.id, tf, sig), symbol: spec.id, tf };
+  if (navigator.serviceWorker?.controller) navigator.serviceWorker.controller.postMessage(payload);
+  else if ("Notification" in window && Notification.permission === "granted") {
+    new Notification(title, { body, icon: "./icons/icon-192.png", tag: payload.tag });
+  }
+}
+
+async function scanAlarms() {
+  if (!state.alerts || document.hidden) return;
+  const symbols = state.alarmSymbols || [];
+  const tfs = state.alarmTfs || [];
+  for (const id of symbols) {
+    const spec = specOf(id);
+    if (!spec) continue;
+    for (const tf of tfs) {
+      try {
+        if (id === state.symbol && tf === state.tf && state.filtered) {
+          absorbSignals(id, tf, state.filtered);
+          continue;
+        }
+        const bundle = await loadBundle(spec, tf);
+        const off = Number(state.offsets?.[id]) || 0;
+        const bars = bundle.closed.map((bar) => shiftBar(bar, off));
+        if (bars.length < 30) {
+          state.alarmPrimed[`${id}|${tf}`] = true;
+          continue;
+        }
+        const prep = prepare(bars, tf, { htf: bundle.htf, news: state.news || [], ccy: spec.ccy });
+        const raw = buildSignals(prep, {
+          spec, spread: spec.spread, fibs: state.filters.fibs, target: state.filters.target || "tp1",
+          riskUsd: state.risk, usdchf: quoteOf("USDCHF"), eurusd: quoteOf("EURUSD"), price: bars.at(-1)?.c,
+          liveBar: bundle.forming ? shiftBar(bundle.forming, off) : null,
+        });
+        const kept = applyFilters(prep, raw, { ...state.filters, pipSize: spec.pipSize });
+        absorbSignals(id, tf, kept);
+      } catch { /* skip this pair until the next pass */ }
+    }
+  }
+  save();
 }
 
 function fullCompute(notify, resetView) {
@@ -628,7 +738,8 @@ function fullCompute(notify, resetView) {
   }
   state.bt = backtest(state.filtered, state.bars, state.forming);
   state.compare = runCompare();
-  noteSignals(!!notify);
+  noteSignals();
+  if (state.alerts) absorbSignals(state.symbol, state.tf, state.filtered);
   paint(resetView);
   renderPlan();
   renderStats();
@@ -740,34 +851,100 @@ async function mergeTail(tail) {
   materialize(true, false);
 }
 
-function showTab(tab) {
+let historyReady = false;
+let applyingHistory = false;
+
+function snapshot() {
+  return {
+    tab: state.tab || "engine",
+    view: state.engineView || "chart",
+    sheet: state.sheet || null,
+    lesson: state.lesson || null,
+  };
+}
+
+function commitNav() {
+  if (!historyReady || applyingHistory) return;
+  history.pushState(snapshot(), "");
+}
+
+function unlockScreen() {
+  document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
+  const sheet = document.getElementById("sheet");
+  if (sheet) sheet.hidden = !state.sheet;
+  const pop = document.getElementById("alarmPop");
+  if (pop && !pop.innerHTML) pop.hidden = true;
+}
+
+function showTab(tab, opts = {}) {
+  if (!opts.keepSheet && state.sheet && tab !== state.tab) {
+    state.sheet = null;
+    renderSheet();
+  }
   state.tab = tab;
   for (const name of ["engine", "market", "academy", "account"]) {
     document.getElementById(`view-${name}`).hidden = name !== tab;
   }
   for (const button of document.querySelectorAll("#tabbar button")) button.classList.toggle("on", button.dataset.tab === tab);
   syncChrome();
+  unlockScreen();
   if (tab === "market") ensureMarket();
   if (tab === "academy") renderAcademy();
   if (tab === "account") renderAccount();
   if (tab === "engine") requestAnimationFrame(() => chartApi?.resize());
   save();
+  if (!opts.silent) commitNav();
 }
 
-function setEngineView(view) {
-  state.engineView = view;
-  document.getElementById("view-engine").classList.toggle("chart", view === "chart");
-  document.getElementById("view-engine").classList.toggle("signals", view === "signals");
+function setEngineView(view, opts = {}) {
+  state.engineView = view === "signals" ? "signals" : "chart";
+  const root = document.getElementById("view-engine");
+  root.classList.toggle("chart", state.engineView === "chart");
+  root.classList.toggle("signals", state.engineView === "signals");
   syncChrome();
-  if (view === "chart") requestAnimationFrame(() => chartApi?.resize());
+  unlockScreen();
+  if (state.engineView === "chart") requestAnimationFrame(() => chartApi?.resize());
   save();
+  if (!opts.silent) commitNav();
 }
+
+function goBack() {
+  if (applyingHistory) return;
+  if (history.state) {
+    history.back();
+    return;
+  }
+  applyingHistory = true;
+  state.sheet = null;
+  state.lesson = null;
+  renderSheet();
+  showTab("engine", { silent: true, keepSheet: true });
+  setEngineView("chart", { silent: true });
+  applyingHistory = false;
+  unlockScreen();
+}
+
+window.addEventListener("popstate", (event) => {
+  const data = event.state || { tab: "engine", view: "chart", sheet: null, lesson: null };
+  applyingHistory = true;
+  state.sheet = data.sheet || null;
+  state.lesson = data.lesson || null;
+  renderSheet();
+  showTab(data.tab || "engine", { silent: true, keepSheet: true });
+  setEngineView(data.view || "chart", { silent: true });
+  if ((data.tab || "engine") === "academy") renderAcademy();
+  applyingHistory = false;
+  unlockScreen();
+});
 
 function labels() {
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
   document.documentElement.lang = state.lang === "sq" ? "sq" : "en";
   const hint = document.getElementById("hint");
   if (hint) hint.textContent = t("toolHint");
+  const back = document.getElementById("backChart");
+  if (back) back.textContent = `← ${t("backChart")}`;
 }
 
 function applyLanguage() {
@@ -992,20 +1169,58 @@ function onClick(event) {
   const button = event.target.closest("[data-act]");
   if (!button) return;
   const act = button.dataset.act;
-  if (act === "tab") showTab(button.dataset.tab);
-  else if (act === "engine-view") setEngineView(button.dataset.view);
-  else if (act === "symbols") {
-    state.sheet = state.sheet === "symbols" ? null : "symbols";
-    renderSheet();
+  if (act === "tab") {
+    const tab = button.dataset.tab;
+    if (tab === state.tab && !state.sheet && !(tab === "engine" && state.engineView !== "chart") && !(tab === "academy" && state.lesson)) return;
+    if (tab === "engine" && state.tab === "engine" && (state.engineView !== "chart" || state.sheet)) {
+      if (state.sheet || state.engineView !== "chart") goBack();
+      else setEngineView("chart");
+      return;
+    }
+    if (state.sheet) {
+      state.sheet = null;
+      renderSheet();
+    }
+    showTab(tab);
+  } else if (act === "back") goBack();
+  else if (act === "engine-view") {
+    if (state.sheet) {
+      state.sheet = null;
+      renderSheet();
+    }
+    if (button.dataset.view === "signals" && state.engineView === "signals" && state.tab === "engine") goBack();
+    else {
+      if (state.tab !== "engine") showTab("engine", { silent: true });
+      setEngineView(button.dataset.view || "signals");
+    }
+  } else if (act === "symbols") {
+    if (state.sheet === "symbols") goBack();
+    else { state.sheet = "symbols"; renderSheet(); commitNav(); }
   } else if (act === "layers") {
-    state.sheet = state.sheet === "layers" ? null : "layers";
+    if (state.sheet === "layers") goBack();
+    else { state.sheet = "layers"; renderSheet(); commitNav(); }
+  } else if (act === "alarms") {
+    if (state.sheet === "alarms") goBack();
+    else { state.sheet = "alarms"; renderSheet(); commitNav(); }
+  } else if (act === "open-alarm") {
+    document.getElementById("alarmPop").hidden = true;
+    state.symbol = button.dataset.id;
+    if (button.dataset.tf) state.tf = button.dataset.tf;
+    state.sheet = null;
+    state.hover = null;
+    save();
     renderSheet();
+    renderTfs();
+    showTab("engine", { silent: true, keepSheet: true });
+    setEngineView("chart", { silent: true });
+    commitNav();
+    loadActive(true);
   } else if (act === "cal") {
     state.sheet = "cal";
     renderSheet();
+    commitNav();
   } else if (act === "close-sheet") {
-    state.sheet = null;
-    renderSheet();
+    goBack();
   } else if (act === "draw-toggle") {
     state.drawOpen = !state.drawOpen;
     if (!state.drawOpen) {
@@ -1048,8 +1263,9 @@ function onClick(event) {
     save();
     renderSheet();
     renderWatch();
-    if (state.tab !== "engine") showTab("engine");
-    setEngineView("chart");
+    if (state.tab !== "engine") showTab("engine", { silent: true, keepSheet: true });
+    setEngineView("chart", { silent: true });
+    commitNav();
     loadActive(true);
   } else if (act === "tf") {
     state.tf = button.dataset.tf;
@@ -1111,12 +1327,12 @@ function onClick(event) {
     state.highOnly = button.dataset.mode === "high";
     save();
     renderMarket(marketRows || [], true);
-  } else if (act === "lesson") {
+  }   else if (act === "lesson") {
     state.lesson = button.dataset.id;
     renderAcademy();
+    commitNav();
   } else if (act === "lesson-back") {
-    state.lesson = null;
-    renderAcademy();
+    goBack();
   } else if (act === "lang-toggle") {
     state.lang = state.lang === "sq" ? "en" : "sq";
     save();
@@ -1164,6 +1380,26 @@ function onChange(event) {
     paint(false);
     return;
   }
+  if (el.id === "alarmMaster") {
+    enableAlarms(el.checked);
+    return;
+  }
+  if (el.dataset.alarmSymbol) {
+    const id = el.dataset.alarmSymbol;
+    const set = new Set(state.alarmSymbols || []);
+    if (el.checked) set.add(id); else set.delete(id);
+    state.alarmSymbols = [...set];
+    save();
+    return;
+  }
+  if (el.dataset.alarmTf) {
+    const tf = el.dataset.alarmTf;
+    const set = new Set(state.alarmTfs || []);
+    if (el.checked) set.add(tf); else set.delete(tf);
+    state.alarmTfs = [...set];
+    save();
+    return;
+  }
   if (el.id === "vanBid" || el.id === "manOff") return;
   if (el.dataset.filter) {
     state.filters[el.dataset.filter] = el.checked;
@@ -1183,13 +1419,31 @@ function onChange(event) {
   fullCompute(false, false);
 }
 
-async function toggleAlerts(on) {
-  if (!on) { state.alerts = false; save(); return; }
-  if (!("Notification" in window)) { toast(t("alertsUnsupported")); state.alerts = false; renderAccount(); return; }
-  const perm = await Notification.requestPermission();
-  state.alerts = perm === "granted";
-  if (!state.alerts) toast(t("alertsDenied"));
+async function enableAlarms(on) {
+  state.alerts = !!on;
+  if (on) {
+    try { audioCtx = audioCtx || new AudioContext(); await audioCtx.resume(); } catch { /* sound stays off */ }
+    if ("Notification" in window && Notification.permission === "default") {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") toast(t("alarmHint"));
+    } else if (!("Notification" in window)) toast(t("alarmHint"));
+  }
   save();
+  syncChrome();
+  if (state.sheet === "alarms") renderSheet();
+  const account = document.getElementById("alertToggle");
+  if (account) account.checked = state.alerts;
+  if (on) scanAlarms();
+}
+
+document.addEventListener("engine-preview-alarm", () => {
+  const spec = specOf(state.symbol);
+  const sig = (state.filtered || []).find((item) => !item.waiting && item.validTarget);
+  if (spec && sig) showAlarm(spec, state.tf, sig);
+});
+
+async function toggleAlerts(on) {
+  await enableAlarms(on);
   renderAccount();
 }
 
@@ -1219,10 +1473,12 @@ async function boot() {
   applyTheme();
   setLang(state.lang);
   labels();
-  setEngineView(state.engineView);
+  setEngineView(state.engineView, { silent: true });
   try { state.news = (await loadIndex()).calendar || []; }
   catch { state.news = []; }
-  showTab(state.tab || "engine");
+  showTab(state.tab || "engine", { silent: true });
+  history.replaceState(snapshot(), "");
+  historyReady = true;
   renderWatch();
   renderTfs();
   renderChips();
@@ -1234,6 +1490,17 @@ async function boot() {
   await loadActive(true);
   setInterval(() => { const el = document.getElementById("cd"); if (el) el.textContent = countdown(); }, 1000);
   setInterval(() => { refreshLive(); }, 1500);
+  setInterval(() => { scanAlarms(); }, 25000);
+  navigator.serviceWorker?.addEventListener("message", (event) => {
+    const data = event.data || {};
+    if (data.type !== "open-signal" || !data.symbol) return;
+    state.symbol = data.symbol;
+    if (data.tf) state.tf = data.tf;
+    showTab("engine", { silent: true, keepSheet: true });
+    setEngineView("chart", { silent: true });
+    commitNav();
+    loadActive(true);
+  });
   setInterval(async () => {
     if (document.hidden || state.tab !== "engine") return;
     const spec = specOf(state.symbol);

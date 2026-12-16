@@ -193,17 +193,6 @@ export function mountChart(el, overlay, hooks) {
     const recent = model.signals.filter((sig) => !sig.waiting).slice(-capN());
     const ids = new Set(recent.map((sig) => sig.id));
     const markers = [];
-    for (const sig of recent) {
-      const time = Math.floor(sig.time / 1000);
-      if (!have.has(time)) continue;
-      markers.push({
-        time,
-        position: sig.dir === 1 ? "belowBar" : "aboveBar",
-        color: sig.dir === 1 ? "#1fa971" : "#e24b4b",
-        shape: sig.dir === 1 ? "arrowUp" : "arrowDown",
-        size: sig.id === model.selectedId ? 0.7 : 0.45,
-      });
-    }
     for (const trade of model.trades || []) {
       if (trade.skipped || !trade.exitTime || trade.outcome === "open" || !ids.has(trade.signal.id)) continue;
       const time = Math.floor(trade.exitTime / 1000);
@@ -212,9 +201,9 @@ export function mountChart(el, overlay, hooks) {
       markers.push({
         time,
         position: trade.signal.dir === 1 ? "aboveBar" : "belowBar",
-        color: win ? "#e0b44c" : "#9a9384",
+        color: win ? "rgba(224,180,76,0.45)" : "rgba(154,147,132,0.35)",
         shape: "circle",
-        size: 0.35,
+        size: 0.28,
       });
     }
     markers.sort((a, b) => a.time - b.time || (a.shape || "").localeCompare(b.shape || ""));
@@ -293,6 +282,7 @@ export function mountChart(el, overlay, hooks) {
       if (model.overlays.structure) drawEvents();
       if (model.overlays.sweeps) drawSweeps();
       if (model.overlays.fib) drawSignalFibs(box);
+      if (model.overlays.signals) drawNeonArrows();
       drawUser(box);
       if (draft) drawDraft(box);
     } catch (err) {
@@ -487,6 +477,53 @@ export function mountChart(el, overlay, hooks) {
       mark(x, sw.dir === 1 ? y + 10 : y - 2, "×", "#e0b44c");
       shown++;
     }
+  }
+
+  function drawNeonArrows() {
+    const bars = model.bars || [];
+    const byTime = new Map(bars.map((bar) => [Math.floor(bar.t / 1000), bar]));
+    const vis = visibleRange();
+    const recent = model.signals.filter((sig) => !sig.waiting).filter((sig) => {
+      if (!vis) return true;
+      const sec = Math.floor(sig.time / 1000);
+      return sec >= vis.from - 120 && sec <= vis.to + 120;
+    }).slice(-8);
+    for (const sig of recent) {
+      const sec = Math.floor(sig.time / 1000);
+      const bar = byTime.get(sec);
+      if (!bar) continue;
+      const x = xOf(sec);
+      const yPrice = yOf(sig.dir === 1 ? bar.l : bar.h);
+      if (x == null || yPrice == null) continue;
+      const gap = 8;
+      drawNeonArrow(x, sig.dir === 1 ? yPrice + gap : yPrice - gap, sig.dir, sig.id === model.selectedId);
+    }
+  }
+
+  function drawNeonArrow(x, y, dir, hot) {
+    const h = hot ? 20 : 16;
+    const w = hot ? 11 : 9;
+    const buy = dir === 1;
+    ctx.save();
+    ctx.shadowColor = buy ? "#39ffd4" : "#ff3d9a";
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = buy ? "#7CFFB2" : "#FF4DDE";
+    ctx.strokeStyle = buy ? "#E8FFF4" : "#FFE6F7";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    if (buy) {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - w, y + h);
+      ctx.lineTo(x + w, y + h);
+    } else {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - w, y - h);
+      ctx.lineTo(x + w, y - h);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 
   function drawSignalFibs(box) {

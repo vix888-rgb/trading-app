@@ -1,4 +1,4 @@
-const CACHE = "fl-engine-v1";
+const CACHE = "fl-engine-v2";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -25,6 +25,33 @@ async function networkFirst(request) {
     throw err;
   }
 }
+
+self.addEventListener("message", (event) => {
+  const data = event.data || {};
+  if (data.type !== "notify") return;
+  event.waitUntil(self.registration.showNotification(data.title, {
+    body: data.body,
+    icon: "./icons/icon-192.png",
+    badge: "./icons/icon-192.png",
+    tag: data.tag,
+    renotify: false,
+    data: { symbol: data.symbol, tf: data.tf },
+  }));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const payload = event.notification.data || {};
+  event.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of list) {
+      client.postMessage({ type: "open-signal", symbol: payload.symbol, tf: payload.tf });
+      if (client.focus) await client.focus();
+      return;
+    }
+    if (self.clients.openWindow) await self.clients.openWindow("./");
+  })());
+});
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);

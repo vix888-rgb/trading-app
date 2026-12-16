@@ -187,7 +187,21 @@ tr.best td { background: color-mix(in srgb, var(--gold) 16%, transparent); }
 .pill.loss { color: var(--dn); }
 .pill.open { color: var(--gold); }
 
+.backbar {
+  position: sticky; top: 0; z-index: 3;
+  background: var(--bg); padding: 8px 0;
+}
+.backbar button {
+  background: var(--chip); border: 1px solid var(--gold); color: var(--gold);
+  border-radius: 999px; min-height: 40px; padding: 8px 14px; font-weight: 750;
+}
+.sheet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sheet-head h2 { margin: 0; }
+#sheet { z-index: 20; }
+#sheet .backdrop { bottom: calc(58px + env(safe-area-inset-bottom)); }
+#sheet .sheet { bottom: calc(58px + env(safe-area-inset-bottom)); }
 nav {
+  position: relative; z-index: 25;
   display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--nav); border-top: 1px solid var(--line);
   padding: 4px 4px calc(6px + env(safe-area-inset-bottom));
@@ -206,6 +220,23 @@ nav svg { width: 22px; height: 22px; }
 .pad { padding: 10px 12px 20px; }
 .row { display: flex; gap: 8px; align-items: center; }
 .grow { flex: 1; }
+#alarmPop {
+  position: fixed; left: 10px; right: 10px; bottom: calc(64px + env(safe-area-inset-bottom));
+  z-index: 30;
+}
+#alarmPop[hidden] { display: none !important; }
+.alarm-card {
+  width: 100%; text-align: left; border-radius: 14px; padding: 10px 12px;
+  background: #14120e; color: var(--tx); border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+.alarm-card.buy { border-color: #39ffb0; box-shadow: 0 0 18px rgba(57,255,176,.35); }
+.alarm-card.sell { border-color: #ff4ad8; box-shadow: 0 0 18px rgba(255,74,216,.35); }
+.alarm-card b.buy { color: #5dffc4; }
+.alarm-card b.sell { color: #ff6ae0; }
+.alarm-card .rowline { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; margin-top: 4px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.checks label { display: flex; gap: 4px; align-items: center; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; }
 #toast {
   position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom));
   transform: translateX(-50%);

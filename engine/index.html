@@ -18,6 +18,9 @@
 <header class="topbar">
   <button type="button" id="symBtn" data-act="symbols">XAUUSD ▾</button>
   <div id="tfs" class="tfs"></div>
+  <button type="button" class="iconbtn" data-act="alarms" id="alarmBtn" aria-label="Alarmet">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V10a6 6 0 1 1 12 0v6l1.5 2H4.5L6 16z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+  </button>
   <button type="button" class="iconbtn" data-act="layers" id="layersBtn" aria-label="Shtresat">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg>
   </button>
@@ -32,8 +35,6 @@
   <section id="view-engine" class="view chart">
     <div id="quote"></div>
     <div id="err" class="err" hidden></div>
-    <div id="watch" class="scroller"></div>
-    <div id="tfs" class="scroller"></div>
     <div id="chartWrap">
       <div id="chart"></div>
       <canvas id="overlay"></canvas>
@@ -43,6 +44,7 @@
     <div id="chips" class="scroller"></div>
     <div id="plan"></div>
     <div id="signalPane">
+      <div class="backbar"><button type="button" data-act="back" id="backChart">← Grafiku</button></div>
       <div id="filters"></div>
       <div id="stats"></div>
       <div id="sigList"></div>
@@ -74,6 +76,7 @@
   <button type="button" class="backdrop" data-act="close-sheet" aria-label="Mbyll"></button>
   <div class="sheet" id="sheetBody"></div>
 </div>
+<div id="alarmPop" hidden></div>
 <div id="toast" hidden></div>
 <script src="./vendor/lightweight-charts.js"></script>
 <script type="module" src="./js/app.js"></script>
