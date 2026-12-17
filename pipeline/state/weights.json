@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:33+01:00",
+ "updated": "2026-12-17T13:43+01:00",
  "params": {
   "version": 1,
   "horizon_bars": 12,
@@ -3583,6 +3583,221 @@
      "hit": 57,
      "avgR": 0.41,
      "pf": 2.08
+    }
+   },
+   "samples": 150
+  },
+  "EURUSD|4h": {
+   "weights": {
+    "EMA trend (20/50/200)": 1.36,
+    "MACD (12/26/9)": 0.4,
+    "RSI (14)": 1.07,
+    "Stochastic (14/3/3)": 0.0,
+    "Bollinger Bands (20/2)": 0.36,
+    "ADX trend strength (14)": 1.03,
+    "Ichimoku cloud": 1.51,
+    "Supertrend (10/3)": 0.98,
+    "Volume / OBV": 0.83,
+    "VWAP (rolling 50 bars)": 0.84,
+    "Support / resistance": 0.0,
+    "Candlestick patterns": 0.0,
+    "RSI divergence": 0.0,
+    "Multi-timeframe confirmation": 1.08,
+    "Volatility (ATR 14)": 0.0,
+    "News sentiment": 0.42,
+    "SMC market structure (BOS/CHoCH)": 1.4,
+    "Order blocks": 1.13,
+    "Fair value gaps": 1.15,
+    "Liquidity sweeps": 0.71,
+    "Volume profile / POC": 0.05,
+    "Anchored VWAP": 0.13,
+    "Fibonacci confluence": 0.55,
+    "Heikin Ashi trend": 0.21,
+    "TTM Squeeze (BB in Keltner)": 0.74,
+    "Hull MA (55)": 0.67,
+    "Williams %R / CCI": 0.3,
+    "Daily pivot points": 0.85
+   },
+   "stats": {
+    "EMA trend (20/50/200)": {
+     "n": 88,
+     "hit": 44,
+     "avgR": 0.098,
+     "pf": 1.18
+    },
+    "MACD (12/26/9)": {
+     "n": 150,
+     "hit": 40,
+     "avgR": -0.009,
+     "pf": 0.99
+    },
+    "RSI (14)": {
+     "n": 112,
+     "hit": 41,
+     "avgR": 0.035,
+     "pf": 1.06
+    },
+    "Stochastic (14/3/3)": {
+     "n": 150,
+     "hit": 39,
+     "avgR": -0.028,
+     "pf": 0.95
+    },
+    "Bollinger Bands (20/2)": {
+     "n": 66,
+     "hit": 41,
+     "avgR": 0.023,
+     "pf": 1.04
+    },
+    "ADX trend strength (14)": {
+     "n": 101,
+     "hit": 41,
+     "avgR": 0.008,
+     "pf": 1.01
+    },
+    "Ichimoku cloud": {
+     "n": 135,
+     "hit": 46,
+     "avgR": 0.143,
+     "pf": 1.27
+    },
+    "Supertrend (10/3)": {
+     "n": 150,
+     "hit": 41,
+     "avgR": 0.008,
+     "pf": 1.01
+    },
+    "Volume / OBV": {
+     "n": 0
+    },
+    "VWAP (rolling 50 bars)": {
+     "n": 0
+    },
+    "Support / resistance": {
+     "n": 55,
+     "hit": 40,
+     "avgR": 0.0,
+     "pf": 1.0
+    },
+    "Candlestick patterns": {
+     "n": 72,
+     "hit": 33,
+     "avgR": -0.143,
+     "pf": 0.78
+    },
+    "RSI divergence": {
+     "n": 20,
+     "hit": 35,
+     "avgR": -0.125,
+     "pf": 0.81
+    },
+    "Multi-timeframe confirmation": {
+     "n": 130,
+     "hit": 41,
+     "avgR": 0.02,
+     "pf": 1.03
+    },
+    "Volatility (ATR 14)": {
+     "n": 10,
+     "hit": 20,
+     "avgR": -0.576,
+     "pf": 0.28
+    },
+    "News sentiment": {
+     "n": 0
+    },
+    "SMC market structure (BOS/CHoCH)": {
+     "n": 150,
+     "hit": 47,
+     "avgR": 0.175,
+     "pf": 1.34
+    },
+    "Order blocks": {
+     "n": 69,
+     "hit": 46,
+     "avgR": 0.159,
+     "pf": 1.3
+    },
+    "Fair value gaps": {
+     "n": 126,
+     "hit": 43,
+     "avgR": 0.066,
+     "pf": 1.12
+    },
+    "Liquidity sweeps": {
+     "n": 67,
+     "hit": 48,
+     "avgR": 0.205,
+     "pf": 1.4
+    },
+    "Volume profile / POC": {
+     "n": 150,
+     "hit": 41,
+     "avgR": 0.012,
+     "pf": 1.02
+    },
+    "Anchored VWAP": {
+     "n": 117,
+     "hit": 30,
+     "avgR": -0.246,
+     "pf": 0.65
+    },
+    "Fibonacci confluence": {
+     "n": 19,
+     "hit": 53,
+     "avgR": 0.283,
+     "pf": 1.6
+    },
+    "Heikin Ashi trend": {
+     "n": 150,
+     "hit": 38,
+     "avgR": -0.055,
+     "pf": 0.91
+    },
+    "TTM Squeeze (BB in Keltner)": {
+     "n": 150,
+     "hit": 41,
+     "avgR": 0.025,
+     "pf": 1.04
+    },
+    "Hull MA (55)": {
+     "n": 150,
+     "hit": 41,
+     "avgR": 0.025,
+     "pf": 1.04
+    },
+    "Williams %R / CCI": {
+     "n": 60,
+     "hit": 42,
+     "avgR": 0.042,
+     "pf": 1.07
+    },
+    "Daily pivot points": {
+     "n": 150,
+     "hit": 37,
+     "avgR": -0.092,
+     "pf": 0.85
+    }
+   },
+   "oos": {
+    "adaptive": {
+     "n": 34,
+     "hit": 41,
+     "avgR": 0.029,
+     "pf": 1.05
+    },
+    "equal": {
+     "n": 45,
+     "hit": 38,
+     "avgR": -0.056,
+     "pf": 0.91
+    },
+    "test_samples": 60,
+    "filtered": {
+     "n": 22,
+     "hit": 45,
+     "avgR": 0.136,
+     "pf": 1.25
     }
    },
    "samples": 150
@@ -12906,221 +13121,6 @@
      "hit": 25,
      "avgR": -0.375,
      "pf": 0.5
-    }
-   },
-   "samples": 150
-  },
-  "EURUSD|4h": {
-   "weights": {
-    "EMA trend (20/50/200)": 1.36,
-    "MACD (12/26/9)": 0.4,
-    "RSI (14)": 1.07,
-    "Stochastic (14/3/3)": 0.0,
-    "Bollinger Bands (20/2)": 0.36,
-    "ADX trend strength (14)": 1.03,
-    "Ichimoku cloud": 1.51,
-    "Supertrend (10/3)": 0.98,
-    "Volume / OBV": 0.83,
-    "VWAP (rolling 50 bars)": 0.84,
-    "Support / resistance": 0.0,
-    "Candlestick patterns": 0.0,
-    "RSI divergence": 0.0,
-    "Multi-timeframe confirmation": 1.08,
-    "Volatility (ATR 14)": 0.0,
-    "News sentiment": 0.42,
-    "SMC market structure (BOS/CHoCH)": 1.4,
-    "Order blocks": 1.13,
-    "Fair value gaps": 1.15,
-    "Liquidity sweeps": 0.71,
-    "Volume profile / POC": 0.05,
-    "Anchored VWAP": 0.13,
-    "Fibonacci confluence": 0.55,
-    "Heikin Ashi trend": 0.21,
-    "TTM Squeeze (BB in Keltner)": 0.74,
-    "Hull MA (55)": 0.67,
-    "Williams %R / CCI": 0.3,
-    "Daily pivot points": 0.85
-   },
-   "stats": {
-    "EMA trend (20/50/200)": {
-     "n": 88,
-     "hit": 44,
-     "avgR": 0.098,
-     "pf": 1.18
-    },
-    "MACD (12/26/9)": {
-     "n": 150,
-     "hit": 40,
-     "avgR": -0.009,
-     "pf": 0.99
-    },
-    "RSI (14)": {
-     "n": 112,
-     "hit": 41,
-     "avgR": 0.035,
-     "pf": 1.06
-    },
-    "Stochastic (14/3/3)": {
-     "n": 150,
-     "hit": 39,
-     "avgR": -0.028,
-     "pf": 0.95
-    },
-    "Bollinger Bands (20/2)": {
-     "n": 66,
-     "hit": 41,
-     "avgR": 0.023,
-     "pf": 1.04
-    },
-    "ADX trend strength (14)": {
-     "n": 101,
-     "hit": 41,
-     "avgR": 0.008,
-     "pf": 1.01
-    },
-    "Ichimoku cloud": {
-     "n": 135,
-     "hit": 46,
-     "avgR": 0.143,
-     "pf": 1.27
-    },
-    "Supertrend (10/3)": {
-     "n": 150,
-     "hit": 41,
-     "avgR": 0.008,
-     "pf": 1.01
-    },
-    "Volume / OBV": {
-     "n": 0
-    },
-    "VWAP (rolling 50 bars)": {
-     "n": 0
-    },
-    "Support / resistance": {
-     "n": 55,
-     "hit": 40,
-     "avgR": 0.0,
-     "pf": 1.0
-    },
-    "Candlestick patterns": {
-     "n": 72,
-     "hit": 33,
-     "avgR": -0.143,
-     "pf": 0.78
-    },
-    "RSI divergence": {
-     "n": 20,
-     "hit": 35,
-     "avgR": -0.125,
-     "pf": 0.81
-    },
-    "Multi-timeframe confirmation": {
-     "n": 130,
-     "hit": 41,
-     "avgR": 0.02,
-     "pf": 1.03
-    },
-    "Volatility (ATR 14)": {
-     "n": 10,
-     "hit": 20,
-     "avgR": -0.576,
-     "pf": 0.28
-    },
-    "News sentiment": {
-     "n": 0
-    },
-    "SMC market structure (BOS/CHoCH)": {
-     "n": 150,
-     "hit": 47,
-     "avgR": 0.175,
-     "pf": 1.34
-    },
-    "Order blocks": {
-     "n": 69,
-     "hit": 46,
-     "avgR": 0.159,
-     "pf": 1.3
-    },
-    "Fair value gaps": {
-     "n": 126,
-     "hit": 43,
-     "avgR": 0.066,
-     "pf": 1.12
-    },
-    "Liquidity sweeps": {
-     "n": 67,
-     "hit": 48,
-     "avgR": 0.205,
-     "pf": 1.4
-    },
-    "Volume profile / POC": {
-     "n": 150,
-     "hit": 41,
-     "avgR": 0.012,
-     "pf": 1.02
-    },
-    "Anchored VWAP": {
-     "n": 117,
-     "hit": 30,
-     "avgR": -0.246,
-     "pf": 0.65
-    },
-    "Fibonacci confluence": {
-     "n": 19,
-     "hit": 53,
-     "avgR": 0.283,
-     "pf": 1.6
-    },
-    "Heikin Ashi trend": {
-     "n": 150,
-     "hit": 38,
-     "avgR": -0.055,
-     "pf": 0.91
-    },
-    "TTM Squeeze (BB in Keltner)": {
-     "n": 150,
-     "hit": 41,
-     "avgR": 0.025,
-     "pf": 1.04
-    },
-    "Hull MA (55)": {
-     "n": 150,
-     "hit": 41,
-     "avgR": 0.025,
-     "pf": 1.04
-    },
-    "Williams %R / CCI": {
-     "n": 60,
-     "hit": 42,
-     "avgR": 0.042,
-     "pf": 1.07
-    },
-    "Daily pivot points": {
-     "n": 150,
-     "hit": 37,
-     "avgR": -0.092,
-     "pf": 0.85
-    }
-   },
-   "oos": {
-    "adaptive": {
-     "n": 34,
-     "hit": 41,
-     "avgR": 0.029,
-     "pf": 1.05
-    },
-    "equal": {
-     "n": 45,
-     "hit": 38,
-     "avgR": -0.056,
-     "pf": 0.91
-    },
-    "test_samples": 60,
-    "filtered": {
-     "n": 22,
-     "hit": 45,
-     "avgR": 0.136,
-     "pf": 1.25
     }
    },
    "samples": 150
