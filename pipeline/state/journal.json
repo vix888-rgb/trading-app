@@ -477831,7 +477831,7 @@
   "edge": false,
   "trail_stop": 1435.82,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "SOLUSD-5m-1797509100000",
@@ -477913,7 +477913,7 @@
    0.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.1373147439514251,
@@ -477965,7 +477965,10 @@
   "edge": false,
   "trail_stop": 56.90403,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-17T14:03+01:00"
  },
  {
   "id": "XRPUSD-5m-1797509100000",
@@ -478238,6 +478241,142 @@
   "edge": false,
   "trail_stop": 0.763991,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
+ },
+ {
+  "id": "GBPUSD-1h-1797508800000",
+  "logged": "2026-12-17T14:03+01:00",
+  "bar_t": 1797508800000,
+  "bar_time": "Thu 17 Dec 13:00",
+  "sym": "GBPUSD",
+  "tf": "1h",
+  "side": "short",
+  "score": -41,
+  "entry": 1.276813,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.279172,
+  "tp": [
+   1.274454,
+   1.272095,
+   1.269735
+  ],
+  "inv": 1.277482,
+  "votes": [
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.17,
+   0.4,
+   1.29,
+   0.48,
+   0.28,
+   1.48,
+   0.93,
+   0.94,
+   0.83,
+   0.84,
+   0.36,
+   0.54,
+   0.0,
+   1.39,
+   0.15,
+   0.0,
+   0.67,
+   1.09,
+   1.27,
+   0.58,
+   0.57,
+   0.75,
+   0.0,
+   0.3,
+   0.64,
+   0.56,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0015728120520601726,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 88,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1.27554274,
+    "hi": 1.27942681,
+    "src": "1h",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.2891771,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1.27942681,
+    "dl": 1.27288008,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
