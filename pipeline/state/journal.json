@@ -396654,7 +396654,7 @@
   "edge": false,
   "trail_stop": 47240.03,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 43
  },
  {
   "id": "USDCHF-15m-1796919300000",
@@ -401347,7 +401347,7 @@
    "TSMOM multi-lookback trend",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.02069144147868436,
@@ -401399,7 +401399,10 @@
   "edge": false,
   "trail_stop": 0.7809,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 40,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-17T21:04+01:00"
  },
  {
   "id": "XAUUSD-5m-1796947800000",
@@ -425480,7 +425483,7 @@
   "edge": false,
   "trail_stop": 0.86333,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "GBPUSD-4h-1797206400000",
@@ -425614,7 +425617,7 @@
   "edge": false,
   "trail_stop": 1.2839991024170858,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-15m-1797222600000",
@@ -435621,7 +435624,7 @@
   "edge": false,
   "trail_stop": 1.074345,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "GBPUSD-5m-1797264300000",
@@ -479921,7 +479924,7 @@
   "edge": false,
   "trail_stop": 1478.7448335312044,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "XRPUSD-5m-1797523500000",
@@ -480055,7 +480058,7 @@
   "edge": false,
   "trail_stop": 0.7713478051407345,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "SOLUSD-5m-1797524700000",
@@ -480277,7 +480280,7 @@
    "TSMOM multi-lookback trend",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 153.46074373966556,
@@ -480329,7 +480332,10 @@
   "edge": false,
   "trail_stop": 45879.477025041335,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 34,
+  "R": 0.45,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-17T21:04+01:00"
  },
  {
   "id": "XAUUSD-5m-1797530700000",
@@ -480603,6 +480609,6 @@
   "edge": false,
   "trail_stop": 3705.485,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  }
 ]
