@@ -396654,7 +396654,7 @@
   "edge": false,
   "trail_stop": 47240.03,
   "tp1_hit": true,
-  "bars_open": 41
+  "bars_open": 42
  },
  {
   "id": "USDCHF-15m-1796919300000",
@@ -401399,7 +401399,7 @@
   "edge": false,
   "trail_stop": 0.7809,
   "tp1_hit": true,
-  "bars_open": 39
+  "bars_open": 40
  },
  {
   "id": "XAUUSD-5m-1796947800000",
@@ -425480,7 +425480,7 @@
   "edge": false,
   "trail_stop": 0.86333,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "GBPUSD-4h-1797206400000",
@@ -425612,9 +425612,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.2846793106232626,
+  "trail_stop": 1.2839991024170858,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "XRPUSD-15m-1797222600000",
@@ -435621,7 +435621,7 @@
   "edge": false,
   "trail_stop": 1.074345,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "GBPUSD-5m-1797264300000",
@@ -475253,7 +475253,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 36.26588791071142,
@@ -475305,7 +475305,10 @@
   "edge": false,
   "trail_stop": 1451.629,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-17T17:04+01:00"
  },
  {
   "id": "SOLUSD-4h-1797465600000",
@@ -475390,7 +475393,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 1.3084658047703397,
@@ -475442,7 +475445,10 @@
   "edge": false,
   "trail_stop": 57.4327,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-17T17:04+01:00"
  },
  {
   "id": "USDCHF-5m-1797489900000",
@@ -478386,7 +478392,7 @@
   "edge": false,
   "trail_stop": 1.276813,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "SOLUSD-5m-1797512700000",
@@ -478890,7 +478896,7 @@
    1.64
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005814573301312612,
@@ -478942,7 +478948,10 @@
   "edge": false,
   "trail_stop": 1.2745256984764088,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 24,
+  "R": 2.45,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-17T17:04+01:00"
  },
  {
   "id": "USDCHF-5m-1797516900000",
@@ -479769,6 +479778,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.070994,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
