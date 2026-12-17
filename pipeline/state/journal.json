@@ -478525,7 +478525,7 @@
   "edge": false,
   "trail_stop": 56.81132,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-5m-1797513900000",
@@ -478802,7 +478802,7 @@
   "edge": false,
   "trail_stop": 1440.81,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-5m-1797515100000",
@@ -478934,8 +478934,141 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.2765845621162404,
+  "trail_stop": 1.2764384115272511,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
+ },
+ {
+  "id": "USDCHF-5m-1797516900000",
+  "logged": "2026-12-17T15:24+01:00",
+  "bar_t": 1797516900000,
+  "bar_time": "Thu 17 Dec 15:15",
+  "sym": "USDCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 77,
+  "entry": 0.87069,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.869833,
+  "tp": [
+   0.871546,
+   0.872403,
+   0.873259
+  ],
+  "inv": 0.86779,
+  "votes": [
+   0,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   1
+  ],
+  "weights": [
+   1.71,
+   1.27,
+   1.51,
+   0.15,
+   0.28,
+   2.0,
+   1.7,
+   1.94,
+   0.83,
+   0.84,
+   1.0,
+   0.47,
+   0.0,
+   1.44,
+   0.66,
+   0.0,
+   1.2,
+   0.57,
+   1.82,
+   0.0,
+   0.48,
+   0.84,
+   0.0,
+   1.01,
+   1.53,
+   1.48,
+   0.16,
+   1.35
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0005709950675573957,
+  "filters": {
+   "carry": 4.18,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 87,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.87083813,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 0.87110001,
+    "dl": 0.86733001,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
