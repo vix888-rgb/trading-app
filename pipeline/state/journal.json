@@ -482013,7 +482013,7 @@
   "edge": false,
   "trail_stop": 56.39,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "XAUUSD-5m-1797558300000",
@@ -482288,7 +482288,7 @@
   "edge": false,
   "trail_stop": 45368.59,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "XAUUSD-5m-1797559500000",
@@ -482560,8 +482560,141 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1446.532,
-  "tp1_hit": false,
-  "bars_open": 0
+  "trail_stop": 1431.93,
+  "tp1_hit": true,
+  "bars_open": 1
+ },
+ {
+  "id": "XRPUSD-15m-1797561000000",
+  "logged": "2026-12-18T03:54+01:00",
+  "bar_t": 1797561000000,
+  "bar_time": "Fri 18 Dec 03:30",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -58,
+  "entry": 0.76,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.766493,
+  "tp": [
+   0.753507,
+   0.747015,
+   0.740522
+  ],
+  "inv": 0.775,
+  "votes": [
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1
+  ],
+  "weights": [
+   1.15,
+   0.4,
+   1.09,
+   0.11,
+   0.28,
+   1.0,
+   1.33,
+   1.5,
+   0.68,
+   1.01,
+   0.55,
+   0.0,
+   0.0,
+   1.0,
+   0.15,
+   0.0,
+   0.84,
+   0.92,
+   0.9,
+   0.0,
+   0.0,
+   0.13,
+   0.0,
+   0.21,
+   0.85,
+   0.56,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0043284595876076,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 76,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.75801634,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 0.7822,
+    "dl": 0.7595,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
