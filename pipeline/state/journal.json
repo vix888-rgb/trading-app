@@ -484249,7 +484249,7 @@
   "edge": true,
   "trail_stop": 1.069004949654278,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 45
  },
  {
   "id": "USDJPY-15m-1797588000000",
@@ -484385,7 +484385,7 @@
   "edge": false,
   "trail_stop": 161.524,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 45
  },
  {
   "id": "USDCHF-15m-1797588000000",
@@ -488152,7 +488152,7 @@
   "edge": false,
   "trail_stop": 1.278974,
   "tp1_hit": false,
-  "bars_open": 24
+  "bars_open": 25
  },
  {
   "id": "XAUUSD-15m-1797606900000",
@@ -489660,7 +489660,7 @@
   "edge": false,
   "trail_stop": 1.0679054902491882,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 44
  },
  {
   "id": "SOLUSD-5m-1797616800000",
@@ -490488,6 +490488,142 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.277408,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "ETHUSD-5m-1797629400000",
+  "logged": "2026-12-18T22:35+01:00",
+  "bar_t": 1797629400000,
+  "bar_time": "Fri 18 Dec 22:30",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 56,
+  "entry": 1500.46,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1494.528,
+  "tp": [
+   1506.392,
+   1512.323,
+   1518.255
+  ],
+  "inv": 1493.49,
+  "votes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.45,
+   0.86,
+   0.93,
+   0.0,
+   0.28,
+   1.0,
+   0.93,
+   0.94,
+   0.91,
+   0.69,
+   0.0,
+   0.33,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.67,
+   0.57,
+   0.89,
+   0.0,
+   0.0,
+   0.18,
+   0.13,
+   0.22,
+   0.64,
+   0.56,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 3.954485999899273,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 36,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1469.66205125,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1501.6,
+    "dl": 1490.32,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
