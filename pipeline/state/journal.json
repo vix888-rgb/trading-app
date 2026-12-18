@@ -482013,7 +482013,7 @@
   "edge": false,
   "trail_stop": 56.39,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "XAUUSD-5m-1797558300000",
@@ -482288,7 +482288,7 @@
   "edge": false,
   "trail_stop": 45368.59,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "XAUUSD-5m-1797559500000",
@@ -482562,7 +482562,7 @@
   "edge": false,
   "trail_stop": 1431.93,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-15m-1797561000000",
@@ -482698,7 +482698,7 @@
   "edge": false,
   "trail_stop": 0.766493,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "SOLUSD-1h-1797559200000",
@@ -482980,5 +482980,140 @@
   "exit": "stop",
   "tp1_hit": false,
   "closed_at": "2026-12-18T04:14+01:00"
+ },
+ {
+  "id": "XAUUSD-15m-1797563700000",
+  "logged": "2026-12-18T04:34+01:00",
+  "bar_t": 1797563700000,
+  "bar_time": "Fri 18 Dec 04:15",
+  "sym": "XAUUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -71,
+  "entry": 3677.996,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3689.402,
+  "tp": [
+   3666.589,
+   3655.183,
+   3643.776
+  ],
+  "inv": 3711.539,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.4,
+   0.93,
+   0.09,
+   0.42,
+   1.0,
+   0.93,
+   0.94,
+   0.83,
+   0.84,
+   0.48,
+   0.0,
+   0.46,
+   1.27,
+   0.0,
+   0.0,
+   0.67,
+   0.57,
+   0.9,
+   0.01,
+   0.0,
+   0.13,
+   0.0,
+   0.21,
+   0.64,
+   0.62,
+   0.16,
+   0.85
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "ICT/SMC sweep + CHoCH",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 7.604335214449991,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 50,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3682.46960597,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 3711.53918,
+    "dl": 3676.33543,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
