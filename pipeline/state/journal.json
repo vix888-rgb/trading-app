@@ -497952,7 +497952,7 @@
    1.68
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 12.937918055498963,
@@ -498007,7 +498007,10 @@
   "edge": false,
   "trail_stop": 1552.36,
   "tp1_hit": true,
-  "bars_open": 5
+  "bars_open": 5,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-20T16:09+01:00"
  },
  {
   "id": "ETHUSD-5m-1797759000000",
@@ -500072,7 +500075,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.534524919183958,
@@ -500124,7 +500127,10 @@
   "edge": false,
   "trail_stop": 60.48821,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 0,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-20T16:09+01:00"
  },
  {
   "id": "XRPUSD-15m-1797774300000",
@@ -500355,7 +500361,7 @@
    "TSMOM multi-lookback trend",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0058177001208953825,
@@ -500407,7 +500413,10 @@
   "edge": false,
   "trail_stop": 0.786373,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 0,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-20T16:09+01:00"
  },
  {
   "id": "BTCUSD-15m-1797775200000",
@@ -500542,9 +500551,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 46915.912,
-  "tp1_hit": false,
-  "bars_open": 2
+  "trail_stop": 46516.61,
+  "tp1_hit": true,
+  "bars_open": 3
  },
  {
   "id": "SOLUSD-15m-1797776100000",
@@ -500626,7 +500635,7 @@
    1.33
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.43275781566487864,
@@ -500678,6 +500687,147 @@
   "edge": false,
   "trail_stop": 59.75086,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-20T16:09+01:00"
+ },
+ {
+  "id": "SOLUSD-1h-1797775200000",
+  "logged": "2026-12-20T16:09+01:00",
+  "bar_t": 1797775200000,
+  "bar_time": "Sun 20 Dec 15:00",
+  "sym": "SOLUSD",
+  "tf": "1h",
+  "side": "long",
+  "score": 66,
+  "entry": 59.99,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 59.05477,
+  "tp": [
+   60.92523,
+   61.86046,
+   62.79569
+  ],
+  "inv": 58.89,
+  "votes": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.96,
+   1.21,
+   0.0,
+   0.89,
+   0.97,
+   0.88,
+   0.84,
+   1.35,
+   0.88,
+   0.84,
+   0.6,
+   0.15,
+   1.85,
+   0.18,
+   0.0,
+   0.81,
+   0.42,
+   0.81,
+   0.0,
+   0.28,
+   0.57,
+   0.4,
+   0.52,
+   1.13,
+   0.68,
+   0.25,
+   1.02
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "ICT/SMC sweep + CHoCH",
+   "TSMOM multi-lookback trend",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.6234874249565325,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 40,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 58.12074476,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 61.58,
+    "dl": 58.89,
+    "brk": 1,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
