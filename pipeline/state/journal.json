@@ -501340,7 +501340,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.3811024259621185,
@@ -501392,7 +501392,10 @@
   "edge": false,
   "trail_stop": 59.85835,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-20T22:49+01:00"
  },
  {
   "id": "ETHUSD-5m-1797793200000",
@@ -501614,7 +501617,7 @@
    1.91
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 7.751706390595121,
@@ -501666,7 +501669,10 @@
   "edge": false,
   "trail_stop": 1541.212,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-20T22:49+01:00"
  },
  {
   "id": "ETHUSD-1h-1797789600000",
@@ -502490,6 +502496,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 46652.4,
+  "tp1_hit": true,
+  "bars_open": 1
  }
 ]
