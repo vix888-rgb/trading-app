@@ -500920,7 +500920,7 @@
    "TSMOM multi-lookback trend",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 129.4267534790548,
@@ -500972,7 +500972,10 @@
   "edge": false,
   "trail_stop": 46740.31,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 42,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-20T21:39+01:00"
  },
  {
   "id": "XRPUSD-5m-1797786000000",
@@ -501057,7 +501060,7 @@
    "Wyckoff spring / upthrust",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.002262365061828651,
@@ -501109,7 +501112,10 @@
   "edge": false,
   "trail_stop": 0.7858,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 40,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-20T21:39+01:00"
  },
  {
   "id": "SOLUSD-5m-1797787800000",
@@ -501386,7 +501392,7 @@
   "edge": false,
   "trail_stop": 59.85835,
   "tp1_hit": false,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "ETHUSD-5m-1797793200000",
@@ -501471,7 +501477,7 @@
    "Wyckoff spring / upthrust",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.7313634268423375,
@@ -501523,7 +501529,10 @@
   "edge": false,
   "trail_stop": 1548.103,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-20T21:39+01:00"
  },
  {
   "id": "ETHUSD-15m-1797792300000",
@@ -501657,7 +501666,7 @@
   "edge": false,
   "trail_stop": 1541.212,
   "tp1_hit": false,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "ETHUSD-1h-1797789600000",
@@ -501930,7 +501939,7 @@
   "edge": false,
   "trail_stop": 60.18921,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "XRPUSD-15m-1797792300000",
@@ -502064,7 +502073,7 @@
   "edge": false,
   "trail_stop": 0.78488,
   "tp1_hit": false,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-1h-1797789600000",
@@ -502201,5 +502210,140 @@
   "trail_stop": 0.78006,
   "tp1_hit": false,
   "bars_open": 1
+ },
+ {
+  "id": "ETHUSD-5m-1797798600000",
+  "logged": "2026-12-20T21:39+01:00",
+  "bar_t": 1797798600000,
+  "bar_time": "Sun 20 Dec 21:30",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 39,
+  "entry": 1549.71,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1544.782,
+  "tp": [
+   1554.638,
+   1559.567,
+   1564.495
+  ],
+  "inv": 1542.17,
+  "votes": [
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "weights": [
+   1.14,
+   0.38,
+   1.31,
+   0.0,
+   0.68,
+   1.54,
+   1.42,
+   1.33,
+   1.38,
+   1.14,
+   0.0,
+   0.0,
+   0.0,
+   1.24,
+   0.0,
+   0.0,
+   0.72,
+   0.42,
+   1.08,
+   0.13,
+   0.0,
+   0.03,
+   0.15,
+   0.14,
+   0.66,
+   0.66,
+   0.86,
+   1.35
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "ICT/SMC sweep + CHoCH",
+   "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 3.285506414998437,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 55,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1548.78909547,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1559.13,
+    "dl": 1550.49,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
