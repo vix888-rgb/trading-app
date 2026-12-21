@@ -506609,7 +506609,7 @@
   "strategies": [
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0014243082193154165,
@@ -506661,7 +506661,10 @@
   "edge": false,
   "trail_stop": 0.7607972328772616,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 4.4,
+  "exit": "time exit",
+  "closed_at": "2026-12-21T13:40+01:00"
  },
  {
   "id": "EURUSD-15m-1797841800000",
@@ -506944,7 +506947,7 @@
   "edge": false,
   "trail_stop": 1500.6337415243759,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "BTCUSD-5m-1797843300000",
@@ -507361,7 +507364,7 @@
   "edge": false,
   "trail_stop": 45364.92317006203,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 40
  },
  {
   "id": "EURCHF-15m-1797845400000",
@@ -508326,7 +508329,7 @@
   "edge": false,
   "trail_stop": 58.00175,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-4h-1797840000000",
@@ -508463,5 +508466,141 @@
   "trail_stop": 0.7813,
   "tp1_hit": false,
   "bars_open": 0
+ },
+ {
+  "id": "XRPUSD-5m-1797856500000",
+  "logged": "2026-12-21T13:40+01:00",
+  "bar_t": 1797856500000,
+  "bar_time": "Mon 21 Dec 13:35",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -80,
+  "entry": 0.757,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.759077,
+  "tp": [
+   0.754923,
+   0.752846,
+   0.750769
+  ],
+  "inv": 0.7601,
+  "votes": [
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.88,
+   0.38,
+   1.45,
+   0.38,
+   0.43,
+   1.21,
+   1.72,
+   0.88,
+   1.21,
+   1.23,
+   0.0,
+   0.0,
+   0.47,
+   1.11,
+   0.0,
+   0.0,
+   0.85,
+   0.93,
+   0.84,
+   0.0,
+   0.0,
+   0.03,
+   0.15,
+   0.15,
+   0.66,
+   0.58,
+   0.28,
+   1.54
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0013847707429135061,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 32,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 0.7568,
+    "hi": 0.7601,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.7687078,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.7601,
+    "dl": 0.7551,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
