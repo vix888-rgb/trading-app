@@ -488581,7 +488581,7 @@
   "edge": false,
   "trail_stop": 1.280337,
   "tp1_hit": false,
-  "bars_open": 28
+  "bars_open": 29
  },
  {
   "id": "GBPUSD-5m-1797609900000",
@@ -507231,7 +507231,7 @@
   "edge": false,
   "trail_stop": 45297.6,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "BTCUSD-5m-1797844500000",
@@ -509189,7 +509189,7 @@
   "edge": false,
   "trail_stop": 3635.606,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 33
  },
  {
   "id": "BTCUSD-5m-1797861300000",
@@ -510304,7 +510304,7 @@
   "edge": false,
   "trail_stop": 45226.33,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "USDJPY-15m-1797865200000",
@@ -510862,7 +510862,7 @@
   "edge": false,
   "trail_stop": 161.586,
   "tp1_hit": false,
-  "bars_open": 23
+  "bars_open": 24
  },
  {
   "id": "XRPUSD-15m-1797868800000",
@@ -511417,7 +511417,7 @@
   "edge": false,
   "trail_stop": 1.278466,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "XAUUSD-5m-1797872700000",
@@ -512339,7 +512339,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0028554305843233084,
@@ -512391,7 +512391,10 @@
   "edge": false,
   "trail_stop": 0.7511,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 11,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-21T23:01+01:00"
  },
  {
   "id": "XRPUSD-1h-1797876000000",
@@ -512525,7 +512528,7 @@
   "edge": false,
   "trail_stop": 0.760283,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "ETHUSD-5m-1797879900000",
@@ -513636,7 +513639,7 @@
   "edge": false,
   "trail_stop": 1482.21,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "SOLUSD-5m-1797887100000",
@@ -513718,7 +513721,7 @@
    1.77
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.17569087027313443,
@@ -513770,6 +513773,9 @@
   "edge": false,
   "trail_stop": 57.56354,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-21T23:01+01:00"
  }
 ]
