@@ -485779,7 +485779,7 @@
   "edge": false,
   "trail_stop": 1.070893,
   "tp1_hit": true,
-  "bars_open": 15
+  "bars_open": 16
  },
  {
   "id": "SOLUSD-5m-1797599700000",
@@ -488578,7 +488578,7 @@
   "edge": false,
   "trail_stop": 1.280337,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "GBPUSD-5m-1797609900000",
@@ -502667,7 +502667,7 @@
   "edge": false,
   "trail_stop": 46283.41,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "EURUSD-15m-1797811200000",
@@ -503167,7 +503167,7 @@
    1.54
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0017206464159130266,
@@ -503219,7 +503219,10 @@
   "edge": false,
   "trail_stop": 0.7708825856636521,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 0.81,
+  "exit": "time exit",
+  "closed_at": "2026-12-21T07:00+01:00"
  },
  {
   "id": "XAUUSD-5m-1797820800000",
@@ -503866,7 +503869,7 @@
    "TSMOM multi-lookback trend",
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 139.16992269205778,
@@ -503918,7 +503921,10 @@
   "edge": false,
   "trail_stop": 45788.78,
   "tp1_hit": true,
-  "bars_open": 33
+  "bars_open": 33,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-21T07:00+01:00"
  },
  {
   "id": "USDJPY-15m-1797821100000",
@@ -504055,7 +504061,7 @@
   "edge": false,
   "trail_stop": 161.694,
   "tp1_hit": false,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "XAUUSD-5m-1797825000000",
@@ -504666,7 +504672,7 @@
   "edge": false,
   "trail_stop": 161.748,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 11
  },
  {
   "id": "XAUUSD-5m-1797831900000",
@@ -504799,6 +504805,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3661.928,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
