@@ -488581,7 +488581,7 @@
   "edge": false,
   "trail_stop": 1.280337,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "GBPUSD-5m-1797609900000",
@@ -507231,7 +507231,7 @@
   "edge": false,
   "trail_stop": 45933.923,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "BTCUSD-5m-1797844500000",
@@ -508062,7 +508062,7 @@
   "edge": false,
   "trail_stop": 45410.52,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "EURCHF-15m-1797851700000",
@@ -508199,7 +508199,7 @@
   "edge": false,
   "trail_stop": 0.926724,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "SOLUSD-5m-1797852300000",
@@ -508283,7 +508283,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.1411672094737649,
@@ -508335,7 +508335,10 @@
   "edge": false,
   "trail_stop": 57.79,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 28,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-21T15:00+01:00"
  },
  {
   "id": "XRPUSD-4h-1797840000000",
@@ -508610,7 +508613,7 @@
   "edge": false,
   "trail_stop": 0.757,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "BTCUSD-5m-1797858900000",
@@ -508695,7 +508698,7 @@
    "Trend-follow + ADX filter",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 90.04972907749888,
@@ -508750,7 +508753,10 @@
   "edge": false,
   "trail_stop": 45178.735,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-21T15:00+01:00"
  },
  {
   "id": "ETHUSD-5m-1797859500000",
@@ -508835,7 +508841,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.2766233771641,
@@ -508887,7 +508893,10 @@
   "edge": false,
   "trail_stop": 1488.495,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-21T15:00+01:00"
  },
  {
   "id": "XAUUSD-5m-1797860700000",
@@ -509024,7 +509033,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3633.153,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "XAUUSD-15m-1797859800000",
@@ -509152,6 +509164,142 @@
     "brk": -1,
     "sqz": "on",
     "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 3635.606,
+  "tp1_hit": true,
+  "bars_open": 1
+ },
+ {
+  "id": "BTCUSD-5m-1797861300000",
+  "logged": "2026-12-21T15:00+01:00",
+  "bar_t": 1797861300000,
+  "bar_time": "Mon 21 Dec 14:55",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -28,
+  "entry": 45167.11,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 45308.639,
+  "tp": [
+   45025.581,
+   44884.051,
+   44742.522
+  ],
+  "inv": 45456.3,
+  "votes": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.26,
+   0.57,
+   1.0,
+   0.0,
+   0.71,
+   0.97,
+   1.16,
+   0.84,
+   0.73,
+   0.72,
+   0.12,
+   0.0,
+   1.0,
+   1.0,
+   0.1,
+   0.0,
+   1.52,
+   1.42,
+   0.81,
+   1.0,
+   0.0,
+   0.03,
+   1.0,
+   0.18,
+   0.7,
+   0.58,
+   0.8,
+   1.85
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 94.35295734565602,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 37,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 45656.89803029,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 45186.19,
+    "dl": 44931.95,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
     "sess": true,
     "gate": false,
     "sgate": false,
