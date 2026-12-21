@@ -425486,7 +425486,7 @@
   "edge": false,
   "trail_stop": 0.86333,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 30
  },
  {
   "id": "GBPUSD-4h-1797206400000",
@@ -425620,7 +425620,7 @@
   "edge": false,
   "trail_stop": 1.2839991024170858,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 30
  },
  {
   "id": "XRPUSD-15m-1797222600000",
@@ -483689,7 +483689,7 @@
   "edge": false,
   "trail_stop": 1.072616,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "EURCHF-15m-1797585300000",
@@ -485779,7 +485779,7 @@
   "edge": false,
   "trail_stop": 1.070893,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "SOLUSD-5m-1797599700000",
@@ -488578,7 +488578,7 @@
   "edge": false,
   "trail_stop": 1.280337,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "GBPUSD-5m-1797609900000",
@@ -502667,7 +502667,7 @@
   "edge": false,
   "trail_stop": 46283.41,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "EURUSD-15m-1797811200000",
@@ -503219,7 +503219,7 @@
   "edge": false,
   "trail_stop": 0.7708825856636521,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "XAUUSD-5m-1797820800000",
@@ -503495,7 +503495,7 @@
   "edge": false,
   "trail_stop": 3658.751,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "EURUSD-5m-1797820800000",
@@ -503915,7 +503915,7 @@
   "edge": false,
   "trail_stop": 45788.78,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "USDJPY-15m-1797821100000",
@@ -504052,7 +504052,7 @@
   "edge": false,
   "trail_stop": 161.694,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "XAUUSD-5m-1797825000000",
@@ -504185,6 +504185,194 @@
     "vxgate": false
    },
    "pat": []
+  },
+  "edge": false,
+  "trail_stop": 3660.979,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "BTCUSD-4h-1797811200000",
+  "logged": "2026-12-21T05:09+01:00",
+  "bar_t": 1797811200000,
+  "bar_time": "Mon 21 Dec 01:00",
+  "sym": "BTCUSD",
+  "tf": "4h",
+  "side": "short",
+  "score": -34,
+  "entry": 45580.63,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 46968.513,
+  "tp": [
+   44192.747,
+   42804.864,
+   41416.981
+  ],
+  "inv": 47442.16,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   2.0,
+   0.38,
+   1.15,
+   0.0,
+   0.43,
+   1.29,
+   1.37,
+   0.84,
+   1.09,
+   0.78,
+   0.0,
+   0.0,
+   0.0,
+   1.76,
+   0.0,
+   0.0,
+   0.93,
+   1.42,
+   1.81,
+   0.0,
+   0.0,
+   0.03,
+   0.15,
+   0.14,
+   0.8,
+   0.93,
+   0.6,
+   0.91
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 925.2553791035766,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 47,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 53333.87600867,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 47478.0,
+    "dl": 43817.8,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": [
+    {
+     "name": "AB=CD",
+     "dir": -1,
+     "ago": 6,
+     "pts": [
+      [
+       1797436800000,
+       42507.0
+      ],
+      [
+       1797523200000,
+       46493.32
+      ],
+      [
+       1797595200000,
+       43817.8
+      ],
+      [
+       1797667200000,
+       47478.0
+      ]
+     ]
+    },
+    {
+     "name": "Gartley",
+     "dir": -1,
+     "ago": 6,
+     "pts": [
+      [
+       1797134400000,
+       48745.12
+      ],
+      [
+       1797436800000,
+       42507.0
+      ],
+      [
+       1797523200000,
+       46493.32
+      ],
+      [
+       1797595200000,
+       43817.8
+      ],
+      [
+       1797667200000,
+       47478.0
+      ]
+     ]
+    }
+   ]
   },
   "edge": false
  }
