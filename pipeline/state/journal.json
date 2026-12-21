@@ -507315,7 +507315,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 116.22829251550614,
@@ -507367,7 +507367,10 @@
   "edge": false,
   "trail_stop": 45364.92317006203,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 2.14,
+  "exit": "time exit",
+  "closed_at": "2026-12-21T14:20+01:00"
  },
  {
   "id": "EURCHF-15m-1797845400000",
@@ -508059,7 +508062,7 @@
   "edge": false,
   "trail_stop": 45410.52,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURCHF-15m-1797851700000",
@@ -508196,7 +508199,7 @@
   "edge": false,
   "trail_stop": 0.926724,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "SOLUSD-5m-1797852300000",
@@ -508332,7 +508335,7 @@
   "edge": false,
   "trail_stop": 58.00175,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-4h-1797840000000",
@@ -508607,6 +508610,143 @@
   "edge": false,
   "trail_stop": 0.757,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
+ },
+ {
+  "id": "BTCUSD-5m-1797858900000",
+  "logged": "2026-12-21T14:20+01:00",
+  "bar_t": 1797858900000,
+  "bar_time": "Mon 21 Dec 14:15",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -70,
+  "entry": 45043.66,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 45178.735,
+  "tp": [
+   44908.585,
+   44773.511,
+   44638.436
+  ],
+  "inv": 45186.19,
+  "votes": [
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.26,
+   0.57,
+   1.0,
+   0.0,
+   0.71,
+   0.97,
+   1.16,
+   0.84,
+   0.73,
+   0.72,
+   0.12,
+   0.0,
+   1.0,
+   1.0,
+   0.1,
+   0.0,
+   1.52,
+   1.42,
+   0.81,
+   1.0,
+   0.0,
+   0.03,
+   1.0,
+   0.18,
+   0.7,
+   0.58,
+   0.8,
+   1.85
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter",
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 90.04972907749888,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 27,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 45038.41,
+    "hi": 45186.19,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 45706.89061205,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 45198.97,
+    "dl": 44963.41,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
