@@ -502667,7 +502667,7 @@
   "edge": false,
   "trail_stop": 46283.41,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "EURUSD-15m-1797811200000",
@@ -504006,7 +504006,7 @@
    0.91
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.074883418718461,
@@ -504061,7 +504061,10 @@
   "edge": false,
   "trail_stop": 161.806,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-21T08:20+01:00"
  },
  {
   "id": "XAUUSD-5m-1797825000000",
@@ -504615,7 +504618,7 @@
    "Wyckoff spring / upthrust",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.04046661937892318,
@@ -504672,7 +504675,10 @@
   "edge": false,
   "trail_stop": 161.809,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 25,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-21T08:20+01:00"
  },
  {
   "id": "XAUUSD-5m-1797831900000",
@@ -504808,7 +504814,7 @@
   "edge": false,
   "trail_stop": 3656.673,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "SOLUSD-5m-1797834900000",
@@ -504893,7 +504899,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.13760960778525091,
@@ -504945,7 +504951,10 @@
   "edge": false,
   "trail_stop": 59.15359,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-21T08:20+01:00"
  },
  {
   "id": "EURUSD-5m-1797836700000",
@@ -505082,7 +505091,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.068586,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "GBPUSD-5m-1797836700000",
@@ -505216,6 +505228,279 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.277868,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "USDJPY-5m-1797837300000",
+  "logged": "2026-12-21T08:20+01:00",
+  "bar_t": 1797837300000,
+  "bar_time": "Mon 21 Dec 08:15",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 35,
+  "entry": 161.856,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.796,
+  "tp": [
+   161.916,
+   161.975,
+   162.035
+  ],
+  "inv": 161.794,
+  "votes": [
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.38,
+   1.0,
+   0.0,
+   0.43,
+   0.97,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   0.81,
+   0.0,
+   0.06,
+   0.03,
+   0.15,
+   0.14,
+   0.67,
+   0.69,
+   0.37,
+   0.91
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.03977677130367686,
+  "filters": {
+   "carry": 2.91,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 32,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.69198769,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 161.93400574,
+    "dl": 161.78799438,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "USDJPY-15m-1797836400000",
+  "logged": "2026-12-21T08:20+01:00",
+  "bar_t": 1797836400000,
+  "bar_time": "Mon 21 Dec 08:00",
+  "sym": "USDJPY",
+  "tf": "15m",
+  "side": "long",
+  "score": 69,
+  "entry": 161.824,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.723,
+  "tp": [
+   161.925,
+   162.025,
+   162.126
+  ],
+  "inv": 161.705,
+  "votes": [
+   1,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.18,
+   0.68,
+   1.71,
+   0.14,
+   0.43,
+   0.97,
+   0.98,
+   1.1,
+   0.86,
+   0.88,
+   1.0,
+   0.59,
+   0.0,
+   1.73,
+   0.0,
+   0.0,
+   1.16,
+   0.42,
+   1.03,
+   0.0,
+   0.0,
+   0.68,
+   0.0,
+   0.14,
+   0.66,
+   0.62,
+   0.25,
+   0.91
+  ],
+  "strategies": [
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.06700817368360566,
+  "filters": {
+   "carry": 2.91,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 32,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 161.70500183,
+    "hi": 161.93400574,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.65245331,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 161.93400574,
+    "dl": 161.66600037,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
