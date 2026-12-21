@@ -502667,7 +502667,7 @@
   "edge": false,
   "trail_stop": 46283.41,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "EURUSD-15m-1797811200000",
@@ -503219,7 +503219,7 @@
   "edge": false,
   "trail_stop": 0.7708825856636521,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "XAUUSD-5m-1797820800000",
@@ -503355,7 +503355,7 @@
   "edge": false,
   "trail_stop": 3654.157,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XAUUSD-15m-1797820200000",
@@ -503492,7 +503492,7 @@
   "edge": false,
   "trail_stop": 3658.751,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "EURUSD-5m-1797820800000",
@@ -503578,7 +503578,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00018587840612692882,
@@ -503630,7 +503630,10 @@
   "edge": false,
   "trail_stop": 1.068541,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-21T04:39+01:00"
  },
  {
   "id": "GBPUSD-5m-1797820800000",
@@ -503716,7 +503719,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00022942920791138902,
@@ -503768,7 +503771,10 @@
   "edge": false,
   "trail_stop": 1.277874,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-21T04:39+01:00"
  },
  {
   "id": "BTCUSD-5m-1797822000000",
@@ -503904,9 +503910,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 45997.535,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 45788.78,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "USDJPY-15m-1797821100000",
@@ -504043,6 +504049,6 @@
   "edge": false,
   "trail_stop": 161.694,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  }
 ]
