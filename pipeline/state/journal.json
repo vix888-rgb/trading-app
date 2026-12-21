@@ -502667,7 +502667,7 @@
   "edge": false,
   "trail_stop": 46156.6269703976,
   "tp1_hit": true,
-  "bars_open": 41
+  "bars_open": 42
  },
  {
   "id": "EURUSD-15m-1797811200000",
@@ -504762,7 +504762,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.503694663842646,
@@ -504814,7 +504814,10 @@
   "edge": false,
   "trail_stop": 3654.8798486553706,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 1.43,
+  "exit": "time exit",
+  "closed_at": "2026-12-21T10:50+01:00"
  },
  {
   "id": "SOLUSD-5m-1797834900000",
@@ -506652,7 +506655,7 @@
   "edge": false,
   "trail_stop": 0.7657972328772616,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "EURUSD-15m-1797841800000",
@@ -506935,7 +506938,7 @@
   "edge": false,
   "trail_stop": 1501.5,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "BTCUSD-5m-1797843300000",
@@ -507352,6 +507355,140 @@
   "edge": false,
   "trail_stop": 45591.522,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
+ },
+ {
+  "id": "EURCHF-15m-1797845400000",
+  "logged": "2026-12-21T10:50+01:00",
+  "bar_t": 1797845400000,
+  "bar_time": "Mon 21 Dec 10:30",
+  "sym": "EURCHF",
+  "tf": "15m",
+  "side": "long",
+  "score": 35,
+  "entry": 0.92846,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.92731,
+  "tp": [
+   0.92961,
+   0.93076,
+   0.93191
+  ],
+  "inv": 0.92607,
+  "votes": [
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.0,
+   0.59,
+   1.29,
+   0.43,
+   0.95,
+   0.97,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.15,
+   0.0,
+   0.61,
+   0.42,
+   0.81,
+   0.0,
+   0.69,
+   0.03,
+   1.0,
+   0.14,
+   0.66,
+   0.58,
+   1.25,
+   0.91
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Squeeze momentum breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0007665736960002062,
+  "filters": {
+   "carry": 2.54,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 49,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.92882989,
+    "side200": -1,
+    "stack": 0,
+    "st": 1,
+    "dh": 0.92839003,
+    "dl": 0.92606002,
+    "brk": 0,
+    "sqz": "fired",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
