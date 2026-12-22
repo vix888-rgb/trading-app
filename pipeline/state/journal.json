@@ -523384,7 +523384,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0014750074740760065,
@@ -523436,7 +523436,10 @@
   "edge": false,
   "trail_stop": 0.744413,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-22T15:43+01:00"
  },
  {
   "id": "SOLUSD-5m-1797949500000",
@@ -523520,7 +523523,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.1485503456270837,
@@ -523569,7 +523572,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 57.52283,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-22T15:43+01:00"
  },
  {
   "id": "XRPUSD-15m-1797948900000",
@@ -523703,6 +523711,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.744907,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
