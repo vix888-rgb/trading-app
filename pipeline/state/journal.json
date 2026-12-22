@@ -522131,7 +522131,7 @@
    "TSMOM multi-lookback trend",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0014430922359724913,
@@ -522183,7 +522183,10 @@
   "edge": false,
   "trail_stop": 0.7409,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 12,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-22T15:12+01:00"
  },
  {
   "id": "XAUUSD-5m-1797944700000",
@@ -522820,7 +522823,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 98.80546998700864,
@@ -522872,7 +522875,10 @@
   "edge": false,
   "trail_stop": 45243.05,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-22T15:12+01:00"
  },
  {
   "id": "SOLUSD-5m-1797946500000",
@@ -522956,7 +522962,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.15123919561998717,
@@ -523008,7 +523014,10 @@
   "edge": false,
   "trail_stop": 57.44686,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-22T15:12+01:00"
  },
  {
   "id": "ETHUSD-5m-1797947100000",
@@ -523092,7 +523101,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.5986638780469407,
@@ -523144,7 +523153,10 @@
   "edge": false,
   "trail_stop": 1470.488,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-22T15:12+01:00"
  },
  {
   "id": "XAUUSD-1h-1797944400000",
@@ -523279,6 +523291,142 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 3605.333,
+  "tp1_hit": false,
+  "bars_open": 0
+ },
+ {
+  "id": "XRPUSD-5m-1797948300000",
+  "logged": "2026-12-22T15:12+01:00",
+  "bar_t": 1797948300000,
+  "bar_time": "Tue 22 Dec 15:05",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -37,
+  "entry": 0.7422,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.744413,
+  "tp": [
+   0.739987,
+   0.737775,
+   0.735562
+  ],
+  "inv": 0.7462,
+  "votes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.88,
+   0.38,
+   1.45,
+   0.38,
+   0.43,
+   1.21,
+   1.72,
+   0.88,
+   1.21,
+   1.23,
+   0.0,
+   0.0,
+   0.47,
+   1.11,
+   0.0,
+   0.0,
+   0.85,
+   0.93,
+   0.84,
+   0.0,
+   0.0,
+   0.03,
+   0.15,
+   0.15,
+   0.66,
+   0.58,
+   0.28,
+   1.54
+  ],
+  "strategies": [
+   "ICT/SMC sweep + CHoCH"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0014750074740760065,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 41,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.74813475,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.7461,
+    "dl": 0.7386,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
