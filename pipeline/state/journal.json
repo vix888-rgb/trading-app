@@ -515764,7 +515764,7 @@
   "edge": false,
   "trail_stop": 1.2765863508799535,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 24
  },
  {
   "id": "XRPUSD-15m-1797902100000",
@@ -517158,7 +517158,7 @@
   "edge": false,
   "trail_stop": 3613.693,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "ETHUSD-15m-1797913800000",
@@ -517434,7 +517434,7 @@
   "edge": false,
   "trail_stop": 57.07359570487504,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "XRPUSD-5m-1797915900000",
@@ -517993,7 +517993,7 @@
   "edge": false,
   "trail_stop": 1466.4806181180436,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-15m-1797916500000",
@@ -518136,7 +518136,7 @@
   "edge": false,
   "trail_stop": 0.7448,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "BTCUSD-5m-1797918300000",
@@ -518272,7 +518272,7 @@
   "edge": false,
   "trail_stop": 45023.4,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "BTCUSD-15m-1797918300000",
@@ -518410,7 +518410,7 @@
   "edge": false,
   "trail_stop": 45142.861,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "GBPUSD-5m-1797920100000",
@@ -518636,7 +518636,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.683912062556589,
@@ -518688,7 +518688,10 @@
   "edge": false,
   "trail_stop": 3599.278,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-22T08:22+01:00"
  },
  {
   "id": "EURUSD-5m-1797921300000",
@@ -518968,7 +518971,7 @@
   "edge": false,
   "trail_stop": 0.742174,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "GBPUSD-5m-1797923100000",
@@ -519050,7 +519053,7 @@
    1.19
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00028573871644376803,
@@ -519086,6 +519089,144 @@
     "st": -1,
     "dh": 1.27661741,
     "dl": 1.27438855,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.2755,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-22T08:22+01:00"
+ },
+ {
+  "id": "XAUUSD-5m-1797923700000",
+  "logged": "2026-12-22T08:22+01:00",
+  "bar_t": 1797923700000,
+  "bar_time": "Tue 22 Dec 08:15",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -27,
+  "entry": 3600.702,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3607.243,
+  "tp": [
+   3594.16,
+   3587.619,
+   3581.078
+  ],
+  "inv": 3611.151,
+  "votes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.0,
+   1.35,
+   1.0,
+   0.04,
+   0.78,
+   1.46,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.57,
+   1.0,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   1.03,
+   0.45,
+   0.0,
+   0.03,
+   0.0,
+   0.58,
+   0.76,
+   0.73,
+   0.45,
+   1.23
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 4.3608365639209286,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 91,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3616.52234037,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 3611.15124,
+    "dl": 3589.37545,
     "brk": -1,
     "sqz": "off",
     "mom": -1,
