@@ -516964,7 +516964,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.972189356883469,
@@ -517016,7 +517016,10 @@
   "edge": false,
   "trail_stop": 3610.703167427534,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": 0.41,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-22T07:12+01:00"
  },
  {
   "id": "XAUUSD-15m-1797910200000",
@@ -517431,7 +517434,7 @@
   "edge": false,
   "trail_stop": 57.18359570487504,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "XRPUSD-5m-1797915900000",
@@ -517990,7 +517993,7 @@
   "edge": false,
   "trail_stop": 1469.22,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "XRPUSD-15m-1797916500000",
@@ -518269,7 +518272,7 @@
   "edge": false,
   "trail_stop": 45023.4,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "BTCUSD-15m-1797918300000",
@@ -518404,6 +518407,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 45142.861,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
