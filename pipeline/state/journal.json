@@ -514332,9 +514332,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.070608,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 1.07032,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "USDJPY-5m-1797898500000",
@@ -514478,7 +514478,7 @@
   "edge": false,
   "trail_stop": 161.696,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "GBPUSD-5m-1797898500000",
@@ -514618,6 +514618,142 @@
   "edge": false,
   "trail_stop": 1.277404,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "XAUUSD-5m-1797899700000",
+  "logged": "2026-12-22T01:41+01:00",
+  "bar_t": 1797899700000,
+  "bar_time": "Tue 22 Dec 01:35",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -49,
+  "entry": 3618.522,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3622.551,
+  "tp": [
+   3614.494,
+   3610.465,
+   3606.436
+  ],
+  "inv": 3628.728,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.0,
+   1.35,
+   1.0,
+   0.04,
+   0.78,
+   1.46,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.57,
+   1.0,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   1.03,
+   0.45,
+   0.0,
+   0.03,
+   0.0,
+   0.58,
+   0.76,
+   0.73,
+   0.45,
+   1.23
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 2.6858917101795616,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 26,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 3618.20682,
+    "hi": 3628.72786,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3629.19381346,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 3630.02759,
+    "dl": 3617.80714,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
