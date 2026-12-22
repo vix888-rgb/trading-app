@@ -525207,7 +525207,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.767316480037922,
@@ -525259,7 +525259,10 @@
   "edge": false,
   "trail_stop": 3592.212,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-22T19:53+01:00"
  },
  {
   "id": "BTCUSD-15m-1797959700000",
@@ -525401,7 +525404,7 @@
   "edge": false,
   "trail_stop": 45320.446,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XAUUSD-15m-1797960600000",
@@ -525535,7 +525538,7 @@
   "edge": false,
   "trail_stop": 3597.854,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-5m-1797961500000",
@@ -525812,7 +525815,7 @@
   "edge": false,
   "trail_stop": 0.742139,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "BTCUSD-5m-1797962100000",
@@ -526087,6 +526090,6 @@
   "edge": false,
   "trail_stop": 1.278701,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  }
 ]
