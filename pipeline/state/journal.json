@@ -517167,7 +517167,7 @@
   "edge": false,
   "trail_stop": 3613.693,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 24
  },
  {
   "id": "ETHUSD-15m-1797913800000",
@@ -520796,7 +520796,7 @@
   "edge": false,
   "trail_stop": 3596.13,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-15m-1797930900000",
@@ -520930,6 +520930,140 @@
   "edge": false,
   "trail_stop": 57.25683,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
+ },
+ {
+  "id": "ETHUSD-5m-1797932700000",
+  "logged": "2026-12-22T10:52+01:00",
+  "bar_t": 1797932700000,
+  "bar_time": "Tue 22 Dec 10:45",
+  "sym": "ETHUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -38,
+  "entry": 1463.11,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1470.444,
+  "tp": [
+   1455.776,
+   1448.442,
+   1441.107
+  ],
+  "inv": 1479.01,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.14,
+   0.38,
+   1.31,
+   0.0,
+   0.68,
+   1.54,
+   1.42,
+   1.33,
+   1.38,
+   1.14,
+   0.0,
+   0.0,
+   0.0,
+   1.24,
+   0.0,
+   0.0,
+   0.72,
+   0.42,
+   1.08,
+   0.13,
+   0.0,
+   0.03,
+   0.15,
+   0.14,
+   0.66,
+   0.66,
+   0.86,
+   1.35
+  ],
+  "strategies": [
+   "MTF top-down pullback",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 4.889448826844802,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 82,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1479.49455972,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1479.01,
+    "dl": 1448.29,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
