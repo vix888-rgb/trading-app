@@ -517168,9 +517168,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3613.693,
+  "trail_stop": 3612.438702040925,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "ETHUSD-15m-1797913800000",
@@ -520799,7 +520799,7 @@
   "edge": false,
   "trail_stop": 3596.13,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "SOLUSD-15m-1797930900000",
@@ -520933,7 +520933,7 @@
   "edge": false,
   "trail_stop": 57.25683,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "ETHUSD-5m-1797932700000",
@@ -521070,7 +521070,7 @@
   "edge": false,
   "trail_stop": 1470.444,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-1h-1797930000000",
@@ -521208,5 +521208,138 @@
   "trail_stop": 0.756835,
   "tp1_hit": false,
   "bars_open": 0
+ },
+ {
+  "id": "BTCUSD-5m-1797934500000",
+  "logged": "2026-12-22T11:22+01:00",
+  "bar_t": 1797934500000,
+  "bar_time": "Tue 22 Dec 11:15",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -33,
+  "entry": 45325.13,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 45492.485,
+  "tp": [
+   45157.775,
+   44990.42,
+   44823.065
+  ],
+  "inv": 45678.9,
+  "votes": [
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.26,
+   0.57,
+   1.0,
+   0.0,
+   0.71,
+   0.97,
+   1.16,
+   0.84,
+   0.73,
+   0.72,
+   0.12,
+   0.0,
+   1.0,
+   1.0,
+   0.1,
+   0.0,
+   1.52,
+   1.42,
+   0.81,
+   1.0,
+   0.0,
+   0.03,
+   1.0,
+   0.18,
+   0.7,
+   0.58,
+   0.8,
+   1.85
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 111.5699482541673,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 50,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 45225.5764941,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 45678.9,
+    "dl": 45295.03,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
