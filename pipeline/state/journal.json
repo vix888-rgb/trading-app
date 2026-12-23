@@ -531755,7 +531755,7 @@
   "edge": false,
   "trail_stop": 161.76,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "USDJPY-5m-1798022100000",
@@ -532175,7 +532175,7 @@
   "edge": false,
   "trail_stop": 1.2759986203209213,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "GBPUSD-1h-1798020000000",
@@ -532445,7 +532445,7 @@
   "edge": true,
   "trail_stop": 1.068262,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "XRPUSD-15m-1798025400000",
@@ -533146,7 +533146,7 @@
   "edge": false,
   "trail_stop": 1.0674979928855695,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "SOLUSD-1h-1798027200000",
@@ -533425,7 +533425,7 @@
   "edge": false,
   "trail_stop": 0.765126602494806,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "USDJPY-5m-1798031400000",
@@ -533566,7 +533566,7 @@
   "edge": false,
   "trail_stop": 161.81958199227662,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "GBPUSD-5m-1798031400000",
@@ -533706,7 +533706,7 @@
   "edge": false,
   "trail_stop": 1.2745571826150048,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "XAUUSD-5m-1798032600000",
@@ -534278,7 +534278,7 @@
   "edge": false,
   "trail_stop": 0.865876,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XRPUSD-1h-1798030800000",
@@ -534647,7 +534647,7 @@
    "Squeeze momentum breakout",
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 207.07482629279184,
@@ -534699,7 +534699,10 @@
   "edge": false,
   "trail_stop": 46926.922,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T16:15+01:00"
  },
  {
   "id": "XAUUSD-1h-1798034400000",
@@ -534836,6 +534839,144 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 3601.841,
+  "tp1_hit": false,
+  "bars_open": 0
+ },
+ {
+  "id": "BTCUSD-15m-1798038000000",
+  "logged": "2026-12-23T16:15+01:00",
+  "bar_t": 1798038000000,
+  "bar_time": "Wed 23 Dec 16:00",
+  "sym": "BTCUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -40,
+  "entry": 46476.21,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 46819.519,
+  "tp": [
+   46132.901,
+   45789.593,
+   45446.284
+  ],
+  "inv": 47413.72,
+  "votes": [
+   0,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.44,
+   2.0,
+   0.34,
+   1.43,
+   1.52,
+   1.44,
+   1.84,
+   1.18,
+   1.73,
+   0.85,
+   0.0,
+   0.56,
+   1.06,
+   0.23,
+   0.0,
+   0.97,
+   0.42,
+   1.36,
+   0.03,
+   0.81,
+   0.24,
+   0.0,
+   1.15,
+   0.66,
+   0.63,
+   0.6,
+   1.35
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Range mean reversion",
+   "Keltner volatility breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 228.87237573205024,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 77,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 46442.11318378,
+    "side200": 1,
+    "stack": 0,
+    "st": -1,
+    "dh": 47413.72,
+    "dl": 46259.01,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
