@@ -527666,7 +527666,7 @@
   "edge": false,
   "trail_stop": 1496.934,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURUSD-5m-1797995100000",
@@ -528085,7 +528085,7 @@
   "edge": false,
   "trail_stop": 1511.396,
   "tp1_hit": false,
-  "bars_open": 24
+  "bars_open": 25
  },
  {
   "id": "XAUUSD-15m-1798004700000",
@@ -530337,7 +530337,7 @@
   "edge": false,
   "trail_stop": 58.63789,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "GBPUSD-15m-1798011900000",
@@ -531746,7 +531746,7 @@
   "edge": false,
   "trail_stop": 161.681,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "USDJPY-5m-1798022100000",
@@ -531885,7 +531885,7 @@
   "edge": false,
   "trail_stop": 161.694,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "GBPUSD-5m-1798022100000",
@@ -532024,6 +532024,272 @@
   "edge": false,
   "trail_stop": 1.27675,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "GBPUSD-15m-1798022700000",
+  "logged": "2026-12-23T12:05+01:00",
+  "bar_t": 1798022700000,
+  "bar_time": "Wed 23 Dec 11:45",
+  "sym": "GBPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -34,
+  "entry": 1.276129,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.277116,
+  "tp": [
+   1.275142,
+   1.274155,
+   1.273167
+  ],
+  "inv": 1.278527,
+  "votes": [
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.18,
+   0.47,
+   1.0,
+   0.15,
+   1.09,
+   1.01,
+   0.93,
+   0.84,
+   0.86,
+   0.88,
+   0.06,
+   0.0,
+   0.48,
+   1.36,
+   0.0,
+   0.0,
+   0.85,
+   0.72,
+   1.02,
+   0.0,
+   0.55,
+   0.91,
+   0.0,
+   0.23,
+   0.66,
+   0.58,
+   0.25,
+   1.32
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0006580720666957657,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 69,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.27789341,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 1.27852714,
+    "dl": 1.2753638,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "GBPUSD-1h-1798020000000",
+  "logged": "2026-12-23T12:05+01:00",
+  "bar_t": 1798020000000,
+  "bar_time": "Wed 23 Dec 11:00",
+  "sym": "GBPUSD",
+  "tf": "1h",
+  "side": "short",
+  "score": -81,
+  "entry": 1.276129,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.277898,
+  "tp": [
+   1.274359,
+   1.272589,
+   1.27082
+  ],
+  "inv": 1.280082,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.48,
+   0.38,
+   1.11,
+   0.44,
+   0.54,
+   1.17,
+   0.98,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.68,
+   0.0,
+   0.0,
+   0.61,
+   0.46,
+   1.58,
+   0.23,
+   0.37,
+   0.91,
+   0.0,
+   0.18,
+   0.66,
+   0.58,
+   0.68,
+   1.18
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0011797695849811312,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 23,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.28241271,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1.28019667,
+    "dl": 1.2753638,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
