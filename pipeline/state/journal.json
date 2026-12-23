@@ -528085,7 +528085,7 @@
   "edge": false,
   "trail_stop": 1511.396,
   "tp1_hit": false,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "XAUUSD-15m-1798004700000",
@@ -530337,7 +530337,7 @@
   "edge": false,
   "trail_stop": 58.63789,
   "tp1_hit": false,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "GBPUSD-15m-1798011900000",
@@ -531746,7 +531746,7 @@
   "edge": false,
   "trail_stop": 161.681,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "USDJPY-5m-1798022100000",
@@ -531885,7 +531885,7 @@
   "edge": false,
   "trail_stop": 161.743,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 25
  },
  {
   "id": "GBPUSD-5m-1798022100000",
@@ -531972,7 +531972,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003707338551034848,
@@ -532024,7 +532024,10 @@
   "edge": false,
   "trail_stop": 1.276194,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 23,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-23T13:45+01:00"
  },
  {
   "id": "GBPUSD-15m-1798022700000",
@@ -532160,7 +532163,7 @@
   "edge": false,
   "trail_stop": 1.277116,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "GBPUSD-1h-1798020000000",
@@ -532430,7 +532433,7 @@
   "edge": true,
   "trail_stop": 1.068978,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-15m-1798025400000",
@@ -532705,7 +532708,7 @@
   "edge": false,
   "trail_stop": 1.068148,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 5
  },
  {
   "id": "USDCHF-15m-1798028100000",
@@ -532837,6 +532840,148 @@
     "d1": 1,
     "dgate": false,
     "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.865891,
+  "tp1_hit": false,
+  "bars_open": 1
+ },
+ {
+  "id": "XAUUSD-5m-1798029600000",
+  "logged": "2026-12-23T13:45+01:00",
+  "bar_t": 1798029600000,
+  "bar_time": "Wed 23 Dec 13:40",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -57,
+  "entry": 3600.897,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3604.795,
+  "tp": [
+   3597.0,
+   3593.102,
+   3589.204
+  ],
+  "inv": 3605.553,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.0,
+   1.35,
+   1.0,
+   0.04,
+   0.78,
+   1.46,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.57,
+   1.0,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   1.03,
+   0.45,
+   0.0,
+   0.03,
+   0.0,
+   0.58,
+   0.76,
+   0.73,
+   0.45,
+   1.23
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Wyckoff spring / upthrust",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 2.5983711944584216,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 27,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 3595.66394,
+    "hi": 3605.55255,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3601.2232478,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 3610.23864,
+    "dl": 3595.66394,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
     "vxgate": false
    },
    "pat": []
