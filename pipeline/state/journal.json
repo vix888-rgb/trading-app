@@ -527666,7 +527666,7 @@
   "edge": false,
   "trail_stop": 1496.934,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "EURUSD-5m-1797995100000",
@@ -528085,7 +528085,7 @@
   "edge": false,
   "trail_stop": 1511.396,
   "tp1_hit": false,
-  "bars_open": 32
+  "bars_open": 33
  },
  {
   "id": "XAUUSD-15m-1798004700000",
@@ -530337,7 +530337,7 @@
   "edge": false,
   "trail_stop": 58.63789,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "GBPUSD-15m-1798011900000",
@@ -531746,7 +531746,7 @@
   "edge": false,
   "trail_stop": 161.681,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "USDJPY-5m-1798022100000",
@@ -531830,7 +531830,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.032450442921313286,
@@ -531885,7 +531885,10 @@
   "edge": false,
   "trail_stop": 161.743,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 27,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-23T14:05+01:00"
  },
  {
   "id": "GBPUSD-5m-1798022100000",
@@ -532163,7 +532166,7 @@
   "edge": false,
   "trail_stop": 1.277116,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-1h-1798020000000",
@@ -532299,7 +532302,7 @@
   "edge": false,
   "trail_stop": 1.277898,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "EURUSD-15m-1798025400000",
@@ -532433,7 +532436,7 @@
   "edge": true,
   "trail_stop": 1.068978,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XRPUSD-15m-1798025400000",
@@ -532850,7 +532853,7 @@
   "edge": false,
   "trail_stop": 0.865891,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "XAUUSD-5m-1798029600000",
@@ -532992,7 +532995,7 @@
   "edge": false,
   "trail_stop": 3604.795,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1798030200000",
@@ -533113,6 +533116,282 @@
     "dh": 1.06871855,
     "dl": 1.06769156,
     "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.06846,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "SOLUSD-1h-1798027200000",
+  "logged": "2026-12-23T14:05+01:00",
+  "bar_t": 1798027200000,
+  "bar_time": "Wed 23 Dec 13:00",
+  "sym": "SOLUSD",
+  "tf": "1h",
+  "side": "long",
+  "score": 35,
+  "entry": 59.09,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 58.05663,
+  "tp": [
+   60.12337,
+   61.15673,
+   62.1901
+  ],
+  "inv": 58.05,
+  "votes": [
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.96,
+   1.21,
+   0.0,
+   0.89,
+   0.97,
+   0.88,
+   0.84,
+   1.35,
+   0.88,
+   0.84,
+   0.6,
+   0.15,
+   1.85,
+   0.18,
+   0.0,
+   0.81,
+   0.42,
+   0.81,
+   0.0,
+   0.28,
+   0.57,
+   0.4,
+   0.52,
+   1.13,
+   0.68,
+   0.25,
+   1.02
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.6889114904509942,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 74,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 58.77,
+    "hi": 59.43,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 58.79,
+    "hi": 59.29
+   },
+   "news": {
+    "on": true,
+    "title": "Core PCE Price Index m/m",
+    "at": "2026-12-23T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 58.28836006,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 62.49,
+    "dl": 56.82,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "XRPUSD-15m-1798029900000",
+  "logged": "2026-12-23T14:05+01:00",
+  "bar_t": 1798029900000,
+  "bar_time": "Wed 23 Dec 13:45",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -51,
+  "entry": 0.7664,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.770685,
+  "tp": [
+   0.762115,
+   0.75783,
+   0.753545
+  ],
+  "inv": 0.7757,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   -1,
+   1,
+   1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.86,
+   2.0,
+   0.0,
+   0.79,
+   1.42,
+   1.71,
+   1.84,
+   1.23,
+   1.73,
+   0.03,
+   0.0,
+   0.0,
+   1.29,
+   0.0,
+   0.0,
+   1.61,
+   0.6,
+   1.71,
+   0.0,
+   0.0,
+   0.24,
+   0.0,
+   0.78,
+   1.31,
+   1.25,
+   0.25,
+   1.71
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0028566506237014877,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 29,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "Core PCE Price Index m/m",
+    "at": "2026-12-23T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.76220916,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 0.7757,
+    "dl": 0.7641,
+    "brk": 0,
     "sqz": "off",
     "mom": -1,
     "sess": true,
