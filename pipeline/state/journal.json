@@ -527751,7 +527751,7 @@
    "Range mean reversion",
    "AB=CD (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00014655556526961652,
@@ -527806,7 +527806,10 @@
   "edge": false,
   "trail_stop": 1.068391870111115,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 5.64,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-23T08:14+01:00"
  },
  {
   "id": "XAUUSD-5m-1797997500000",
@@ -528870,7 +528873,7 @@
    "Trend-follow + ADX filter",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00023602967085528797,
@@ -528922,6 +528925,9 @@
   "edge": false,
   "trail_stop": 1.276629,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T08:14+01:00"
  }
 ]
