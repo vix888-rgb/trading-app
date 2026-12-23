@@ -528085,7 +528085,7 @@
   "edge": false,
   "trail_stop": 1511.396,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 15
  },
  {
   "id": "XAUUSD-15m-1798004700000",
@@ -529205,9 +529205,9 @@
    "pat": []
   },
   "edge": true,
-  "trail_stop": 1.068833,
+  "trail_stop": 1.0687738895345535,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XRPUSD-5m-1798010100000",
@@ -529345,7 +529345,7 @@
   "edge": false,
   "trail_stop": 0.7693417879016228,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "USDJPY-5m-1798010700000",
@@ -529763,7 +529763,7 @@
   "edge": false,
   "trail_stop": 47185.021,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "EURUSD-5m-1798011900000",
@@ -529990,7 +529990,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.03099011496976683,
@@ -530045,7 +530045,10 @@
   "edge": false,
   "trail_stop": 161.703,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-23T09:34+01:00"
  },
  {
   "id": "SOLUSD-5m-1798011900000",
@@ -530181,9 +530184,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 58.82709,
-  "tp1_hit": false,
-  "bars_open": 6
+  "trail_stop": 59.07,
+  "tp1_hit": true,
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-15m-1798011000000",
@@ -530322,7 +530325,7 @@
   "edge": false,
   "trail_stop": 58.63789,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "GBPUSD-15m-1798011900000",
@@ -530462,7 +530465,7 @@
   "edge": false,
   "trail_stop": 1.276748,
   "tp1_hit": true,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "EURUSD-5m-1798013100000",
@@ -530599,7 +530602,7 @@
   "edge": false,
   "trail_stop": 1.068148,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "GBPUSD-5m-1798013100000",
@@ -530739,6 +530742,140 @@
   "edge": false,
   "trail_stop": 1.276336,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "USDJPY-5m-1798014300000",
+  "logged": "2026-12-23T09:34+01:00",
+  "bar_t": 1798014300000,
+  "bar_time": "Wed 23 Dec 09:25",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 78,
+  "entry": 161.723,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.666,
+  "tp": [
+   161.78,
+   161.837,
+   161.894
+  ],
+  "inv": 161.675,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.38,
+   1.0,
+   0.0,
+   0.43,
+   0.97,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   0.81,
+   0.0,
+   0.06,
+   0.03,
+   0.15,
+   0.14,
+   0.67,
+   0.69,
+   0.37,
+   0.91
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.037928165336999206,
+  "filters": {
+   "carry": 2.91,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 70,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 161.67500305,
+    "hi": 161.7769928,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.65075134,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 161.7769928,
+    "dl": 161.61799622,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
