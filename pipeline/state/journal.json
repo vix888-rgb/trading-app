@@ -532399,7 +532399,7 @@
    0.91
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0004774052430130969,
@@ -532451,7 +532451,10 @@
   "edge": true,
   "trail_stop": 1.068262,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 0.64,
+  "exit": "time exit",
+  "closed_at": "2026-12-24T00:47+01:00"
  },
  {
   "id": "XRPUSD-15m-1798025400000",
@@ -537775,7 +537778,7 @@
   "edge": false,
   "trail_stop": 58.46777,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "BTCUSD-5m-1798063200000",
@@ -538751,7 +538754,7 @@
   "edge": false,
   "trail_stop": 161.752,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1798067400000",
@@ -538885,7 +538888,7 @@
   "edge": false,
   "trail_stop": 0.771472,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "ETHUSD-5m-1798068600000",
@@ -539016,7 +539019,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1520.649,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "ETHUSD-15m-1798067700000",
@@ -539150,6 +539156,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1513.174,
+  "tp1_hit": false,
+  "bars_open": 1
  }
 ]
