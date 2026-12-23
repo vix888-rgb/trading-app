@@ -527666,7 +527666,7 @@
   "edge": false,
   "trail_stop": 1496.934,
   "tp1_hit": false,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "EURUSD-5m-1797995100000",
@@ -528085,7 +528085,7 @@
   "edge": false,
   "trail_stop": 1511.396,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "XAUUSD-15m-1798004700000",
@@ -529152,7 +529152,7 @@
    0.91
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003275334817371392,
@@ -529207,7 +529207,10 @@
   "edge": true,
   "trail_stop": 1.0687738895345535,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": 0.12,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-23T10:04+01:00"
  },
  {
   "id": "XRPUSD-5m-1798010100000",
@@ -529345,7 +529348,7 @@
   "edge": false,
   "trail_stop": 0.7693417879016228,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "USDJPY-5m-1798010700000",
@@ -529763,7 +529766,7 @@
   "edge": false,
   "trail_stop": 47185.021,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "EURUSD-5m-1798011900000",
@@ -530328,7 +530331,7 @@
   "edge": false,
   "trail_stop": 58.63789,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "GBPUSD-15m-1798011900000",
@@ -530891,7 +530894,7 @@
   "edge": false,
   "trail_stop": 161.723,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-5m-1798014900000",
@@ -531027,7 +531030,7 @@
   "edge": false,
   "trail_stop": 58.78177,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "GBPUSD-5m-1798014900000",
@@ -531109,7 +531112,7 @@
    1.19
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00037129382076882934,
@@ -531161,7 +531164,10 @@
   "edge": false,
   "trail_stop": 1.277142,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T10:04+01:00"
  },
  {
   "id": "USDCHF-15m-1798014600000",
@@ -531298,7 +531304,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.865538,
+  "tp1_hit": false,
+  "bars_open": 1
  },
  {
   "id": "GBPUSD-15m-1798014600000",
@@ -531434,6 +531443,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.27781,
+  "tp1_hit": false,
+  "bars_open": 1
  }
 ]
