@@ -355,6 +355,9 @@ def panel(df, state_dir=None, now_ms=None, tf="15m", sym=SYM):
     return out
 
 SENT_NAME = "tl_alerts_sent.json"
+# An ENTRY alert is only useful while the break is new. The bar window slides, so the one-position and daily-cap
+# path can re-admit a days-old break that was never pushed; such a row is recorded as seen, not sent.
+ENTRY_FRESH_MS = 45 * 60 * 1000
 
 def px(x):
     return f"{float(x):.2f}"
@@ -452,6 +455,7 @@ def entry_candidates(d, tf):
     """Confirmed breaks that pass the same session, daily cap, and one-position rules as the panel."""
     step = TF_STEP[tf]
     found, seen = [], set()
+    last_close = int(d.t.iloc[-1]) + step
     for r in run(d, step):
         if r.get("status") == "skipped" or r.get("a_t") is None or r.get("entry") is None:
             continue
@@ -463,6 +467,7 @@ def entry_candidates(d, tf):
             "id": eid, "tf": tf, "kind": "entry", "side": r["side"], "priority": priority_for(tf, "entry"),
             "title": f"{alert_prefix(tf)} ENTRY {r['side']} XAUUSD",
             "body": entry_message(tf, r["side"], r["entry"], r["sl"]),
+            "stale": last_close - (int(r["bar_t"]) + step) > ENTRY_FRESH_MS,
         })
     return found
 
@@ -525,7 +530,13 @@ def dispatch(frames, state_dir, send_fn=None):
     if send_fn is None:
         send_fn = _ntfy
     delivered = []
+    old = [it["id"] for it in fresh if it.get("stale")]
+    if old:
+        sent.update(old)
+        _save_sent(path, sent)
     for it in fresh:
+        if it.get("stale"):
+            continue
         send_fn(it)
         sent.add(it["id"])
         _save_sent(path, sent)

@@ -1,4 +1,5 @@
 """Trendline break (display-only module): causality, exit model, 5m log isolation from 15m and from the alert logic."""
+import unittest.mock
 import os, sys, json, tempfile, unittest
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -183,6 +184,7 @@ class TLAlerts(unittest.TestCase):
         self.assertLess({"min": 1, "low": 2, "default": 3, "high": 4}[five[0]["priority"]],
                         {"min": 1, "low": 2, "default": 3, "high": 4}[got[0]["priority"]])
 
+    @unittest.mock.patch.object(T, "ENTRY_FRESH_MS", 10**15)  # synthetic breaks sit far from the last bar
     def test_dedup_and_seed_no_storm(self):
         df = swing_frame(cross=True)
         state = tempfile.mkdtemp()
@@ -215,6 +217,7 @@ class TLAlerts(unittest.TestCase):
         self.assertGreater(len(json.load(open(os.path.join(storm, "tl_alerts_sent.json")))["ids"]), 0)
         self.assertFalse(os.path.exists(os.path.join(storm, "alerts_sent.json")))
 
+    @unittest.mock.patch.object(T, "ENTRY_FRESH_MS", 10**15)  # synthetic breaks sit far from the last bar
     def test_nongold_is_display_only_and_never_alerted(self):
         df = series(n=420)
         state = tempfile.mkdtemp()
@@ -314,4 +317,17 @@ class TLSetups(unittest.TestCase):
         gates = T.trade_gates(d, step, [{"status": "active", "bar_t": int(df.t.iloc[-1])}] * 3)
         self.assertTrue(gates["cap"])
         self.assertTrue(gates["busy"])
+    def test_stale_entry_recorded_not_sent(self):
+        import json, os, tempfile
+        from unittest import mock
+        mk = lambda i, stale: {"id": i, "tf": "5m", "kind": "entry", "side": "BUY", "priority": "low", "title": i, "body": i, "stale": stale}
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, T.SENT_NAME)
+            json.dump({"v": 1, "ids": []}, open(path, "w"))
+            got = []
+            with mock.patch.object(T, "collect_alerts", return_value=[mk("old", True), mk("new", False)]):
+                T.dispatch({}, td, got.append)
+                T.dispatch({}, td, got.append)
+            self.assertEqual([g["id"] for g in got], ["new"])
+            self.assertEqual(json.load(open(path))["ids"], ["new", "old"])
 if __name__ == "__main__": unittest.main()
