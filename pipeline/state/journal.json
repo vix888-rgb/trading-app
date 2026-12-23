@@ -531755,7 +531755,7 @@
   "edge": false,
   "trail_stop": 161.76,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 28
  },
  {
   "id": "USDJPY-5m-1798022100000",
@@ -532175,7 +532175,7 @@
   "edge": false,
   "trail_stop": 1.2756581585899642,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 25
  },
  {
   "id": "GBPUSD-1h-1798020000000",
@@ -532445,7 +532445,7 @@
   "edge": true,
   "trail_stop": 1.068262,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-15m-1798025400000",
@@ -533518,7 +533518,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.027854440895684902,
@@ -533575,7 +533575,10 @@
   "edge": false,
   "trail_stop": 161.83758736337037,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 2.45,
+  "exit": "time exit",
+  "closed_at": "2026-12-23T18:15+01:00"
  },
  {
   "id": "GBPUSD-5m-1798031400000",
@@ -535273,7 +535276,7 @@
   "edge": false,
   "trail_stop": 47038.551,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XAUUSD-15m-1798041600000",
@@ -535546,7 +535549,7 @@
   "edge": false,
   "trail_stop": 3599.336,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "USDCHF-5m-1798044600000",
@@ -535630,7 +535633,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00035434914341527565,
@@ -535682,7 +535685,10 @@
   "edge": false,
   "trail_stop": 0.866288,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T18:15+01:00"
  },
  {
   "id": "USDCHF-15m-1798044300000",
@@ -535816,7 +535822,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.865592,
+  "tp1_hit": false,
+  "bars_open": 1
  },
  {
   "id": "XRPUSD-15m-1798044300000",
@@ -535941,6 +535950,145 @@
     "gate": false,
     "sgate": false,
     "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.76747,
+  "tp1_hit": false,
+  "bars_open": 1
+ },
+ {
+  "id": "USDJPY-5m-1798045800000",
+  "logged": "2026-12-23T18:15+01:00",
+  "bar_t": 1798045800000,
+  "bar_time": "Wed 23 Dec 18:10",
+  "sym": "USDJPY",
+  "tf": "5m",
+  "side": "long",
+  "score": 27,
+  "entry": 161.885,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.844,
+  "tp": [
+   161.926,
+   161.966,
+   162.007
+  ],
+  "inv": 161.832,
+  "votes": [
+   0,
+   -1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   0.38,
+   1.0,
+   0.0,
+   0.43,
+   0.97,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   0.81,
+   0.0,
+   0.06,
+   0.03,
+   0.15,
+   0.14,
+   0.67,
+   0.69,
+   0.37,
+   0.91
+  ],
+  "strategies": [
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.02713293867629985,
+  "filters": {
+   "carry": 2.91,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 20,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 161.87199402,
+    "hi": 161.92799377,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.7638766,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 161.94900513,
+    "dl": 161.83999634,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
     "dgate": false,
     "vx": false,
     "vxgate": false
