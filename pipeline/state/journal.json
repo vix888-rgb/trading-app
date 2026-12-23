@@ -529296,7 +529296,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0015895530245943036,
@@ -529348,7 +529348,10 @@
   "edge": false,
   "trail_stop": 0.7693417879016228,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 32,
+  "R": 0.1,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-23T11:14+01:00"
  },
  {
   "id": "USDJPY-5m-1798010700000",
@@ -531036,7 +531039,7 @@
   "edge": false,
   "trail_stop": 58.78177,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "GBPUSD-5m-1798014900000",
@@ -531597,6 +531600,6 @@
   "edge": false,
   "trail_stop": 161.729,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  }
 ]
