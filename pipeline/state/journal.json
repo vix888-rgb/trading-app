@@ -538279,7 +538279,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0018552010814109812,
@@ -538331,7 +538331,10 @@
   "edge": false,
   "trail_stop": 0.773217,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T23:56+01:00"
  },
  {
   "id": "ETHUSD-5m-1798064400000",
@@ -538413,7 +538416,7 @@
    1.35
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.584728877773179,
@@ -538465,7 +538468,10 @@
   "edge": false,
   "trail_stop": 1520.503,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T23:56+01:00"
  },
  {
   "id": "BTCUSD-5m-1798065600000",
@@ -538547,7 +538553,7 @@
    1.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 101.40298630256876,
@@ -538596,6 +538602,11 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 46944.466,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-23T23:56+01:00"
  }
 ]
