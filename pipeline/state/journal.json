@@ -527666,7 +527666,7 @@
   "edge": false,
   "trail_stop": 1496.934,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "EURUSD-5m-1797995100000",
@@ -531752,7 +531752,7 @@
   "edge": false,
   "trail_stop": 161.76,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 15
  },
  {
   "id": "USDJPY-5m-1798022100000",
@@ -532172,7 +532172,7 @@
   "edge": false,
   "trail_stop": 1.276129,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "GBPUSD-1h-1798020000000",
@@ -532306,9 +532306,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.277898,
-  "tp1_hit": false,
-  "bars_open": 2
+  "trail_stop": 1.276129,
+  "tp1_hit": true,
+  "bars_open": 3
  },
  {
   "id": "EURUSD-15m-1798025400000",
@@ -532440,9 +532440,9 @@
    "pat": []
   },
   "edge": true,
-  "trail_stop": 1.068978,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 1.068262,
+  "tp1_hit": true,
+  "bars_open": 9
  },
  {
   "id": "XRPUSD-15m-1798025400000",
@@ -533141,9 +533141,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.068148,
+  "trail_stop": 1.067725563419322,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "SOLUSD-1h-1798027200000",
@@ -533286,7 +533286,7 @@
   "edge": false,
   "trail_stop": 58.05663,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  },
  {
   "id": "XRPUSD-15m-1798029900000",
@@ -533422,7 +533422,7 @@
   "edge": false,
   "trail_stop": 0.7664,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "USDJPY-5m-1798031400000",
@@ -533563,7 +533563,7 @@
   "edge": false,
   "trail_stop": 161.782,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "GBPUSD-5m-1798031400000",
@@ -533701,9 +533701,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.2755633090188134,
+  "trail_stop": 1.2753196452309716,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XAUUSD-5m-1798032600000",
@@ -533842,9 +533842,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3595.1746616940673,
+  "trail_stop": 3588.5153916940676,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XAUUSD-15m-1798032600000",
@@ -533987,8 +533987,415 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3598.178,
-  "tp1_hit": false,
-  "bars_open": 0
+  "trail_stop": 3589.18,
+  "tp1_hit": true,
+  "bars_open": 1
+ },
+ {
+  "id": "EURUSD-1h-1798030800000",
+  "logged": "2026-12-23T15:05+01:00",
+  "bar_t": 1798030800000,
+  "bar_time": "Wed 23 Dec 14:00",
+  "sym": "EURUSD",
+  "tf": "1h",
+  "side": "short",
+  "score": -80,
+  "entry": 1.067122,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.068468,
+  "tp": [
+   1.065776,
+   1.064431,
+   1.063085
+  ],
+  "inv": 1.069862,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.5,
+   0.38,
+   1.15,
+   0.54,
+   0.74,
+   1.18,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.18,
+   1.91,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   0.81,
+   0.35,
+   0.0,
+   0.03,
+   0.12,
+   0.4,
+   0.66,
+   0.58,
+   0.25,
+   0.91
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0008970344107797384,
+  "filters": {
+   "carry": -1.64,
+   "carryDir": -1,
+   "vol": true,
+   "atrPct": 23,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "Core PCE Price Index m/m",
+    "at": "2026-12-23T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.0730839,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1.07077849,
+    "dl": 1.06746376,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "USDCHF-15m-1798033500000",
+  "logged": "2026-12-23T15:05+01:00",
+  "bar_t": 1798033500000,
+  "bar_time": "Wed 23 Dec 14:45",
+  "sym": "USDCHF",
+  "tf": "15m",
+  "side": "long",
+  "score": 45,
+  "entry": 0.86667,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.865876,
+  "tp": [
+   0.867464,
+   0.868258,
+   0.869052
+  ],
+  "inv": 0.86547,
+  "votes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.34,
+   0.38,
+   1.22,
+   0.0,
+   0.43,
+   0.99,
+   1.26,
+   0.89,
+   0.86,
+   0.88,
+   0.0,
+   0.23,
+   0.52,
+   1.4,
+   0.15,
+   0.0,
+   0.61,
+   0.42,
+   0.92,
+   0.23,
+   0.12,
+   0.29,
+   0.0,
+   0.14,
+   0.66,
+   0.58,
+   0.25,
+   1.24
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0005294338877808586,
+  "filters": {
+   "carry": 4.18,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 45,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 0.86546999,
+    "hi": 0.86680001,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "Core PCE Price Index m/m",
+    "at": "2026-12-23T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.86589786,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.86680001,
+    "dl": 0.86546999,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "XRPUSD-1h-1798030800000",
+  "logged": "2026-12-23T15:05+01:00",
+  "bar_t": 1798030800000,
+  "bar_time": "Wed 23 Dec 14:00",
+  "sym": "XRPUSD",
+  "tf": "1h",
+  "side": "short",
+  "score": -46,
+  "entry": 0.7584,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.769929,
+  "tp": [
+   0.746871,
+   0.735341,
+   0.723812
+  ],
+  "inv": 0.7757,
+  "votes": [
+   0,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.46,
+   0.82,
+   1.49,
+   0.0,
+   0.7,
+   1.12,
+   1.11,
+   1.03,
+   1.0,
+   1.17,
+   0.0,
+   0.0,
+   0.0,
+   1.98,
+   0.0,
+   0.0,
+   0.61,
+   0.74,
+   1.17,
+   0.0,
+   0.04,
+   1.03,
+   0.0,
+   0.66,
+   1.17,
+   0.91,
+   0.25,
+   1.6
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.007686308423077458,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 76,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "Core PCE Price Index m/m",
+    "at": "2026-12-23T08:30:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.76812177,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 0.8013,
+    "dl": 0.7355,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
