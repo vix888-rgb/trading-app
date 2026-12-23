@@ -532126,7 +532126,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0006580720666957657,
@@ -532178,7 +532178,10 @@
   "edge": false,
   "trail_stop": 1.2756581585899642,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 0.48,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-23T23:46+01:00"
  },
  {
   "id": "GBPUSD-1h-1798020000000",
@@ -532448,7 +532451,7 @@
   "edge": true,
   "trail_stop": 1.068262,
   "tp1_hit": true,
-  "bars_open": 43
+  "bars_open": 44
  },
  {
   "id": "XRPUSD-15m-1798025400000",
@@ -536255,7 +536258,7 @@
   "edge": false,
   "trail_stop": 1516.99,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "SOLUSD-15m-1798047000000",
@@ -537769,7 +537772,7 @@
   "edge": false,
   "trail_stop": 58.46777,
   "tp1_hit": false,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "BTCUSD-5m-1798063200000",
@@ -537854,7 +537857,7 @@
    "Trend-follow + ADX filter",
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 104.68791940080561,
@@ -537906,7 +537909,10 @@
   "edge": false,
   "trail_stop": 47068.548,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T23:46+01:00"
  },
  {
   "id": "ETHUSD-5m-1798063200000",
@@ -538131,7 +538137,7 @@
    1.77
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.17914538382386203,
@@ -538183,7 +538189,10 @@
   "edge": false,
   "trail_stop": 58.99128,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-23T23:46+01:00"
  },
  {
   "id": "XRPUSD-5m-1798063200000",
@@ -538322,7 +538331,7 @@
   "edge": false,
   "trail_stop": 0.773217,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1798064400000",
@@ -538456,6 +538465,137 @@
   "edge": false,
   "trail_stop": 1520.503,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "BTCUSD-5m-1798065600000",
+  "logged": "2026-12-23T23:46+01:00",
+  "bar_t": 1798065600000,
+  "bar_time": "Wed 23 Dec 23:40",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 45,
+  "entry": 47096.57,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 46944.466,
+  "tp": [
+   47248.674,
+   47400.779,
+   47552.883
+  ],
+  "inv": 46833.9,
+  "votes": [
+   0,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.26,
+   0.57,
+   1.0,
+   0.0,
+   0.71,
+   0.97,
+   1.16,
+   0.84,
+   0.73,
+   0.72,
+   0.12,
+   0.0,
+   1.0,
+   1.0,
+   0.1,
+   0.0,
+   1.52,
+   1.42,
+   0.81,
+   1.0,
+   0.0,
+   0.03,
+   1.0,
+   0.18,
+   0.7,
+   0.58,
+   0.8,
+   1.85
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 101.40298630256876,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 48,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 46991.30784928,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 47285.25,
+    "dl": 46833.9,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
