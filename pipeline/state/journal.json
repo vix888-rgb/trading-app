@@ -537778,7 +537778,7 @@
   "edge": false,
   "trail_stop": 58.46777,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "BTCUSD-5m-1798063200000",
@@ -539168,7 +539168,7 @@
   "edge": false,
   "trail_stop": 1513.174,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-5m-1798072800000",
@@ -539589,7 +539589,7 @@
   "edge": false,
   "trail_stop": 47039.799,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDJPY-5m-1798074600000",
@@ -539726,7 +539726,7 @@
   "edge": false,
   "trail_stop": 161.775,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-5m-1798074600000",
@@ -539862,7 +539862,7 @@
   "edge": false,
   "trail_stop": 1524.953,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XAUUSD-5m-1798075200000",
@@ -539989,6 +539989,145 @@
     "gate": false,
     "sgate": false,
     "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 3614.524,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "USDJPY-15m-1798074900000",
+  "logged": "2026-12-24T02:36+01:00",
+  "bar_t": 1798074900000,
+  "bar_time": "Thu 24 Dec 02:15",
+  "sym": "USDJPY",
+  "tf": "15m",
+  "side": "long",
+  "score": 31,
+  "entry": 161.817,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 161.724,
+  "tp": [
+   161.91,
+   162.004,
+   162.097
+  ],
+  "inv": 161.705,
+  "votes": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   1.18,
+   0.68,
+   1.71,
+   0.14,
+   0.43,
+   0.97,
+   0.98,
+   1.1,
+   0.86,
+   0.88,
+   1.0,
+   0.59,
+   0.0,
+   1.73,
+   0.0,
+   0.0,
+   1.16,
+   0.42,
+   1.03,
+   0.0,
+   0.0,
+   0.68,
+   0.0,
+   0.14,
+   0.66,
+   0.62,
+   0.25,
+   0.91
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.062290894844038824,
+  "filters": {
+   "carry": 2.91,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 54,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 161.68499756,
+    "hi": 161.86199951,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 161.71811639,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 161.87199402,
+    "dl": 161.68499756,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
     "dgate": false,
     "vx": true,
     "vxgate": false
