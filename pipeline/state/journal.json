@@ -544647,7 +544647,7 @@
   "edge": false,
   "trail_stop": 48151.55,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "ETHUSD-15m-1798111800000",
@@ -544915,7 +544915,7 @@
   "edge": false,
   "trail_stop": 60.4,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1798114200000",
@@ -544999,7 +544999,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.001768745248351358,
@@ -545048,7 +545048,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.787947,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-24T13:26+01:00"
  },
  {
   "id": "XRPUSD-15m-1798113600000",
@@ -545182,6 +545187,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.7861,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
