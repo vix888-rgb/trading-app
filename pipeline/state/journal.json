@@ -532265,7 +532265,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0011797695849811312,
@@ -532317,7 +532317,10 @@
   "edge": false,
   "trail_stop": 1.276129,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-24T03:06+01:00"
  },
  {
   "id": "EURUSD-15m-1798025400000",
@@ -534107,7 +534110,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0008970344107797384,
@@ -534161,7 +534164,10 @@
   "edge": false,
   "trail_stop": 1.068468,
   "tp1_hit": false,
-  "bars_open": 11
+  "bars_open": 11,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T03:06+01:00"
  },
  {
   "id": "USDCHF-15m-1798033500000",
@@ -537092,7 +537098,7 @@
   "edge": false,
   "trail_stop": 58.49185,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "USDJPY-15m-1798055100000",
@@ -537644,7 +537650,7 @@
   "edge": false,
   "trail_stop": 1500.344,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "SOLUSD-15m-1798059600000",
@@ -537778,7 +537784,7 @@
   "edge": false,
   "trail_stop": 58.46777,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "BTCUSD-5m-1798063200000",
@@ -539168,7 +539174,7 @@
   "edge": false,
   "trail_stop": 1513.174,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "ETHUSD-5m-1798072800000",
@@ -539589,7 +539595,7 @@
   "edge": false,
   "trail_stop": 47039.799,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "USDJPY-5m-1798074600000",
@@ -539863,9 +539869,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1524.953,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 1530.46,
+  "tp1_hit": true,
+  "bars_open": 10
  },
  {
   "id": "XAUUSD-5m-1798075200000",
@@ -540143,6 +540149,6 @@
   "edge": false,
   "trail_stop": 161.724,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  }
 ]
