@@ -548523,7 +548523,7 @@
    1.19
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002679860762305919,
@@ -548578,7 +548578,10 @@
   "edge": false,
   "trail_stop": 1.280164,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-24T19:47+01:00"
  },
  {
   "id": "XRPUSD-15m-1798132500000",
@@ -548712,7 +548715,7 @@
   "edge": false,
   "trail_stop": 0.802758,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XRPUSD-5m-1798134000000",
@@ -548935,7 +548938,7 @@
   "strategies": [
    "Wyckoff spring / upthrust"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 5.487939320515357,
@@ -548990,7 +548993,10 @@
   "edge": false,
   "trail_stop": 3638.21,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T19:47+01:00"
  },
  {
   "id": "XRPUSD-1h-1798131600000",
@@ -549348,7 +549354,7 @@
    1.33
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.39903850326232987,
@@ -549400,6 +549406,9 @@
   "edge": false,
   "trail_stop": 60.44144,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T19:47+01:00"
  }
 ]
