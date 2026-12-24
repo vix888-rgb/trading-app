@@ -537101,7 +537101,7 @@
   "edge": false,
   "trail_stop": 58.49185,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "USDJPY-15m-1798055100000",
@@ -537651,9 +537651,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1500.344,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 1522.91,
+  "tp1_hit": true,
+  "bars_open": 9
  },
  {
   "id": "SOLUSD-15m-1798059600000",
@@ -537787,7 +537787,7 @@
   "edge": false,
   "trail_stop": 58.94,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 35
  },
  {
   "id": "BTCUSD-5m-1798063200000",
@@ -539177,7 +539177,7 @@
   "edge": false,
   "trail_stop": 1523.85,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "ETHUSD-5m-1798072800000",
@@ -540574,9 +540574,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3632.1553483171874,
+  "trail_stop": 3634.5529283171877,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "XRPUSD-5m-1798082400000",
@@ -540715,7 +540715,7 @@
   "edge": false,
   "trail_stop": 0.7821448505279689,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "GBPUSD-4h-1798070400000",
@@ -540998,7 +540998,7 @@
   "edge": false,
   "trail_stop": 161.79,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "ETHUSD-5m-1798089600000",
@@ -541416,7 +541416,7 @@
   "edge": false,
   "trail_stop": 47576.81,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "ETHUSD-5m-1798090800000",
@@ -541554,7 +541554,7 @@
   "edge": false,
   "trail_stop": 1541.58,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-5m-1798090800000",
@@ -541641,7 +541641,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.13011635995092813,
@@ -541693,6 +541693,144 @@
   "edge": false,
   "trail_stop": 59.5,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-24T07:06+01:00"
+ },
+ {
+  "id": "SOLUSD-5m-1798092000000",
+  "logged": "2026-12-24T07:06+01:00",
+  "bar_t": 1798092000000,
+  "bar_time": "Thu 24 Dec 07:00",
+  "sym": "SOLUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 75,
+  "entry": 59.57,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 59.36069,
+  "tp": [
+   59.77931,
+   59.98862,
+   60.19794
+  ],
+  "inv": 59.28,
+  "votes": [
+   1,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.88,
+   0.38,
+   1.34,
+   0.0,
+   0.49,
+   1.66,
+   1.87,
+   0.93,
+   0.71,
+   1.1,
+   0.0,
+   0.41,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.21,
+   0.42,
+   1.33,
+   0.0,
+   0.0,
+   0.03,
+   0.15,
+   0.43,
+   0.66,
+   0.6,
+   0.67,
+   1.77
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Keltner volatility breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.13954142431691086,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 35,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 59.0953862,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 59.8,
+    "dl": 59.06,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
