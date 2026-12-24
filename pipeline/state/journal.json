@@ -541999,7 +541999,7 @@
   "edge": false,
   "trail_stop": 161.875,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "BTCUSD-5m-1798095000000",
@@ -542822,9 +542822,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 47700.46772499358,
+  "trail_stop": 47787.12772499358,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "BTCUSD-1h-1798092000000",
@@ -544508,9 +544508,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 60.11982,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 60.33,
+  "tp1_hit": true,
+  "bars_open": 10
  },
  {
   "id": "BTCUSD-5m-1798110000000",
@@ -544644,6 +544644,137 @@
   "edge": false,
   "trail_stop": 48151.55,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
+ },
+ {
+  "id": "ETHUSD-15m-1798111800000",
+  "logged": "2026-12-24T12:46+01:00",
+  "bar_t": 1798111800000,
+  "bar_time": "Thu 24 Dec 12:30",
+  "sym": "ETHUSD",
+  "tf": "15m",
+  "side": "long",
+  "score": 57,
+  "entry": 1562.65,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1553.112,
+  "tp": [
+   1572.188,
+   1581.725,
+   1591.263
+  ],
+  "inv": 1538.69,
+  "votes": [
+   1,
+   -1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   2.0,
+   0.7,
+   2.0,
+   0.04,
+   1.38,
+   1.97,
+   1.88,
+   1.74,
+   1.71,
+   1.73,
+   0.39,
+   1.0,
+   0.54,
+   1.17,
+   0.2,
+   0.0,
+   1.27,
+   0.59,
+   1.29,
+   0.04,
+   0.88,
+   0.59,
+   0.61,
+   1.12,
+   1.33,
+   1.04,
+   0.25,
+   1.91
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 6.358436257560122,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 21,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1523.95610895,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1576.26,
+    "dl": 1538.69,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
