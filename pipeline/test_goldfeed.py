@@ -323,6 +323,30 @@ class WeekendBars(unittest.TestCase):
         self.assertTrue(goldfeed.session_closed_at(ms("2026-11-15 22:00:00+00:00")))  # Sun 17:00 ET
         self.assertFalse(goldfeed.session_closed_at(ms("2026-11-15 23:00:00+00:00")))  # Sun 18:00 ET reopen
 
+    def test_holiday_closures(self):
+        self.assertFalse(goldfeed.session_closed_at(ms("2026-12-24 18:00:00+00:00")))  # 13:00 ET, last hour
+        self.assertTrue(goldfeed.session_closed_at(ms("2026-12-24 19:00:00+00:00")))
+        self.assertTrue(goldfeed.session_closed_at(ms("2026-12-25 12:00:00+00:00")))
+        self.assertTrue(goldfeed.session_closed_at(ms("2026-12-27 22:00:00+00:00")))
+        self.assertFalse(goldfeed.session_closed_at(ms("2026-12-27 23:00:00+00:00")))  # Sun 18:00 ET reopen
+        self.assertFalse(goldfeed.session_closed_at(ms("2026-12-31 21:00:00+00:00")))
+        self.assertTrue(goldfeed.session_closed_at(ms("2026-12-31 22:00:00+00:00")))
+        self.assertTrue(goldfeed.session_closed_at(ms("2027-01-01 12:00:00+00:00")))
+        self.assertFalse(goldfeed.session_closed_at(ms("2025-12-25 23:00:00+00:00")))  # Thu 18:00 ET reopen
+        self.assertFalse(goldfeed.session_closed_at(ms("2026-12-29 12:00:00+00:00")))
+        t = pd.Series([ms("2026-12-24 18:00:00+00:00"), ms("2026-12-25 12:00:00+00:00")])
+        self.assertEqual(goldfeed.session_closed_at(t).tolist(), [False, True])
+
+    def test_flat_christmas_bars_do_not_shrink_the_1h_range(self):
+        t = pd.date_range("2026-12-23 00:00", "2026-12-28 00:00", freq="1h", tz="UTC")
+        v = [int(x.timestamp() * 1000) for x in t]
+        shut = [goldfeed.session_closed_at(x) for x in v]
+        r = [0.3 if c else 10.0 for c in shut]
+        df = pd.DataFrame({"t": v, "o": 3600.0, "h": [3600 + x for x in r], "l": 3600.0, "c": 3600.0, "v": 0.0})
+        kept = goldfeed.merge_bars(None, df)
+        self.assertEqual((kept.h - kept.l).min(), 10.0)
+        self.assertEqual(len(kept), len(df) - sum(shut))
+
     def test_weekend_hours_are_dropped_before_4h_and_daily(self):
         hours, closed = self._weekend_hours()
         now = ms("2026-11-16 18:10:00+00:00")

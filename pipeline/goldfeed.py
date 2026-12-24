@@ -245,22 +245,44 @@ def _pack(df):
 
 
 
+# Full CME gold holiday closures (New York time). Twelve Data keeps sending
+# near-flat hourly bars ($0.2-$1 range) through these, which shrinks ATR by
+# about 4x for the reopen, exactly like the weekend bars did. Extend each year
+# from https://www.cmegroup.com/trading-hours once CME publishes the hours.
+HOLIDAY_CLOSURES = tuple(
+    (pd.Timestamp(a, tz=NY), pd.Timestamp(b, tz=NY))
+    for a, b in (
+        ("2025-12-24 13:45", "2025-12-25 18:00"),
+        ("2025-12-31 17:00", "2026-01-01 18:00"),
+        ("2026-04-02 17:00", "2026-04-03 17:00"),
+        ("2026-12-24 13:45", "2026-12-25 18:00"),
+        ("2026-12-31 17:00", "2027-01-01 18:00"),
+        ("2027-03-25 17:00", "2027-03-26 17:00"),
+    )
+)
+
+
 def session_closed_at(t_ms):
-    """True when ``t_ms`` (UNIX ms) falls in Fri 17:00 ET–Sun 18:00 ET."""
+    """True when ``t_ms`` (UNIX ms) is in Fri 17:00 ET–Sun 18:00 ET or a CME holiday closure."""
     t = pd.to_datetime(t_ms, unit="ms", utc=True)
     if isinstance(t, pd.Series):
         ny = t.dt.tz_convert(NY)
         wd, hr = ny.dt.dayofweek, ny.dt.hour
-        return ((wd == 4) & (hr >= 17)) | (wd == 5) | ((wd == 6) & (hr < 18))
+        closed = ((wd == 4) & (hr >= 17)) | (wd == 5) | ((wd == 6) & (hr < 18))
+        for a, b in HOLIDAY_CLOSURES:
+            closed = closed | ((ny >= a) & (ny < b))
+        return closed
     ny = t.tz_convert(NY)
+    if any(a <= ny < b for a, b in HOLIDAY_CLOSURES):
+        return True
     return (ny.dayofweek == 4 and ny.hour >= 17) or ny.dayofweek == 5 or (ny.dayofweek == 6 and ny.hour < 18)
 
 
 def drop_closed_bars(df, step_ms=None):
-    """Drop gold weekend-closure bars and zero-range bars before indicators.
+    """Drop gold weekend- and holiday-closure bars and zero-range bars before indicators.
 
     A bar is dropped when its whole window sits inside the Friday 17:00 ET to
-    Sunday 18:00 ET close, or when high equals low. Passing ``step_ms`` keeps
+    Sunday 18:00 ET close or a holiday closure, or when high equals low. Passing ``step_ms`` keeps
     a 4h or 1D bucket that also covers the Sunday 18:00 ET reopen. 1m, 5m, and
     1h only need the open stamp: if the open is closed, the bar cannot reach
     the reopen.
