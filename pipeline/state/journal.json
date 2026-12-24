@@ -547111,7 +547111,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.029325891368054247,
@@ -547166,7 +547166,10 @@
   "edge": false,
   "trail_stop": 161.953,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 12,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-24T17:57+01:00"
  },
  {
   "id": "ETHUSD-15m-1798126200000",
@@ -547726,7 +547729,7 @@
   "edge": false,
   "trail_stop": 1572.408,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-5m-1798129200000",
@@ -547862,7 +547865,7 @@
   "edge": false,
   "trail_stop": 61.40283,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1798129200000",
@@ -547996,7 +547999,7 @@
   "edge": false,
   "trail_stop": 0.81201,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "BTCUSD-5m-1798129800000",
@@ -548130,7 +548133,7 @@
   "edge": false,
   "trail_stop": 49409.499,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "USDJPY-15m-1798129800000",
@@ -548269,6 +548272,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 161.887,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
