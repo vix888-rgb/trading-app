@@ -540524,7 +540524,7 @@
    1.23
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.0703229207030995,
@@ -540576,7 +540576,10 @@
   "edge": false,
   "trail_stop": 3645.8067783171873,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 4.37,
+  "exit": "time exit",
+  "closed_at": "2026-12-24T08:26+01:00"
  },
  {
   "id": "XRPUSD-5m-1798082400000",
@@ -541001,7 +541004,7 @@
   "edge": false,
   "trail_stop": 161.837,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "ETHUSD-5m-1798089600000",
@@ -542121,7 +542124,7 @@
   "edge": false,
   "trail_stop": 47564.4,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "ETHUSD-5m-1798095000000",
@@ -542253,9 +542256,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1539.49,
+  "trail_stop": 1539.7071821844747,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-5m-1798095000000",
@@ -542389,7 +542392,7 @@
   "edge": false,
   "trail_stop": 59.42,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1798095000000",
@@ -542521,9 +542524,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.782334,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 0.7852,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "GBPUSD-5m-1798095000000",
@@ -542608,7 +542611,7 @@
    "Turtle 20-bar breakout",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00025754957389557677,
@@ -542663,7 +542666,10 @@
   "edge": false,
   "trail_stop": 1.277199,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T08:26+01:00"
  },
  {
   "id": "BTCUSD-15m-1798094700000",
@@ -542936,5 +542942,138 @@
   "trail_stop": 47035.045,
   "tp1_hit": false,
   "bars_open": 0
+ },
+ {
+  "id": "XAUUSD-5m-1798096800000",
+  "logged": "2026-12-24T08:26+01:00",
+  "bar_t": 1798096800000,
+  "bar_time": "Thu 24 Dec 08:20",
+  "sym": "XAUUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 57,
+  "entry": 3655.305,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 3650.04,
+  "tp": [
+   3660.571,
+   3665.836,
+   3671.102
+  ],
+  "inv": 3641.604,
+  "votes": [
+   1,
+   -1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.0,
+   1.35,
+   1.0,
+   0.04,
+   0.78,
+   1.46,
+   0.88,
+   0.84,
+   0.86,
+   0.88,
+   0.0,
+   0.0,
+   0.57,
+   1.0,
+   0.0,
+   0.0,
+   0.61,
+   0.42,
+   1.03,
+   0.45,
+   0.0,
+   0.03,
+   0.0,
+   0.58,
+   0.76,
+   0.73,
+   0.45,
+   1.23
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 3.5102705518492234,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 62,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 3624.97082854,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 3662.08807,
+    "dl": 3645.24478,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
