@@ -547677,7 +547677,7 @@
   "strategies": [
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 8.021624835002942,
@@ -547729,7 +547729,10 @@
   "edge": false,
   "trail_stop": 1572.408,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 16,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T18:57+01:00"
  },
  {
   "id": "SOLUSD-5m-1798129200000",
@@ -548139,7 +548142,7 @@
   "edge": false,
   "trail_stop": 49409.499,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "USDJPY-15m-1798129800000",
@@ -548368,7 +548371,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.2603039379299134,
@@ -548420,7 +548423,10 @@
   "edge": false,
   "trail_stop": 61.02954,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T18:57+01:00"
  },
  {
   "id": "GBPUSD-5m-1798132800000",
@@ -548557,7 +548563,7 @@
   "edge": false,
   "trail_stop": 1.279762,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-15m-1798132500000",
@@ -548824,6 +548830,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.807479,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
