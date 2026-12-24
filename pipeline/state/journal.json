@@ -537784,7 +537784,7 @@
   "edge": false,
   "trail_stop": 58.46777,
   "tp1_hit": false,
-  "bars_open": 24
+  "bars_open": 25
  },
  {
   "id": "BTCUSD-5m-1798063200000",
@@ -539174,7 +539174,7 @@
   "edge": false,
   "trail_stop": 1523.85,
   "tp1_hit": true,
-  "bars_open": 15
+  "bars_open": 16
  },
  {
   "id": "ETHUSD-5m-1798072800000",
@@ -539541,7 +539541,7 @@
    "Liquidity Entry Zones",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 95.8274565477524,
@@ -539595,7 +539595,10 @@
   "edge": false,
   "trail_stop": 47039.799,
   "tp1_hit": false,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T04:36+01:00"
  },
  {
   "id": "USDJPY-5m-1798074600000",
@@ -540237,7 +540240,7 @@
    1.35
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.2144504477351035,
@@ -540292,7 +540295,10 @@
   "edge": false,
   "trail_stop": 1527.188,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-24T04:36+01:00"
  },
  {
   "id": "XAUUSD-5m-1798081200000",
@@ -540564,7 +540570,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3622.527,
+  "tp1_hit": false,
+  "bars_open": 2
  },
  {
   "id": "XRPUSD-5m-1798082400000",
@@ -540700,6 +540709,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.774042,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
