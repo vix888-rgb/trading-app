@@ -541944,7 +541944,7 @@
    "TSMOM multi-lookback trend",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.049546853617235306,
@@ -541999,7 +541999,10 @@
   "edge": false,
   "trail_stop": 161.875,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 31,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-24T15:37+01:00"
  },
  {
   "id": "BTCUSD-5m-1798095000000",
@@ -542824,7 +542827,7 @@
   "edge": false,
   "trail_stop": 48063.19772499358,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 30
  },
  {
   "id": "BTCUSD-1h-1798092000000",
@@ -544595,7 +544598,7 @@
    1.85
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 103.07218323322311,
@@ -544647,7 +544650,10 @@
   "edge": false,
   "trail_stop": 48350.44126706711,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 40,
+  "R": 1.29,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-24T15:37+01:00"
  },
  {
   "id": "ETHUSD-15m-1798111800000",
@@ -544866,7 +544872,7 @@
    1.77
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.143314701001103,
@@ -544918,7 +544924,10 @@
   "edge": false,
   "trail_stop": 60.4,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 30,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-24T15:37+01:00"
  },
  {
   "id": "XRPUSD-5m-1798114200000",
@@ -545193,7 +545202,7 @@
   "edge": false,
   "trail_stop": 0.7906,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "ETHUSD-5m-1798115400000",
@@ -546157,9 +546166,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.277953,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 1.278413,
+  "tp1_hit": true,
+  "bars_open": 6
  },
  {
   "id": "ETHUSD-15m-1798120800000",
@@ -546293,6 +546302,6 @@
   "edge": false,
   "trail_stop": 1561.775,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  }
 ]
