@@ -539128,7 +539128,7 @@
    "TSMOM multi-lookback trend",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 7.117325909300709,
@@ -539180,7 +539180,10 @@
   "edge": false,
   "trail_stop": 1547.7906963627972,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 3.66,
+  "exit": "time exit",
+  "closed_at": "2026-12-24T12:36+01:00"
  },
  {
   "id": "ETHUSD-5m-1798072800000",
@@ -541996,7 +541999,7 @@
   "edge": false,
   "trail_stop": 161.875,
   "tp1_hit": true,
-  "bars_open": 19
+  "bars_open": 20
  },
  {
   "id": "BTCUSD-5m-1798095000000",
@@ -542821,7 +542824,7 @@
   "edge": false,
   "trail_stop": 47700.46772499358,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "BTCUSD-1h-1798092000000",
@@ -544507,7 +544510,7 @@
   "edge": false,
   "trail_stop": 60.11982,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "BTCUSD-5m-1798110000000",
@@ -544639,8 +544642,8 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 47996.942,
-  "tp1_hit": false,
-  "bars_open": 4
+  "trail_stop": 48151.55,
+  "tp1_hit": true,
+  "bars_open": 6
  }
 ]
