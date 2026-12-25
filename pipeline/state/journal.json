@@ -555276,7 +555276,7 @@
    "Wyckoff spring / upthrust",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 7.03021436888961,
@@ -555330,7 +555330,10 @@
   "edge": false,
   "trail_stop": 1597.6091425244415,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": 1.46,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-25T14:17+01:00"
  },
  {
   "id": "GBPUSD-5m-1798191000000",
@@ -555689,7 +555692,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 238.63254698671537,
@@ -555741,7 +555744,10 @@
   "edge": false,
   "trail_stop": 50043.741,
   "tp1_hit": false,
-  "bars_open": 11
+  "bars_open": 11,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-25T14:17+01:00"
  },
  {
   "id": "XRPUSD-15m-1798193700000",
@@ -555828,7 +555834,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00354878078761041,
@@ -555882,7 +555888,10 @@
   "edge": false,
   "trail_stop": 0.8268,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-25T14:17+01:00"
  },
  {
   "id": "ETHUSD-5m-1798196400000",
@@ -556106,7 +556115,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.29875816916527453,
@@ -556158,7 +556167,10 @@
   "edge": false,
   "trail_stop": 61.92186,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-25T14:17+01:00"
  },
  {
   "id": "SOLUSD-5m-1798200600000",
