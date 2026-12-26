@@ -558426,7 +558426,7 @@
   "edge": false,
   "trail_stop": 49484.846,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "ETHUSD-15m-1798236900000",
@@ -558841,7 +558841,7 @@
   "edge": false,
   "trail_stop": 49662.363,
   "tp1_hit": false,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "ETHUSD-5m-1798238400000",
@@ -559401,5 +559401,139 @@
   "R": -1.0,
   "exit": "stop",
   "closed_at": "2026-12-26T01:37+01:00"
+ },
+ {
+  "id": "XRPUSD-5m-1798245600000",
+  "logged": "2026-12-26T01:47+01:00",
+  "bar_t": 1798245600000,
+  "bar_time": "Sat 26 Dec 01:40",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "long",
+  "score": 53,
+  "entry": 0.8192,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.816769,
+  "tp": [
+   0.821631,
+   0.824062,
+   0.826494
+  ],
+  "inv": 0.8136,
+  "votes": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.88,
+   0.38,
+   1.45,
+   0.38,
+   0.43,
+   1.21,
+   1.72,
+   0.88,
+   1.21,
+   1.23,
+   0.0,
+   0.0,
+   0.47,
+   1.11,
+   0.0,
+   0.0,
+   0.85,
+   0.93,
+   0.84,
+   0.0,
+   0.0,
+   0.03,
+   0.15,
+   0.15,
+   0.66,
+   0.58,
+   0.28,
+   1.54
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0016207906932932527,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 22,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.81575086,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.8209,
+    "dl": 0.8136,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
