@@ -330,4 +330,21 @@ class TLSetups(unittest.TestCase):
                 T.dispatch({}, td, got.append)
             self.assertEqual([g["id"] for g in got], ["new"])
             self.assertEqual(json.load(open(path))["ids"], ["new", "old"])
+    def test_readmitted_old_break_stays_out_of_the_forward_log(self):
+        step = T.STEP_MS; now = 1_800_000_000_000 // step * step
+        row = lambda b, st="sl", R=-1.0: {"bar_t": b, "side": "BUY", "status": st, "hits": 0, "entry": 1.0, "sl": 0.5, "risk": 0.5, "R": R}
+        fresh, old = now - 2 * step, now - 40 * step
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "tl15_log.json")
+            json.dump({"since": now - 100 * step, "since_txt": "x", "trades": {}}, open(path, "w"))
+            log = T.update_log(path, [row(old), row(fresh, "active", 0.2)], now, last_close=now)
+            self.assertEqual(list(log["trades"]), [str(fresh)])
+            # A trade logged while fresh keeps updating after it ages.
+            log = T.update_log(path, [row(fresh, "tp3", 3.0)], now + 50 * step, last_close=now + 50 * step)
+            self.assertEqual(log["trades"][str(fresh)]["status"], "tp3")
+            self.assertEqual(log["stats"]["n"], 1)
+            # Trades listed in tl_late.json stay in the log and leave the stats.
+            json.dump({"tl15_log.json": [str(fresh)]}, open(os.path.join(td, T.LATE_NAME), "w"))
+            log = T.update_log(path, [], now, last_close=now)
+            self.assertEqual((len(log["trades"]), log["stats"]["n"]), (1, 0))
 if __name__ == "__main__": unittest.main()

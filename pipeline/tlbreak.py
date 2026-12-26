@@ -204,7 +204,14 @@ def public_row(r, step_ms=None, digits=2, money=True):
     if r.get("exit_t"): o["x"] = fmt_t(r["exit_t"] + step_ms)
     return o
 
-def update_log(path, rows, now_ms, step_ms=None, tf="15m", sym=SYM, digits=2, money=True):
+def late_ids(path):
+    """Trades that entered an old log late (found from git history, 26 Dec 2026). They stay in the log and leave its stats."""
+    try: return set(json.load(open(os.path.join(os.path.dirname(path), LATE_NAME))).get(os.path.basename(path), []))
+    except Exception: return set()
+
+def update_log(path, rows, now_ms, step_ms=None, tf="15m", sym=SYM, digits=2, money=True, last_close=None):
+    """last_close: close time of the newest closed bar. A new trade whose signal bar closed more than ENTRY_FRESH_MS before it was
+    never seen live (the sliding bar window re-admitted it), so it is not added to the forward log."""
     step_ms = STEP_MS if step_ms is None else int(step_ms)
     if sym == SYM:
         note = f"forward log of the display-only {tf} trendline break (gold); R and $ at 0.02 lot include a $0.30 spread"
@@ -219,10 +226,12 @@ def update_log(path, rows, now_ms, step_ms=None, tf="15m", sym=SYM, digits=2, mo
         if r["status"] in ("skipped",) or r["bar_t"] < log["since"] - step_ms: continue   # forward only: signal candle must be at/after the first scan
         key = str(r["bar_t"]); old = tr.get(key)
         if old and old.get("status") not in ("pending", "active"): continue            # closed trades are final
+        if old is None and last_close is not None and last_close - (r["bar_t"] + step_ms) > ENTRY_FRESH_MS: continue   # re-admitted old break
         row = public_row(r, step_ms, digits, money); row["entry_t"] = r.get("entry_t"); row["exit_t"] = r.get("exit_t")
         tr[key] = row
     log["trades"] = dict(sorted(tr.items(), key=lambda kv: int(kv[0])))
-    log["stats"] = stats(list(log["trades"].values()))
+    late = late_ids(path)
+    log["stats"] = stats([r for k, r in log["trades"].items() if k not in late])
     log["updated"] = datetime.now(TZ).isoformat(timespec="minutes")
     tmp = path + ".tmp"; json.dump(log, open(tmp, "w"), separators=(",", ":")); os.replace(tmp, path)
     return log
@@ -339,7 +348,7 @@ def panel(df, state_dir=None, now_ms=None, tf="15m", sym=SYM):
     nskip = sum(r["status"] == "skipped" for r in recent)
     lines = current_lines(d)
     setups = [public_setup(s, dec, gold) for s in active_setups(d, step_ms, sym, rows)]
-    log = update_log(os.path.join(state_dir, log_file(tf, sym)), rows, now_ms, step_ms, tf, sym, dec, gold) if state_dir else None
+    log = update_log(os.path.join(state_dir, log_file(tf, sym)), rows, now_ms, step_ms, tf, sym, dec, gold, int(d.t.iloc[-1]) + step_ms) if state_dir else None
     fwd = log["stats"] if log else {"n": 0}
     last = float(d.c.iloc[-1]); a = float(atr14(d)[-1])
     out = {"v": 1, "name": NAMES[tf] if gold else f"{tf} trendline break ({sym})", "rule": rule_for(tf, sym),
@@ -355,6 +364,7 @@ def panel(df, state_dir=None, now_ms=None, tf="15m", sym=SYM):
     return out
 
 SENT_NAME = "tl_alerts_sent.json"
+LATE_NAME = "tl_late.json"
 # An ENTRY alert is only useful while the break is new. The bar window slides, so the one-position and daily-cap
 # path can re-admit a days-old break that was never pushed; such a row is recorded as seen, not sent.
 ENTRY_FRESH_MS = 45 * 60 * 1000
