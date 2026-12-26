@@ -549515,7 +549515,7 @@
    "ICT/SMC sweep + CHoCH",
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 17.177654288436695,
@@ -549567,7 +549567,10 @@
   "edge": false,
   "trail_stop": 1557.0193828462532,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 32,
+  "R": 0.42,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-26T05:07+01:00"
  },
  {
   "id": "XRPUSD-1h-1798135200000",
@@ -549651,7 +549654,7 @@
   "strategies": [
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.009062309520663454,
@@ -549703,7 +549706,10 @@
   "edge": false,
   "trail_stop": 0.8037,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 32,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-26T05:07+01:00"
  },
  {
   "id": "USDJPY-5m-1798140000000",
@@ -556818,7 +556824,7 @@
    1.91
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 474.41640550267635,
@@ -556870,7 +556876,10 @@
   "edge": false,
   "trail_stop": 49057.705,
   "tp1_hit": false,
-  "bars_open": 13
+  "bars_open": 13,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-26T05:07+01:00"
  },
  {
   "id": "ETHUSD-5m-1798234200000",
