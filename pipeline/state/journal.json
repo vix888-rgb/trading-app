@@ -564884,7 +564884,7 @@
   "edge": false,
   "trail_stop": 49703.54,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "ETHUSD-15m-1798365600000",
@@ -565018,7 +565018,7 @@
   "edge": false,
   "trail_stop": 1592.07,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-15m-1798365600000",
@@ -565154,7 +565154,7 @@
   "edge": false,
   "trail_stop": 60.32,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "BTCUSD-5m-1798367100000",
@@ -565239,7 +565239,7 @@
    "Trend-follow + ADX filter",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 85.34609848952165,
@@ -565291,7 +565291,10 @@
   "edge": false,
   "trail_stop": 49886.65560604192,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 20,
+  "R": 0.43,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-27T13:21+01:00"
  },
  {
   "id": "ETHUSD-5m-1798369500000",
@@ -565713,6 +565716,6 @@
   "edge": false,
   "trail_stop": 0.805106,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  }
 ]
