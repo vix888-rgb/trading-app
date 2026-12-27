@@ -567621,7 +567621,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.14821529045259177,
@@ -567673,7 +567673,10 @@
   "edge": false,
   "trail_stop": 61.05,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-27T21:11+01:00"
  },
  {
   "id": "BTCUSD-5m-1798398300000",
@@ -567895,7 +567898,7 @@
    0.74
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 2.866146698120209,
@@ -567950,7 +567953,10 @@
   "edge": false,
   "trail_stop": 1604.931,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-27T21:11+01:00"
  },
  {
   "id": "XRPUSD-5m-1798398300000",
@@ -568032,7 +568038,7 @@
    0.93
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0013372244929303763,
@@ -568084,7 +568090,10 @@
   "edge": false,
   "trail_stop": 0.8059,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-27T21:11+01:00"
  },
  {
   "id": "BTCUSD-5m-1798400100000",
@@ -568166,7 +568175,7 @@
    1.54
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 81.30774165675398,
@@ -568221,6 +568230,9 @@
   "edge": false,
   "trail_stop": 50051.038,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-27T21:11+01:00"
  }
 ]
