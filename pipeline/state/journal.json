@@ -563706,7 +563706,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 76.24380281143154,
@@ -563758,7 +563758,10 @@
   "edge": false,
   "trail_stop": 49639.59478875427,
   "tp1_hit": true,
-  "bars_open": 28
+  "bars_open": 28,
+  "R": 0.52,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-27T11:11+01:00"
  },
  {
   "id": "SOLUSD-15m-1798356600000",
@@ -563980,7 +563983,7 @@
    0.74
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 2.8586637655131932,
@@ -564032,7 +564035,10 @@
   "edge": false,
   "trail_stop": 1591.7553449379473,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 24,
+  "R": 0.15,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-27T11:11+01:00"
  },
  {
   "id": "BTCUSD-15m-1798359300000",
@@ -564680,7 +564686,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.001451650531206815,
@@ -564732,6 +564738,9 @@
   "edge": false,
   "trail_stop": 0.804623,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-27T11:11+01:00"
  }
 ]
