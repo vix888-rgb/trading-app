@@ -562998,7 +562998,7 @@
    "ICT/SMC sweep + CHoCH",
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 2.1077023641614647,
@@ -563053,7 +563053,10 @@
   "edge": false,
   "trail_stop": 1576.978,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-27T05:40+01:00"
  },
  {
   "id": "XRPUSD-5m-1798342200000",
@@ -563135,7 +563138,7 @@
    0.93
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.001263654655591058,
@@ -563187,7 +563190,10 @@
   "edge": false,
   "trail_stop": 0.8024,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-27T05:40+01:00"
  },
  {
   "id": "BTCUSD-5m-1798342800000",
@@ -563271,7 +563277,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 62.90402933747382,
@@ -563326,6 +563332,9 @@
   "edge": false,
   "trail_stop": 49309.61,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 8,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-27T05:40+01:00"
  }
 ]
