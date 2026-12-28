@@ -570762,7 +570762,7 @@
   "edge": false,
   "trail_stop": 162.38284890349624,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "GBPUSD-1h-1798419600000",
@@ -572158,7 +572158,7 @@
   "edge": false,
   "trail_stop": 162.56631976277063,
   "tp1_hit": true,
-  "bars_open": 31
+  "bars_open": 32
  },
  {
   "id": "SOLUSD-5m-1798434900000",
@@ -572718,7 +572718,7 @@
   "edge": false,
   "trail_stop": 3606.715,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "BTCUSD-5m-1798440300000",
@@ -573136,7 +573136,7 @@
   "edge": true,
   "trail_stop": 3627.955,
   "tp1_hit": false,
-  "bars_open": 5
+  "bars_open": 6
  },
  {
   "id": "USDJPY-5m-1798440900000",
@@ -574109,7 +574109,7 @@
   "edge": false,
   "trail_stop": 1.069787,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "EURUSD-5m-1798445100000",
@@ -575587,7 +575587,7 @@
    0.74
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00070257527264602,
@@ -575639,7 +575639,10 @@
   "edge": false,
   "trail_stop": 1.277883,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-28T14:02+01:00"
  },
  {
   "id": "XAUUSD-5m-1798454100000",
@@ -575918,7 +575921,7 @@
   "edge": true,
   "trail_stop": 1.068604,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "XAUUSD-5m-1798455900000",
@@ -576057,7 +576060,7 @@
   "edge": false,
   "trail_stop": 3600.519,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "EURUSD-5m-1798457100000",
@@ -576338,7 +576341,7 @@
   "edge": false,
   "trail_stop": 0.7681,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "GBPUSD-5m-1798457100000",
@@ -577183,7 +577186,7 @@
   "edge": false,
   "trail_stop": 1537.567,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "EURUSD-5m-1798460700000",
@@ -577270,7 +577273,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "Wyckoff spring/UTAD \u2192 SOS/SOW \u2192 LPS/LPSY (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002583059845111173,
@@ -577322,6 +577325,9 @@
   "edge": false,
   "trail_stop": 1.067806,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-28T14:02+01:00"
  }
 ]
