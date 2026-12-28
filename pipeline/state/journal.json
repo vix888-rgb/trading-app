@@ -577751,7 +577751,7 @@
   "edge": false,
   "trail_stop": 1.06792,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-5m-1798467300000",
@@ -578725,7 +578725,7 @@
   "edge": false,
   "trail_stop": 3601.248,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "XRPUSD-5m-1798471500000",
@@ -578861,6 +578861,142 @@
   "edge": false,
   "trail_stop": 0.7657,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
+ },
+ {
+  "id": "GBPUSD-5m-1798473900000",
+  "logged": "2026-12-28T17:13+01:00",
+  "bar_t": 1798473900000,
+  "bar_time": "Mon 28 Dec 17:05",
+  "sym": "GBPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -26,
+  "entry": 1.276862,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.277512,
+  "tp": [
+   1.276213,
+   1.275563,
+   1.274914
+  ],
+  "inv": 1.278249,
+  "votes": [
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   -1
+  ],
+  "weights": [
+   0.94,
+   0.3,
+   0.89,
+   0.58,
+   0.37,
+   0.71,
+   0.73,
+   0.69,
+   0.69,
+   0.76,
+   0.24,
+   0.0,
+   0.64,
+   0.86,
+   0.0,
+   0.0,
+   0.54,
+   0.56,
+   0.64,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.06,
+   0.58,
+   0.53,
+   0.71,
+   0.74
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "TSMOM multi-lookback trend",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.00043299312996477647,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 87,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.27739535,
+    "side200": -1,
+    "stack": 1,
+    "st": 1,
+    "dh": 1.27828205,
+    "dl": 1.27697611,
+    "brk": -1,
+    "sqz": "fired",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
