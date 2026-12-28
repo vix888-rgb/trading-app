@@ -572106,7 +572106,7 @@
   "strategies": [
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.08642070017648605,
@@ -572158,7 +572158,10 @@
   "edge": false,
   "trail_stop": 162.56631976277063,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 32,
+  "R": 2.76,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-28T14:22+01:00"
  },
  {
   "id": "SOLUSD-5m-1798434900000",
@@ -572718,7 +572721,7 @@
   "edge": false,
   "trail_stop": 3606.715,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 28
  },
  {
   "id": "BTCUSD-5m-1798440300000",
@@ -575921,7 +575924,7 @@
   "edge": true,
   "trail_stop": 1.068604,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "XAUUSD-5m-1798455900000",
@@ -576060,7 +576063,7 @@
   "edge": false,
   "trail_stop": 3599.577705923668,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "EURUSD-5m-1798457100000",
@@ -576341,7 +576344,7 @@
   "edge": false,
   "trail_stop": 0.7681,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "GBPUSD-5m-1798457100000",
@@ -577134,7 +577137,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 2.8710326896791076,
@@ -577186,7 +577189,10 @@
   "edge": false,
   "trail_stop": 1537.567,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 12,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-28T14:22+01:00"
  },
  {
   "id": "EURUSD-5m-1798460700000",
