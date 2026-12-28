@@ -572155,7 +572155,7 @@
   "edge": false,
   "trail_stop": 162.56631976277063,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 23
  },
  {
   "id": "SOLUSD-5m-1798434900000",
@@ -572715,7 +572715,7 @@
   "edge": false,
   "trail_stop": 3606.715,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "BTCUSD-5m-1798440300000",
@@ -573641,7 +573641,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.05638967614544407,
@@ -573693,7 +573693,10 @@
   "edge": false,
   "trail_stop": 162.6864438588948,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 42,
+  "R": 2.9,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-28T11:52+01:00"
  },
  {
   "id": "GBPUSD-5m-1798441500000",
@@ -574518,7 +574521,7 @@
   "edge": false,
   "trail_stop": 0.771558,
   "tp1_hit": false,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "GBPUSD-5m-1798445100000",
@@ -575493,7 +575496,7 @@
   "edge": false,
   "trail_stop": 1540.089,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "GBPUSD-15m-1798452000000",
@@ -575627,7 +575630,7 @@
   "edge": false,
   "trail_stop": 1.277883,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "XAUUSD-5m-1798454100000",
@@ -575766,6 +575769,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3601.717,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
