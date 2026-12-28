@@ -570193,7 +570193,7 @@
   "edge": false,
   "trail_stop": 59.55356159586574,
   "tp1_hit": true,
-  "bars_open": 40
+  "bars_open": 42
  },
  {
   "id": "XAUUSD-15m-1798420500000",
@@ -570332,7 +570332,7 @@
   "edge": false,
   "trail_stop": 3616.264437507372,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "GBPUSD-15m-1798421400000",
@@ -570469,7 +570469,7 @@
   "edge": false,
   "trail_stop": 1.277874,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "EURUSD-1h-1798419600000",
@@ -571161,7 +571161,7 @@
   "edge": false,
   "trail_stop": 162.104,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "EURUSD-15m-1798427700000",
@@ -571248,7 +571248,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0004872905532839525,
@@ -571300,7 +571300,10 @@
   "edge": true,
   "trail_stop": 1.068947,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-28T05:52+01:00"
  },
  {
   "id": "XAUUSD-1h-1798426800000",
@@ -571715,7 +571718,7 @@
   "edge": false,
   "trail_stop": 48428.61,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "XRPUSD-5m-1798430700000",
@@ -571852,6 +571855,140 @@
   "edge": false,
   "trail_stop": 0.7814,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 8
+ },
+ {
+  "id": "EURUSD-15m-1798432200000",
+  "logged": "2026-12-28T05:52+01:00",
+  "bar_t": 1798432200000,
+  "bar_time": "Mon 28 Dec 05:30",
+  "sym": "EURUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -69,
+  "entry": 1.068833,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.069576,
+  "tp": [
+   1.06809,
+   1.067347,
+   1.066604
+  ],
+  "inv": 1.069176,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   0.94,
+   0.41,
+   1.15,
+   0.23,
+   1.23,
+   0.71,
+   0.79,
+   0.69,
+   0.69,
+   0.76,
+   0.49,
+   0.0,
+   0.0,
+   1.27,
+   0.0,
+   0.0,
+   0.54,
+   0.84,
+   0.64,
+   0.69,
+   0.39,
+   0.49,
+   0.0,
+   0.46,
+   0.58,
+   0.53,
+   0.69,
+   0.74
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0004952359416100246,
+  "filters": {
+   "carry": -1.39,
+   "carryDir": -1,
+   "vol": true,
+   "atrPct": 93,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.06970857,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 1.07135212,
+    "dl": 1.06780565,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": true
  }
 ]
