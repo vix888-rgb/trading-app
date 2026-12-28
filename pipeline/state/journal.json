@@ -577482,7 +577482,7 @@
   "edge": true,
   "trail_stop": 1.06792,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 36
  },
  {
   "id": "XRPUSD-5m-1798464300000",
@@ -579710,7 +579710,7 @@
   "edge": false,
   "trail_stop": 3599.275,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "USDJPY-15m-1798480800000",
@@ -580269,7 +580269,7 @@
   "edge": false,
   "trail_stop": 48486.222,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "USDJPY-15m-1798488900000",
@@ -580826,7 +580826,7 @@
   "edge": false,
   "trail_stop": 1546.278,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-15m-1798494300000",
@@ -580962,6 +580962,140 @@
   "edge": false,
   "trail_stop": 58.8522,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
+ },
+ {
+  "id": "BTCUSD-5m-1798496700000",
+  "logged": "2026-12-28T23:33+01:00",
+  "bar_t": 1798496700000,
+  "bar_time": "Mon 28 Dec 23:25",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -28,
+  "entry": 48598.22,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 48724.09,
+  "tp": [
+   48472.35,
+   48346.481,
+   48220.611
+  ],
+  "inv": 48750.0,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.22,
+   0.66,
+   1.06,
+   0.0,
+   0.66,
+   1.1,
+   1.09,
+   1.06,
+   0.8,
+   0.87,
+   0.0,
+   0.0,
+   0.7,
+   1.71,
+   0.35,
+   0.0,
+   1.18,
+   1.12,
+   0.64,
+   0.0,
+   0.0,
+   0.0,
+   0.11,
+   0.06,
+   0.96,
+   0.58,
+   1.07,
+   1.54
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 83.91308813799971,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 31,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 48568.07,
+    "hi": 48786.29,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 48612.90408927,
+    "side200": -1,
+    "stack": 1,
+    "st": 1,
+    "dh": 48916.79,
+    "dl": 48539.22,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
