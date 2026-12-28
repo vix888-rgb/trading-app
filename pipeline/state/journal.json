@@ -577482,7 +577482,7 @@
   "edge": true,
   "trail_stop": 1.06792,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 23
  },
  {
   "id": "XRPUSD-5m-1798464300000",
@@ -578679,7 +578679,7 @@
    0.8
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.884889518447892,
@@ -578731,7 +578731,10 @@
   "edge": false,
   "trail_stop": 3593.921,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 0.33,
+  "exit": "time exit",
+  "closed_at": "2026-12-28T20:23+01:00"
  },
  {
   "id": "XRPUSD-5m-1798471500000",
@@ -578867,7 +578870,7 @@
   "edge": false,
   "trail_stop": 0.7648361121391225,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "GBPUSD-5m-1798473900000",
@@ -578954,7 +578957,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00043299312996477647,
@@ -579006,7 +579009,10 @@
   "edge": false,
   "trail_stop": 1.276862,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 36,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-28T20:23+01:00"
  },
  {
   "id": "ETHUSD-5m-1798474500000",
@@ -579561,7 +579567,7 @@
   "edge": false,
   "trail_stop": 1.277516,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "XAUUSD-15m-1798480800000",
@@ -579698,7 +579704,7 @@
   "edge": false,
   "trail_stop": 3599.275,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "USDJPY-15m-1798480800000",
@@ -579782,7 +579788,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.07302234272966436,
@@ -579834,7 +579840,10 @@
   "edge": false,
   "trail_stop": 162.598,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 3,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-28T20:23+01:00"
  },
  {
   "id": "BTCUSD-5m-1798484100000",
@@ -579972,6 +579981,6 @@
   "edge": false,
   "trail_stop": 48591.043,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  }
 ]
