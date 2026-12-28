@@ -483698,7 +483698,7 @@
   "edge": false,
   "trail_stop": 1.072616,
   "tp1_hit": true,
-  "bars_open": 33
+  "bars_open": 34
  },
  {
   "id": "EURCHF-15m-1797585300000",
@@ -570762,7 +570762,7 @@
   "edge": false,
   "trail_stop": 162.38284890349624,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "GBPUSD-1h-1798419600000",
@@ -571601,7 +571601,7 @@
   "edge": false,
   "trail_stop": 1.279925,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "BTCUSD-5m-1798430700000",
@@ -572158,7 +572158,7 @@
   "edge": false,
   "trail_stop": 162.56631976277063,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 28
  },
  {
   "id": "SOLUSD-5m-1798434900000",
@@ -572718,7 +572718,7 @@
   "edge": false,
   "trail_stop": 3606.715,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 23
  },
  {
   "id": "BTCUSD-5m-1798440300000",
@@ -573136,7 +573136,7 @@
   "edge": true,
   "trail_stop": 3627.955,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "USDJPY-5m-1798440900000",
@@ -574109,7 +574109,7 @@
   "edge": false,
   "trail_stop": 1.069787,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1798445100000",
@@ -575639,7 +575639,7 @@
   "edge": false,
   "trail_stop": 1.277883,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "XAUUSD-5m-1798454100000",
@@ -575918,7 +575918,7 @@
   "edge": true,
   "trail_stop": 1.068604,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "XAUUSD-5m-1798455900000",
@@ -576057,7 +576057,7 @@
   "edge": false,
   "trail_stop": 3600.519,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "EURUSD-5m-1798457100000",
@@ -576196,7 +576196,7 @@
   "edge": false,
   "trail_stop": 1.06822,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1798457100000",
@@ -576335,7 +576335,7 @@
   "edge": false,
   "trail_stop": 0.7681,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "GBPUSD-5m-1798457100000",
@@ -576473,7 +576473,7 @@
   "edge": false,
   "trail_stop": 1.277391,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-5m-1798458300000",
@@ -576605,6 +576605,145 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 58.80925,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "BTCUSD-5m-1798458900000",
+  "logged": "2026-12-28T13:02+01:00",
+  "bar_t": 1798458900000,
+  "bar_time": "Mon 28 Dec 12:55",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -47,
+  "entry": 48152.4,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 48273.78,
+  "tp": [
+   48031.02,
+   47909.639,
+   47788.259
+  ],
+  "inv": 48402.0,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.22,
+   0.66,
+   1.06,
+   0.0,
+   0.66,
+   1.1,
+   1.09,
+   1.06,
+   0.8,
+   0.87,
+   0.0,
+   0.0,
+   0.7,
+   1.71,
+   0.35,
+   0.0,
+   1.18,
+   1.12,
+   0.64,
+   0.0,
+   0.0,
+   0.0,
+   0.11,
+   0.06,
+   0.96,
+   0.58,
+   1.07,
+   1.54
+  ],
+  "strategies": [
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 80.92022819764031,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 21,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 48146.37,
+    "hi": 48454.92,
+    "src": "5m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 48678.64894108,
+    "side200": -1,
+    "stack": 0,
+    "st": 1,
+    "dh": 48454.92,
+    "dl": 48146.37,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
