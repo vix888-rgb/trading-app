@@ -570762,7 +570762,7 @@
   "edge": false,
   "trail_stop": 162.38284890349624,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "GBPUSD-1h-1798419600000",
@@ -573142,7 +573142,7 @@
   "edge": true,
   "trail_stop": 3627.955,
   "tp1_hit": false,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "USDJPY-5m-1798440900000",
@@ -574115,7 +574115,7 @@
   "edge": false,
   "trail_stop": 1.069787,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "EURUSD-5m-1798445100000",
@@ -577482,7 +577482,7 @@
   "edge": true,
   "trail_stop": 1.06792,
   "tp1_hit": true,
-  "bars_open": 29
+  "bars_open": 30
  },
  {
   "id": "XRPUSD-5m-1798464300000",
@@ -579710,7 +579710,7 @@
   "edge": false,
   "trail_stop": 3599.275,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 11
  },
  {
   "id": "USDJPY-15m-1798480800000",
@@ -580075,7 +580075,7 @@
    "Turtle 20-bar breakout",
    "Squeeze momentum breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.23607741839854965,
@@ -580127,7 +580127,10 @@
   "edge": false,
   "trail_stop": 59.12588,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-28T22:03+01:00"
  },
  {
   "id": "BTCUSD-15m-1798488900000",
@@ -580266,7 +580269,7 @@
   "edge": false,
   "trail_stop": 48486.222,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "USDJPY-15m-1798488900000",
@@ -580403,6 +580406,140 @@
   "edge": false,
   "trail_stop": 162.6,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
+ },
+ {
+  "id": "SOLUSD-15m-1798490700000",
+  "logged": "2026-12-28T22:03+01:00",
+  "bar_t": 1798490700000,
+  "bar_time": "Mon 28 Dec 21:45",
+  "sym": "SOLUSD",
+  "tf": "15m",
+  "side": "long",
+  "score": 32,
+  "entry": 59.26,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 58.90572,
+  "tp": [
+   59.61428,
+   59.96857,
+   60.32285
+  ],
+  "inv": 58.94,
+  "votes": [
+   0,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.1,
+   0.3,
+   0.89,
+   0.0,
+   0.37,
+   0.71,
+   0.73,
+   0.69,
+   0.85,
+   0.6,
+   0.34,
+   0.0,
+   0.0,
+   0.92,
+   0.46,
+   0.0,
+   0.6,
+   1.15,
+   0.71,
+   0.0,
+   0.0,
+   0.0,
+   0.07,
+   0.06,
+   0.58,
+   0.53,
+   0.25,
+   0.94
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Squeeze momentum breakout"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.23618880766093794,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 67,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 59.60802243,
+    "side200": -1,
+    "stack": 0,
+    "st": 1,
+    "dh": 59.65,
+    "dl": 58.55,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
