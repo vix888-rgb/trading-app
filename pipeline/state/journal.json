@@ -555432,7 +555432,7 @@
   "strategies": [
    "London breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00040525771028893174,
@@ -555484,7 +555484,10 @@
   "edge": false,
   "trail_stop": 1.278557,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-28T01:12+01:00"
  },
  {
   "id": "BTCUSD-1h-1798189200000",
@@ -569212,7 +569215,7 @@
   "edge": false,
   "trail_stop": 0.793311736573412,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "XAUUSD-15m-1798413300000",
@@ -569480,6 +569483,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.852749,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
