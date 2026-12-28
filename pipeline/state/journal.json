@@ -577482,7 +577482,7 @@
   "edge": true,
   "trail_stop": 1.06792,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 31
  },
  {
   "id": "XRPUSD-5m-1798464300000",
@@ -579710,7 +579710,7 @@
   "edge": false,
   "trail_stop": 3599.275,
   "tp1_hit": false,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "USDJPY-15m-1798480800000",
@@ -580269,7 +580269,7 @@
   "edge": false,
   "trail_stop": 48486.222,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "USDJPY-15m-1798488900000",
@@ -580406,7 +580406,7 @@
   "edge": false,
   "trail_stop": 162.6,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "SOLUSD-15m-1798490700000",
@@ -580543,6 +580543,139 @@
   "edge": false,
   "trail_stop": 58.90572,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
+ },
+ {
+  "id": "ETHUSD-15m-1798491600000",
+  "logged": "2026-12-28T22:23+01:00",
+  "bar_t": 1798491600000,
+  "bar_time": "Mon 28 Dec 22:00",
+  "sym": "ETHUSD",
+  "tf": "15m",
+  "side": "long",
+  "score": 55,
+  "entry": 1557.44,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1548.89,
+  "tp": [
+   1565.99,
+   1574.541,
+   1583.091
+  ],
+  "inv": 1539.42,
+  "votes": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "weights": [
+   0.94,
+   0.48,
+   0.99,
+   0.07,
+   0.37,
+   0.71,
+   0.73,
+   0.92,
+   0.92,
+   0.6,
+   0.35,
+   1.0,
+   0.15,
+   1.56,
+   0.56,
+   0.0,
+   0.59,
+   1.44,
+   0.64,
+   0.16,
+   0.18,
+   0.18,
+   1.0,
+   0.33,
+   0.65,
+   0.53,
+   0.25,
+   0.74
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 5.700237044484513,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 60,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": true,
+    "blockLong": false,
+    "blockShort": true,
+    "dir": 1,
+    "alert": true,
+    "lo": 1540.09,
+    "hi": 1549.12
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1562.13972237,
+    "side200": -1,
+    "stack": 0,
+    "st": 1,
+    "dh": 1558.88,
+    "dl": 1532.27,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
