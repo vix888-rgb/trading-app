@@ -580835,7 +580835,7 @@
   "edge": false,
   "trail_stop": 1564.0575936053463,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "SOLUSD-15m-1798494300000",
@@ -580971,7 +580971,7 @@
   "edge": false,
   "trail_stop": 59.515866458183666,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "BTCUSD-5m-1798496700000",
@@ -582216,7 +582216,7 @@
   "edge": false,
   "trail_stop": 0.86505,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 26
  },
  {
   "id": "XRPUSD-5m-1798510500000",
@@ -582495,7 +582495,7 @@
   "edge": false,
   "trail_stop": 1.067152,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "USDJPY-15m-1798514100000",
@@ -582579,7 +582579,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.06786795163574534,
@@ -582631,7 +582631,10 @@
   "edge": false,
   "trail_stop": 162.642,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 3,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-29T05:33+01:00"
  },
  {
   "id": "GBPUSD-5m-1798514700000",
@@ -582909,7 +582912,7 @@
   "edge": false,
   "trail_stop": 48902.223,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "GBPUSD-5m-1798515900000",
@@ -583189,5 +583192,141 @@
   "R": -1.0,
   "exit": "stop",
   "closed_at": "2026-12-29T05:23+01:00"
+ },
+ {
+  "id": "USDJPY-15m-1798517700000",
+  "logged": "2026-12-29T05:33+01:00",
+  "bar_t": 1798517700000,
+  "bar_time": "Tue 29 Dec 05:15",
+  "sym": "USDJPY",
+  "tf": "15m",
+  "side": "long",
+  "score": 38,
+  "entry": 162.671,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 162.577,
+  "tp": [
+   162.765,
+   162.859,
+   162.953
+  ],
+  "inv": 162.545,
+  "votes": [
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   0.94,
+   0.34,
+   0.89,
+   0.55,
+   0.37,
+   0.71,
+   0.73,
+   0.69,
+   0.69,
+   0.76,
+   0.2,
+   0.0,
+   0.0,
+   1.25,
+   0.15,
+   0.0,
+   0.54,
+   1.42,
+   0.64,
+   0.0,
+   0.12,
+   0.0,
+   0.3,
+   0.14,
+   0.58,
+   0.53,
+   0.25,
+   0.92
+  ],
+  "strategies": [
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.06255928576292999,
+  "filters": {
+   "carry": 2.91,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 54,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 162.61199951,
+    "hi": 162.75700378,
+    "src": "5m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 162.35779026,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 162.75700378,
+    "dl": 162.54499817,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
