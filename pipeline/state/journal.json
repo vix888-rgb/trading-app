@@ -593234,7 +593234,7 @@
   "strategies": [
    "Squeeze momentum breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 122.57276782285281,
@@ -593286,7 +593286,10 @@
   "edge": false,
   "trail_stop": 48056.64,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 38,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-29T22:14+01:00"
  },
  {
   "id": "SOLUSD-5m-1798566300000",
@@ -593565,7 +593568,7 @@
   "edge": false,
   "trail_stop": 3549.5832307070127,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 38
  },
  {
   "id": "GBPUSD-5m-1798567500000",
@@ -593923,7 +593926,7 @@
   "strategies": [
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.17810447937250024,
@@ -593975,7 +593978,10 @@
   "edge": false,
   "trail_stop": 59.2,
   "tp1_hit": true,
-  "bars_open": 24
+  "bars_open": 24,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-29T22:14+01:00"
  },
  {
   "id": "EURUSD-5m-1798573500000",
@@ -594060,7 +594066,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00020639552529933184,
@@ -594112,7 +594118,10 @@
   "edge": false,
   "trail_stop": 1.063009,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-29T22:14+01:00"
  },
  {
   "id": "USDCHF-5m-1798574100000",
@@ -594249,7 +594258,7 @@
   "edge": false,
   "trail_stop": 0.868283,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "GBPUSD-5m-1798574100000",
@@ -594388,7 +594397,7 @@
   "edge": false,
   "trail_stop": 1.273448,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "GBPUSD-4h-1798560000000",
