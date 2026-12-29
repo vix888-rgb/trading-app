@@ -584053,9 +584053,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1565.7115570322924,
+  "trail_stop": 1556.2015570322922,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "EURUSD-5m-1798525500000",
@@ -584279,7 +584279,7 @@
    0.98
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.03686938666965917,
@@ -584334,7 +584334,10 @@
   "edge": false,
   "trail_stop": 162.654,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-29T09:13+01:00"
  },
  {
   "id": "EURUSD-5m-1798529100000",
@@ -584745,9 +584748,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 48791.5206378197,
+  "trail_stop": 48611.4706378197,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "SOLUSD-5m-1798529700000",
@@ -584881,9 +584884,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 59.97,
+  "trail_stop": 59.85152911958248,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "USDCHF-5m-1798530300000",
@@ -585019,7 +585022,7 @@
   "edge": false,
   "trail_stop": 0.865221,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-5m-1798530300000",
@@ -585156,7 +585159,7 @@
   "edge": false,
   "trail_stop": 0.7617,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1798530900000",
@@ -585243,7 +585246,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00019590146662949812,
@@ -585292,7 +585295,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.066847,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-29T09:13+01:00"
  },
  {
   "id": "EURUSD-15m-1798530300000",
@@ -585427,7 +585435,10 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 1.067046,
+  "tp1_hit": false,
+  "bars_open": 0
  },
  {
   "id": "XRPUSD-15m-1798530300000",
@@ -585562,6 +585573,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.763662,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
