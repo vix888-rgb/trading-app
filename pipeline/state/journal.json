@@ -588753,7 +588753,7 @@
    0.93
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0014341778689516832,
@@ -588805,7 +588805,10 @@
   "edge": false,
   "trail_stop": 0.7557367114758067,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 22,
+  "R": 0.08,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-29T15:44+01:00"
  },
  {
   "id": "BTCUSD-5m-1798548300000",
@@ -590351,9 +590354,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3594.641,
-  "tp1_hit": false,
-  "bars_open": 6
+  "trail_stop": 3589.115,
+  "tp1_hit": true,
+  "bars_open": 8
  },
  {
   "id": "BTCUSD-5m-1798552500000",
@@ -590437,7 +590440,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 85.10173136960827,
@@ -590492,7 +590495,10 @@
   "edge": false,
   "trail_stop": 48391.023,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-29T15:44+01:00"
  },
  {
   "id": "EURUSD-5m-1798552500000",
