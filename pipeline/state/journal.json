@@ -570762,7 +570762,7 @@
   "edge": false,
   "trail_stop": 162.38284890349624,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 37
  },
  {
   "id": "GBPUSD-1h-1798419600000",
@@ -573143,9 +573143,9 @@
    "pat": []
   },
   "edge": true,
-  "trail_stop": 3627.955,
-  "tp1_hit": false,
-  "bars_open": 31
+  "trail_stop": 3604.574,
+  "tp1_hit": true,
+  "bars_open": 32
  },
  {
   "id": "USDJPY-5m-1798440900000",
@@ -582097,7 +582097,7 @@
   "edge": false,
   "trail_stop": 0.7679,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "USDCHF-5m-1798510500000",
@@ -587146,7 +587146,7 @@
   "edge": false,
   "trail_stop": 162.618,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "XRPUSD-15m-1798536600000",
@@ -587282,7 +587282,7 @@
   "edge": false,
   "trail_stop": 0.7601,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 21
  },
  {
   "id": "XAUUSD-5m-1798539900000",
@@ -588120,7 +588120,7 @@
   "edge": false,
   "trail_stop": 3591.927,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "USDCHF-1h-1798542000000",
@@ -588205,7 +588205,7 @@
    "London breakout",
    "Wyckoff spring / upthrust"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0011909157262996897,
@@ -588260,7 +588260,10 @@
   "edge": false,
   "trail_stop": 0.86526,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-29T16:04+01:00"
  },
  {
   "id": "USDCHF-15m-1798546500000",
@@ -589456,7 +589459,7 @@
    "ICT/SMC sweep + CHoCH",
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0009606949418205161,
@@ -589511,7 +589514,10 @@
   "edge": false,
   "trail_stop": 1.067994,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-29T16:04+01:00"
  },
  {
   "id": "USDJPY-5m-1798549500000",
@@ -590356,7 +590362,7 @@
   "edge": false,
   "trail_stop": 3589.098765596912,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "BTCUSD-5m-1798552500000",
@@ -591197,5 +591203,139 @@
   "R": -1.0,
   "exit": "stop",
   "closed_at": "2026-12-29T15:33+01:00"
+ },
+ {
+  "id": "USDCHF-1h-1798552800000",
+  "logged": "2026-12-29T16:04+01:00",
+  "bar_t": 1798552800000,
+  "bar_time": "Tue 29 Dec 15:00",
+  "sym": "USDCHF",
+  "tf": "1h",
+  "side": "long",
+  "score": 59,
+  "entry": 0.86621,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.864376,
+  "tp": [
+   0.868044,
+   0.869879,
+   0.871713
+  ],
+  "inv": 0.86358,
+  "votes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   0.94,
+   0.3,
+   0.89,
+   0.0,
+   0.37,
+   0.71,
+   0.73,
+   0.69,
+   0.69,
+   0.76,
+   0.54,
+   0.0,
+   0.0,
+   0.86,
+   0.0,
+   0.0,
+   0.54,
+   0.56,
+   0.64,
+   0.73,
+   0.0,
+   0.0,
+   0.0,
+   0.06,
+   0.58,
+   0.53,
+   0.28,
+   0.74
+  ],
+  "strategies": [
+   "Wyckoff spring / upthrust",
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0012229857413550058,
+  "filters": {
+   "carry": 4.18,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 77,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.86463571,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.86711001,
+    "dl": 0.86357999,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
