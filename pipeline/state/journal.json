@@ -587146,7 +587146,7 @@
   "edge": false,
   "trail_stop": 162.618,
   "tp1_hit": false,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "XRPUSD-15m-1798536600000",
@@ -587282,7 +587282,7 @@
   "edge": false,
   "trail_stop": 0.7601,
   "tp1_hit": true,
-  "bars_open": 21
+  "bars_open": 22
  },
  {
   "id": "XAUUSD-5m-1798539900000",
@@ -588120,7 +588120,7 @@
   "edge": false,
   "trail_stop": 3591.927,
   "tp1_hit": true,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "USDCHF-1h-1798542000000",
@@ -590360,9 +590360,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 3588.747795596912,
+  "trail_stop": 3588.207035596912,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 16
  },
  {
   "id": "BTCUSD-5m-1798552500000",
@@ -591423,7 +591423,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00031273995876181763,
@@ -591472,7 +591472,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.067705,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-29T16:24+01:00"
  },
  {
   "id": "USDJPY-5m-1798556700000",
@@ -591557,7 +591562,7 @@
    "TSMOM multi-lookback trend",
    "Liquidity Entry Zones"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.037445552510826714,
@@ -591609,7 +591614,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 162.682,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-29T16:24+01:00"
  },
  {
   "id": "EURCHF-5m-1798556700000",
@@ -591745,6 +591755,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.923589,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
