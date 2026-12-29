@@ -587233,7 +587233,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0026818039450413043,
@@ -587285,7 +587285,10 @@
   "edge": false,
   "trail_stop": 0.7549272157801652,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 3.23,
+  "exit": "time exit",
+  "closed_at": "2026-12-29T22:54+01:00"
  },
  {
   "id": "XAUUSD-5m-1798539900000",
@@ -588123,7 +588126,7 @@
   "edge": false,
   "trail_stop": 3562.728770023789,
   "tp1_hit": true,
-  "bars_open": 39
+  "bars_open": 40
  },
  {
   "id": "USDCHF-1h-1798542000000",
@@ -592731,7 +592734,7 @@
   "edge": false,
   "trail_stop": 162.636,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 19
  },
  {
   "id": "GBPUSD-1h-1798560000000",
@@ -593012,7 +593015,7 @@
   "edge": false,
   "trail_stop": 0.86768,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "EURUSD-15m-1798564500000",
@@ -593150,7 +593153,7 @@
   "edge": true,
   "trail_stop": 1.064169,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 17
  },
  {
   "id": "BTCUSD-5m-1798566300000",
@@ -593568,7 +593571,7 @@
   "edge": false,
   "trail_stop": 3549.5832307070127,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "GBPUSD-5m-1798567500000",
@@ -593842,7 +593845,7 @@
   "edge": false,
   "trail_stop": 1.274429,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "SOLUSD-5m-1798570500000",
@@ -594258,7 +594261,7 @@
   "edge": false,
   "trail_stop": 0.868283,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "GBPUSD-5m-1798574100000",
@@ -594397,7 +594400,7 @@
   "edge": false,
   "trail_stop": 1.273448,
   "tp1_hit": false,
-  "bars_open": 20
+  "bars_open": 22
  },
  {
   "id": "GBPUSD-4h-1798560000000",
@@ -594662,6 +594665,145 @@
     "d1": -1,
     "dgate": false,
     "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 0.749367,
+  "tp1_hit": false,
+  "bars_open": 2
+ },
+ {
+  "id": "XRPUSD-15m-1798579800000",
+  "logged": "2026-12-29T22:54+01:00",
+  "bar_t": 1798579800000,
+  "bar_time": "Tue 29 Dec 22:30",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -53,
+  "entry": 0.7471,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.751054,
+  "tp": [
+   0.743146,
+   0.739191,
+   0.735237
+  ],
+  "inv": 0.7524,
+  "votes": [
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.39,
+   0.48,
+   0.89,
+   0.36,
+   0.37,
+   0.71,
+   1.06,
+   0.94,
+   0.98,
+   0.78,
+   0.0,
+   0.12,
+   0.0,
+   1.16,
+   1.0,
+   0.0,
+   0.85,
+   0.91,
+   1.16,
+   0.0,
+   1.0,
+   0.06,
+   1.0,
+   0.89,
+   0.58,
+   0.53,
+   0.27,
+   1.19
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.002636210150547126,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 28,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 0.7442,
+    "hi": 0.7511,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.76720496,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.7524,
+    "dl": 0.7442,
+    "brk": 0,
+    "sqz": "on",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
     "vxgate": false
    },
    "pat": []
