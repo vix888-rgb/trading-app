@@ -587146,7 +587146,7 @@
   "edge": false,
   "trail_stop": 162.618,
   "tp1_hit": false,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "XRPUSD-15m-1798536600000",
@@ -587282,7 +587282,7 @@
   "edge": false,
   "trail_stop": 0.7601,
   "tp1_hit": true,
-  "bars_open": 17
+  "bars_open": 18
  },
  {
   "id": "XAUUSD-5m-1798539900000",
@@ -588120,7 +588120,7 @@
   "edge": false,
   "trail_stop": 3601.409,
   "tp1_hit": false,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "USDCHF-1h-1798542000000",
@@ -588342,7 +588342,7 @@
    0.74
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0007338418663888442,
@@ -588394,7 +588394,10 @@
   "edge": false,
   "trail_stop": 0.86573,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-29T15:24+01:00"
  },
  {
   "id": "GBPUSD-5m-1798547100000",
@@ -588802,7 +588805,7 @@
   "edge": false,
   "trail_stop": 0.7557367114758067,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "BTCUSD-5m-1798548300000",
@@ -589922,7 +589925,7 @@
   "edge": false,
   "trail_stop": 162.686,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "BTCUSD-5m-1798551300000",
@@ -590347,7 +590350,7 @@
   "edge": false,
   "trail_stop": 3594.641,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "BTCUSD-5m-1798552500000",
@@ -590486,7 +590489,7 @@
   "edge": false,
   "trail_stop": 48391.023,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "EURUSD-5m-1798552500000",
@@ -590706,7 +590709,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005352284025558667,
@@ -590758,7 +590761,10 @@
   "edge": true,
   "trail_stop": 1.068039,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 0,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-29T15:24+01:00"
  },
  {
   "id": "USDCHF-5m-1798552500000",
@@ -591038,7 +591044,7 @@
   "edge": false,
   "trail_stop": 1551.758,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "SOLUSD-5m-1798553100000",
@@ -591172,6 +591178,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 59.66304,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
