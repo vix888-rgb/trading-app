@@ -609432,7 +609432,7 @@
    "ICT/TJR sweep \u2192 MSS \u2192 FVG retrace",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.14315513656794224,
@@ -609484,7 +609484,10 @@
   "edge": false,
   "trail_stop": 59.04473,
   "tp1_hit": false,
-  "bars_open": 14
+  "bars_open": 14,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-30T22:26+01:00"
  },
  {
   "id": "EURUSD-5m-1798661400000",
@@ -609620,7 +609623,7 @@
   "edge": false,
   "trail_stop": 1.060445,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "USDCHF-5m-1798661400000",
@@ -609754,7 +609757,7 @@
   "edge": false,
   "trail_stop": 0.868326,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "USDCHF-15m-1798660800000",
@@ -610025,7 +610028,7 @@
   "edge": false,
   "trail_stop": 1.270551,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "BTCUSD-5m-1798662000000",
@@ -610445,7 +610448,7 @@
   "edge": false,
   "trail_stop": 3528.325,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 6
  },
  {
   "id": "XRPUSD-5m-1798663800000",
@@ -610529,7 +610532,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0014044842057969306,
@@ -610584,6 +610587,142 @@
   "edge": false,
   "trail_stop": 0.743607,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-30T22:26+01:00"
+ },
+ {
+  "id": "XRPUSD-5m-1798665600000",
+  "logged": "2026-12-30T22:26+01:00",
+  "bar_t": 1798665600000,
+  "bar_time": "Wed 30 Dec 22:20",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -46,
+  "entry": 0.7434,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.745572,
+  "tp": [
+   0.741228,
+   0.739055,
+   0.736883
+  ],
+  "inv": 0.7453,
+  "votes": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.31,
+   0.61,
+   0.91,
+   0.21,
+   0.45,
+   0.71,
+   0.98,
+   0.69,
+   0.54,
+   0.77,
+   0.0,
+   0.0,
+   0.36,
+   1.48,
+   0.32,
+   0.0,
+   0.98,
+   0.56,
+   0.64,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.06,
+   0.58,
+   0.79,
+   0.35,
+   0.93
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0014481971936781204,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 47,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.74947908,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.7453,
+    "dl": 0.7399,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
