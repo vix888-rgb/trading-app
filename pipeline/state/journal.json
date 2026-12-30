@@ -599359,7 +599359,7 @@
   "edge": false,
   "trail_stop": 48412.55,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 36
  },
  {
   "id": "ETHUSD-15m-1798606800000",
@@ -599501,7 +599501,7 @@
   "edge": false,
   "trail_stop": 1565.2198154315581,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 36
  },
  {
   "id": "SOLUSD-15m-1798606800000",
@@ -599643,7 +599643,7 @@
   "edge": false,
   "trail_stop": 59.89737291516473,
   "tp1_hit": true,
-  "bars_open": 35
+  "bars_open": 36
  },
  {
   "id": "EURUSD-5m-1798613100000",
@@ -601288,7 +601288,7 @@
    "London breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0003774740966041198,
@@ -601340,7 +601340,10 @@
   "edge": true,
   "trail_stop": 1.0615056668408231,
   "tp1_hit": true,
-  "bars_open": 23
+  "bars_open": 23,
+  "R": 1.11,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-30T15:15+01:00"
  },
  {
   "id": "GBPUSD-15m-1798617600000",
@@ -604697,7 +604700,7 @@
   "edge": false,
   "trail_stop": 0.7564,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "GBPUSD-5m-1798635600000",
@@ -605197,7 +605200,7 @@
    "Turtle 20-bar breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 5.852279081093866,
@@ -605246,7 +605249,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3545.02,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-30T15:15+01:00"
  },
  {
   "id": "XAUUSD-1h-1798635600000",
@@ -605382,6 +605390,9 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 3553.664,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
