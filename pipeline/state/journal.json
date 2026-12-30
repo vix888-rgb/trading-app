@@ -606690,7 +606690,7 @@
   "edge": false,
   "trail_stop": 3542.234884273557,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "XRPUSD-15m-1798644600000",
@@ -606831,7 +606831,7 @@
   "edge": false,
   "trail_stop": 0.7491,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "XAUUSD-5m-1798646400000",
@@ -606968,7 +606968,7 @@
   "edge": false,
   "trail_stop": 3531.4133838046173,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "ETHUSD-1h-1798642800000",
@@ -607662,7 +607662,7 @@
   "edge": true,
   "trail_stop": 1.061334,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "XRPUSD-5m-1798648800000",
@@ -607796,7 +607796,7 @@
   "edge": false,
   "trail_stop": 0.7475,
   "tp1_hit": true,
-  "bars_open": 22
+  "bars_open": 24
  },
  {
   "id": "GBPUSD-15m-1798648200000",
@@ -607934,7 +607934,7 @@
   "edge": false,
   "trail_stop": 1.272009,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-5m-1798649400000",
@@ -608214,7 +608214,7 @@
   "edge": false,
   "trail_stop": 0.867677,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 7
  },
  {
   "id": "GBPUSD-5m-1798654800000",
@@ -608298,7 +608298,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002523371581115583,
@@ -608353,7 +608353,10 @@
   "edge": false,
   "trail_stop": 1.270849,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-30T19:46+01:00"
  },
  {
   "id": "EURUSD-5m-1798655400000",
@@ -608435,7 +608438,7 @@
    0.81
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0001843294548200326,
@@ -608468,6 +608471,147 @@
    "why": "",
    "ind": {
     "e200": 1.06174562,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 1.06078279,
+    "dl": 1.05988348,
+    "brk": 0,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false,
+  "trail_stop": 1.060497,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-30T19:46+01:00"
+ },
+ {
+  "id": "EURUSD-5m-1798656000000",
+  "logged": "2026-12-30T19:46+01:00",
+  "bar_t": 1798656000000,
+  "bar_time": "Wed 30 Dec 19:40",
+  "sym": "EURUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -42,
+  "entry": 1.060445,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.060707,
+  "tp": [
+   1.060184,
+   1.059922,
+   1.05966
+  ],
+  "inv": 1.060783,
+  "votes": [
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   0.99,
+   0.3,
+   0.89,
+   0.62,
+   0.66,
+   0.71,
+   0.73,
+   0.84,
+   0.69,
+   0.76,
+   0.0,
+   0.0,
+   0.15,
+   1.05,
+   0.32,
+   0.0,
+   0.74,
+   1.27,
+   0.64,
+   0.0,
+   0.0,
+   0.0,
+   0.28,
+   0.06,
+   0.8,
+   0.61,
+   0.71,
+   0.81
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.000174423391811875,
+  "filters": {
+   "carry": -1.39,
+   "carryDir": -1,
+   "vol": true,
+   "atrPct": 41,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1.06022048,
+    "hi": 1.06078279,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "FOMC Meeting Minutes",
+    "at": "2026-12-30T14:00:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.06172098,
     "side200": -1,
     "stack": -1,
     "st": 1,
