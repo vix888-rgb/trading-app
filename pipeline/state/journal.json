@@ -593165,7 +593165,7 @@
   "edge": true,
   "trail_stop": 1.064169,
   "tp1_hit": true,
-  "bars_open": 38
+  "bars_open": 39
  },
  {
   "id": "BTCUSD-5m-1798566300000",
@@ -593860,7 +593860,7 @@
   "edge": false,
   "trail_stop": 1.274429,
   "tp1_hit": false,
-  "bars_open": 34
+  "bars_open": 35
  },
  {
   "id": "SOLUSD-5m-1798570500000",
@@ -597239,9 +597239,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 162.682,
-  "tp1_hit": false,
-  "bars_open": 14
+  "trail_stop": 162.735,
+  "tp1_hit": true,
+  "bars_open": 16
  },
  {
   "id": "USDJPY-1h-1798592400000",
@@ -597519,7 +597519,7 @@
   "edge": false,
   "trail_stop": 1.062925,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "USDJPY-15m-1798596900000",
@@ -597658,7 +597658,7 @@
   "edge": false,
   "trail_stop": 162.659,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 3
  },
  {
   "id": "GBPUSD-5m-1798597500000",
@@ -597797,7 +597797,7 @@
   "edge": false,
   "trail_stop": 1.273139,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "BTCUSD-5m-1798598700000",
@@ -597938,5 +597938,143 @@
   "exit": "stop",
   "tp1_hit": false,
   "closed_at": "2026-12-30T04:04+01:00"
+ },
+ {
+  "id": "BTCUSD-15m-1798599600000",
+  "logged": "2026-12-30T04:24+01:00",
+  "bar_t": 1798599600000,
+  "bar_time": "Wed 30 Dec 04:00",
+  "sym": "BTCUSD",
+  "tf": "15m",
+  "side": "long",
+  "score": 36,
+  "entry": 48332.98,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 48058.216,
+  "tp": [
+   48607.744,
+   48882.508,
+   49157.272
+  ],
+  "inv": 47990.39,
+  "votes": [
+   0,
+   1,
+   1,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   -1
+  ],
+  "weights": [
+   0.94,
+   0.3,
+   0.89,
+   0.32,
+   0.37,
+   0.71,
+   0.73,
+   0.69,
+   0.54,
+   0.6,
+   0.0,
+   1.0,
+   0.0,
+   1.42,
+   0.14,
+   0.0,
+   0.54,
+   0.56,
+   0.64,
+   0.71,
+   0.06,
+   0.14,
+   0.69,
+   0.34,
+   0.58,
+   0.53,
+   0.32,
+   0.74
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Wyckoff spring / upthrust",
+   "Liquidity Entry Zones"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 183.17590578865503,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 60,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": true,
+    "lo": 47941.24,
+    "hi": 48451.93,
+    "src": "15m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 48536.14515794,
+    "side200": -1,
+    "stack": -1,
+    "st": 1,
+    "dh": 48451.93,
+    "dl": 47941.24,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
