@@ -596335,7 +596335,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.3143829975779804,
@@ -596387,7 +596387,10 @@
   "edge": false,
   "trail_stop": 3540.691,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-30T02:44+01:00"
  },
  {
   "id": "XAUUSD-15m-1798593300000",
@@ -596525,7 +596528,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 3541.522,
+  "tp1_hit": false,
+  "bars_open": 0
  },
  {
   "id": "GBPUSD-5m-1798593900000",
@@ -596662,6 +596668,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1.27275,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
