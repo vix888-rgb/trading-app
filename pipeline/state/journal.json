@@ -609626,7 +609626,7 @@
   "edge": false,
   "trail_stop": 1.060445,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "USDCHF-5m-1798661400000",
@@ -609760,7 +609760,7 @@
   "edge": false,
   "trail_stop": 0.868326,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "USDCHF-15m-1798660800000",
@@ -610031,7 +610031,7 @@
   "edge": false,
   "trail_stop": 1.270551,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "BTCUSD-5m-1798662000000",
@@ -610451,7 +610451,7 @@
   "edge": false,
   "trail_stop": 3528.325,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "XRPUSD-5m-1798663800000",
@@ -610867,7 +610867,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 48724.708,
+  "tp1_hit": false,
+  "bars_open": 0
  },
  {
   "id": "ETHUSD-5m-1798666800000",
@@ -610954,7 +610957,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.8237058912255417,
@@ -611003,7 +611006,12 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1570.064,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2026-12-30T22:56+01:00"
  },
  {
   "id": "ETHUSD-15m-1798666200000",
@@ -611137,6 +611145,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1564.957,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
