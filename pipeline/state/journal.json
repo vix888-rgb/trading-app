@@ -593113,7 +593113,7 @@
    "Wyckoff spring / upthrust",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005898645429209367,
@@ -593165,7 +593165,10 @@
   "edge": true,
   "trail_stop": 1.064169,
   "tp1_hit": true,
-  "bars_open": 47
+  "bars_open": 47,
+  "R": 1.53,
+  "exit": "time exit",
+  "closed_at": "2026-12-30T06:35+01:00"
  },
  {
   "id": "BTCUSD-5m-1798566300000",
@@ -593860,7 +593863,7 @@
   "edge": false,
   "trail_stop": 1.274429,
   "tp1_hit": false,
-  "bars_open": 43
+  "bars_open": 44
  },
  {
   "id": "SOLUSD-5m-1798570500000",
@@ -599347,7 +599350,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 48412.55,
+  "tp1_hit": true,
+  "bars_open": 1
  },
  {
   "id": "ETHUSD-15m-1798606800000",
@@ -599486,7 +599492,10 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 1559.11,
+  "tp1_hit": true,
+  "bars_open": 1
  },
  {
   "id": "SOLUSD-15m-1798606800000",
@@ -599625,6 +599634,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 59.76,
+  "tp1_hit": true,
+  "bars_open": 1
  }
 ]
