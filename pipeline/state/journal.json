@@ -599784,7 +599784,7 @@
   "edge": false,
   "trail_stop": 1.062858,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "GBPUSD-5m-1798613100000",
@@ -599924,7 +599924,7 @@
   "edge": false,
   "trail_stop": 1.272783,
   "tp1_hit": true,
-  "bars_open": 2
+  "bars_open": 4
  },
  {
   "id": "EURUSD-15m-1798613100000",
@@ -600060,6 +600060,146 @@
    },
    "pat": []
   },
-  "edge": true
+  "edge": true,
+  "trail_stop": 1.06296,
+  "tp1_hit": false,
+  "bars_open": 0
+ },
+ {
+  "id": "USDCHF-5m-1798614300000",
+  "logged": "2026-12-30T08:15+01:00",
+  "bar_t": 1798614300000,
+  "bar_time": "Wed 30 Dec 08:05",
+  "sym": "USDCHF",
+  "tf": "5m",
+  "side": "long",
+  "score": 35,
+  "entry": 0.86744,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.867005,
+  "tp": [
+   0.867875,
+   0.868311,
+   0.868746
+  ],
+  "inv": 0.86681,
+  "votes": [
+   1,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   -1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "weights": [
+   0.94,
+   0.3,
+   0.89,
+   0.24,
+   0.78,
+   0.71,
+   0.73,
+   0.69,
+   0.69,
+   0.76,
+   0.0,
+   0.0,
+   0.0,
+   0.86,
+   0.04,
+   0.0,
+   0.54,
+   1.31,
+   0.64,
+   0.67,
+   0.33,
+   0.0,
+   1.0,
+   0.06,
+   0.58,
+   0.53,
+   1.13,
+   1.23
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Wyckoff spring / upthrust",
+   "Squeeze momentum breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.00029024158620513326,
+  "filters": {
+   "carry": 4.18,
+   "carryDir": 1,
+   "vol": true,
+   "atrPct": 33,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.86718937,
+    "side200": 1,
+    "stack": 1,
+    "st": 1,
+    "dh": 0.86783999,
+    "dl": 0.86681002,
+    "brk": 1,
+    "sqz": "off",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": 1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
