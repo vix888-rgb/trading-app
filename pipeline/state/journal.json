@@ -606968,7 +606968,7 @@
   "edge": false,
   "trail_stop": 3531.4133838046173,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "ETHUSD-1h-1798642800000",
@@ -607796,7 +607796,7 @@
   "edge": false,
   "trail_stop": 0.7475,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 20
  },
  {
   "id": "GBPUSD-15m-1798648200000",
@@ -608215,5 +608215,141 @@
   "trail_stop": 0.867677,
   "tp1_hit": false,
   "bars_open": 5
+ },
+ {
+  "id": "GBPUSD-5m-1798654800000",
+  "logged": "2026-12-30T19:26+01:00",
+  "bar_t": 1798654800000,
+  "bar_time": "Wed 30 Dec 19:20",
+  "sym": "GBPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -51,
+  "entry": 1.27047,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.270849,
+  "tp": [
+   1.270092,
+   1.269713,
+   1.269335
+  ],
+  "inv": 1.271116,
+  "votes": [
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   0.94,
+   0.3,
+   0.89,
+   0.58,
+   0.37,
+   0.71,
+   0.73,
+   0.69,
+   0.69,
+   0.76,
+   0.24,
+   0.0,
+   0.64,
+   0.86,
+   0.0,
+   0.0,
+   0.54,
+   0.56,
+   0.64,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.06,
+   0.58,
+   0.53,
+   0.71,
+   0.74
+  ],
+  "strategies": [
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0002523371581115583,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 48,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1.27037358,
+    "hi": 1.27111638,
+    "src": "1m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.27203637,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1.27111638,
+    "dl": 1.27030909,
+    "brk": 0,
+    "sqz": "on",
+    "mom": 1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
