@@ -483696,9 +483696,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.0725627457165532,
+  "trail_stop": 1.071772507336121,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 43
  },
  {
   "id": "EURCHF-15m-1797585300000",
@@ -570762,7 +570762,7 @@
   "edge": false,
   "trail_stop": 162.38284890349624,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 46
  },
  {
   "id": "GBPUSD-1h-1798419600000",
@@ -591351,7 +591351,7 @@
   "edge": false,
   "trail_stop": 0.86621,
   "tp1_hit": true,
-  "bars_open": 5
+  "bars_open": 9
  },
  {
   "id": "EURUSD-5m-1798556700000",
@@ -592046,9 +592046,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.066439,
+  "trail_stop": 1.0663972445764816,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 8
  },
  {
   "id": "USDCHF-5m-1798559700000",
@@ -592883,7 +592883,7 @@
   "edge": false,
   "trail_stop": 1.276626,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 7
  },
  {
   "id": "USDCHF-15m-1798563600000",
@@ -593162,7 +593162,7 @@
   "edge": true,
   "trail_stop": 1.064169,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 28
  },
  {
   "id": "BTCUSD-5m-1798566300000",
@@ -593857,7 +593857,7 @@
   "edge": false,
   "trail_stop": 1.274429,
   "tp1_hit": false,
-  "bars_open": 5
+  "bars_open": 24
  },
  {
   "id": "SOLUSD-5m-1798570500000",
@@ -594556,7 +594556,7 @@
   "edge": false,
   "trail_stop": 1.276808,
   "tp1_hit": false,
-  "bars_open": 0
+  "bars_open": 1
  },
  {
   "id": "XRPUSD-5m-1798580100000",
@@ -595253,7 +595253,7 @@
   "edge": false,
   "trail_stop": 1.2735515623956295,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 22
  },
  {
   "id": "USDJPY-5m-1798586100000",
@@ -595392,7 +595392,7 @@
   "edge": false,
   "trail_stop": 162.676,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 14
  },
  {
   "id": "USDJPY-15m-1798585200000",
@@ -595531,7 +595531,7 @@
   "edge": false,
   "trail_stop": 162.658,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 5
  },
  {
   "id": "EURUSD-5m-1798571700000",
@@ -595615,7 +595615,7 @@
   "strategies": [
    "Trend-follow + ADX filter"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00021593240557808227,
@@ -595670,7 +595670,10 @@
   "edge": false,
   "trail_stop": 1.063151,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-30T01:34+01:00"
  },
  {
   "id": "USDCHF-5m-1798571700000",
@@ -595896,7 +595899,7 @@
   "strategies": [
    "Wyckoff spring / upthrust"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0005641081659976779,
@@ -595948,7 +595951,10 @@
   "edge": false,
   "trail_stop": 0.867404,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 1,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-30T01:34+01:00"
  },
  {
   "id": "USDCHF-5m-1798589700000",
@@ -596082,6 +596088,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.867399,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
