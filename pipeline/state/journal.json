@@ -582101,9 +582101,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7659880096761863,
+  "trail_stop": 0.7640880096761863,
   "tp1_hit": true,
-  "bars_open": 41
+  "bars_open": 42
  },
  {
   "id": "USDCHF-5m-1798510500000",
@@ -591357,7 +591357,7 @@
   "edge": false,
   "trail_stop": 0.86621,
   "tp1_hit": true,
-  "bars_open": 27
+  "bars_open": 28
  },
  {
   "id": "EURUSD-5m-1798556700000",
@@ -592054,7 +592054,7 @@
   "edge": false,
   "trail_stop": 1.0641458579340255,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 27
  },
  {
   "id": "USDCHF-5m-1798559700000",
@@ -592889,7 +592889,7 @@
   "edge": false,
   "trail_stop": 1.274275,
   "tp1_hit": true,
-  "bars_open": 25
+  "bars_open": 26
  },
  {
   "id": "USDCHF-15m-1798563600000",
@@ -606406,7 +606406,7 @@
   "edge": true,
   "trail_stop": 3556.226,
   "tp1_hit": true,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "BTCUSD-1h-1798639200000",
@@ -606690,7 +606690,7 @@
   "edge": false,
   "trail_stop": 3542.234884273557,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "XRPUSD-15m-1798644600000",
@@ -606831,7 +606831,7 @@
   "edge": false,
   "trail_stop": 0.7491,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "XAUUSD-5m-1798646400000",
@@ -606968,7 +606968,7 @@
   "edge": false,
   "trail_stop": 3531.4133838046173,
   "tp1_hit": true,
-  "bars_open": 34
+  "bars_open": 36
  },
  {
   "id": "ETHUSD-1h-1798642800000",
@@ -607662,7 +607662,7 @@
   "edge": true,
   "trail_stop": 1.061334,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "XRPUSD-5m-1798648800000",
@@ -607796,7 +607796,7 @@
   "edge": false,
   "trail_stop": 0.7475,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 28
  },
  {
   "id": "GBPUSD-15m-1798648200000",
@@ -607934,7 +607934,7 @@
   "edge": false,
   "trail_stop": 1.272009,
   "tp1_hit": false,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "GBPUSD-5m-1798649400000",
@@ -608214,7 +608214,7 @@
   "edge": false,
   "trail_stop": 0.867677,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "GBPUSD-5m-1798654800000",
@@ -608633,6 +608633,139 @@
   "edge": false,
   "trail_stop": 1.060707,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
+ },
+ {
+  "id": "BTCUSD-5m-1798657200000",
+  "logged": "2026-12-30T20:06+01:00",
+  "bar_t": 1798657200000,
+  "bar_time": "Wed 30 Dec 20:00",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -78,
+  "entry": 48302.03,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 48457.494,
+  "tp": [
+   48146.566,
+   47991.102,
+   47835.638
+  ],
+  "inv": 48500.0,
+  "votes": [
+   -1,
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   -1
+  ],
+  "weights": [
+   1.22,
+   0.66,
+   1.06,
+   0.0,
+   0.66,
+   1.1,
+   1.09,
+   1.06,
+   0.8,
+   0.87,
+   0.0,
+   0.0,
+   0.7,
+   1.71,
+   0.35,
+   0.0,
+   1.18,
+   1.12,
+   0.64,
+   0.0,
+   0.0,
+   0.0,
+   0.11,
+   0.06,
+   0.96,
+   0.58,
+   1.07,
+   1.54
+  ],
+  "strategies": [],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 103.64267597056872,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 58,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": true,
+    "title": "FOMC Meeting Minutes",
+    "at": "2026-12-30T14:00:00-05:00",
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 48592.07386868,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 48712.94,
+    "dl": 48198.09,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
