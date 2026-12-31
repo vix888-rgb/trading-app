@@ -611954,7 +611954,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00025178637322990796,
@@ -612009,7 +612009,10 @@
   "edge": false,
   "trail_stop": 1.0598804412769163,
   "tp1_hit": true,
-  "bars_open": 42
+  "bars_open": 42,
+  "R": 0.6,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-31T03:57+01:00"
  },
  {
   "id": "EURUSD-15m-1798671600000",
@@ -612929,7 +612932,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0004126150911859032,
@@ -612981,7 +612984,10 @@
   "edge": false,
   "trail_stop": 0.86901,
   "tp1_hit": true,
-  "bars_open": 36
+  "bars_open": 36,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-31T03:57+01:00"
  },
  {
   "id": "XAUUSD-5m-1798675200000",
@@ -613481,7 +613487,7 @@
    "Wyckoff spring / upthrust",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002457550775158307,
@@ -613533,7 +613539,10 @@
   "edge": false,
   "trail_stop": 1.269599,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 12,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2026-12-31T03:57+01:00"
  },
  {
   "id": "BTCUSD-5m-1798682400000",
@@ -613667,9 +613676,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 50391.581,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 50735.57,
+  "tp1_hit": true,
+  "bars_open": 10
  },
  {
   "id": "ETHUSD-5m-1798682400000",
@@ -613801,9 +613810,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1627.233,
-  "tp1_hit": false,
-  "bars_open": 8
+  "trail_stop": 1638.33,
+  "tp1_hit": true,
+  "bars_open": 10
  },
  {
   "id": "XAUUSD-15m-1798682400000",
@@ -614074,8 +614083,8 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 60.81494,
-  "tp1_hit": false,
-  "bars_open": 6
+  "trail_stop": 61.19,
+  "tp1_hit": true,
+  "bars_open": 8
  }
 ]
