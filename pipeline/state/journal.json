@@ -616134,7 +616134,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00018667100605328276,
@@ -616189,7 +616189,10 @@
   "edge": false,
   "trail_stop": 1.056935982653974,
   "tp1_hit": true,
-  "bars_open": 20
+  "bars_open": 20,
+  "R": 8.12,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-31T09:27+01:00"
  },
  {
   "id": "SOLUSD-5m-1798698600000",
@@ -616416,7 +616419,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "Wolfe Wave (pattern)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00025999529521957904,
@@ -616468,7 +616471,10 @@
   "edge": false,
   "trail_stop": 0.8718400008137506,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": 2.69,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-31T09:27+01:00"
  },
  {
   "id": "BTCUSD-5m-1798702800000",
@@ -616695,7 +616701,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0002747221726229422,
@@ -616747,7 +616753,10 @@
   "edge": false,
   "trail_stop": 1.2673865731311045,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": 3.14,
+  "exit": "trailing stop",
+  "closed_at": "2026-12-31T09:27+01:00"
  },
  {
   "id": "XAUUSD-5m-1798703400000",
@@ -616831,7 +616840,7 @@
   "strategies": [
    "Turtle 20-bar breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.3963063455671296,
@@ -616883,7 +616892,10 @@
   "edge": false,
   "trail_stop": 3565.774,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 4,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-31T09:27+01:00"
  },
  {
   "id": "BTCUSD-5m-1798704000000",
@@ -617019,6 +617031,6 @@
   "edge": false,
   "trail_stop": 50995.712,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 4
  }
 ]
