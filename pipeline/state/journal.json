@@ -617930,9 +617930,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1.0585467403394406,
+  "trail_stop": 1.0583246534330075,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 13
  },
  {
   "id": "USDCHF-5m-1798711200000",
@@ -620847,7 +620847,7 @@
   "edge": false,
   "trail_stop": 162.703,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "GBPUSD-1h-1798722000000",
@@ -620984,7 +620984,7 @@
   "edge": false,
   "trail_stop": 1.269922,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 9
  },
  {
   "id": "ETHUSD-5m-1798726200000",
@@ -621554,7 +621554,7 @@
   "edge": false,
   "trail_stop": 0.745669355656016,
   "tp1_hit": true,
-  "bars_open": 32
+  "bars_open": 33
  },
  {
   "id": "XRPUSD-5m-1798729200000",
@@ -621831,7 +621831,7 @@
   "edge": false,
   "trail_stop": 0.7514,
   "tp1_hit": true,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "EURUSD-5m-1798731600000",
@@ -624470,7 +624470,7 @@
   "edge": false,
   "trail_stop": 0.872649,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-5m-1798752000000",
@@ -624557,7 +624557,7 @@
    "Squeeze momentum breakout",
    "Keltner volatility breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.14450579041621883,
@@ -624609,7 +624609,10 @@
   "edge": false,
   "trail_stop": 59.98,
   "tp1_hit": true,
-  "bars_open": 18
+  "bars_open": 18,
+  "R": 0.0,
+  "exit": "breakeven",
+  "closed_at": "2027-01-01T00:07+01:00"
  },
  {
   "id": "ETHUSD-5m-1798752600000",
@@ -624745,7 +624748,7 @@
   "edge": false,
   "trail_stop": 1598.9768720948223,
   "tp1_hit": true,
-  "bars_open": 16
+  "bars_open": 18
  },
  {
   "id": "BTCUSD-5m-1798756800000",
@@ -624827,7 +624830,7 @@
    1.54
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 83.42384470610719,
@@ -624879,6 +624882,142 @@
   "edge": false,
   "trail_stop": 49528.794,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2027-01-01T00:07+01:00"
+ },
+ {
+  "id": "ETHUSD-1h-1798754400000",
+  "logged": "2027-01-01T00:07+01:00",
+  "bar_t": 1798754400000,
+  "bar_time": "Thu 31 Dec 23:00",
+  "sym": "ETHUSD",
+  "tf": "1h",
+  "side": "long",
+  "score": 26,
+  "entry": 1607.62,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1584.673,
+  "tp": [
+   1630.567,
+   1653.514,
+   1676.46
+  ],
+  "inv": 1577.42,
+  "votes": [
+   1,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   1,
+   -1,
+   0,
+   1,
+   -1,
+   -1,
+   0,
+   1
+  ],
+  "weights": [
+   1.94,
+   1.04,
+   1.79,
+   0.47,
+   0.98,
+   0.71,
+   1.52,
+   0.89,
+   1.54,
+   1.44,
+   0.79,
+   0.95,
+   0.42,
+   1.3,
+   0.23,
+   0.0,
+   0.54,
+   0.56,
+   0.64,
+   0.27,
+   0.8,
+   0.84,
+   0.27,
+   0.79,
+   0.58,
+   0.92,
+   0.25,
+   1.7
+  ],
+  "strategies": [
+   "Trend-follow + ADX filter"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 15.297834155734071,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 62,
+   "trend": 1,
+   "htf": 1,
+   "agree": true,
+   "sigRaw": "BUY",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1566.7907196,
+    "side200": 1,
+    "stack": 1,
+    "st": -1,
+    "dh": 1656.15,
+    "dl": 1577.42,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
