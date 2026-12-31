@@ -623348,7 +623348,7 @@
   "edge": false,
   "trail_stop": 162.863,
   "tp1_hit": true,
-  "bars_open": 30
+  "bars_open": 32
  },
  {
   "id": "EURUSD-15m-1798740900000",
@@ -623571,7 +623571,7 @@
    "Keltner volatility breakout",
    "Donchian-20 breakout + EMA200 + HTF (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 4.388869513961286,
@@ -623623,7 +623623,10 @@
   "edge": false,
   "trail_stop": 3572.86,
   "tp1_hit": false,
-  "bars_open": 24
+  "bars_open": 24,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2026-12-31T21:58+01:00"
  },
  {
   "id": "XRPUSD-5m-1798743600000",
@@ -623897,7 +623900,7 @@
   "edge": false,
   "trail_stop": 0.874019,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 14
  },
  {
   "id": "EURUSD-5m-1798747200000",
@@ -624034,7 +624037,7 @@
   "edge": false,
   "trail_stop": 1.05463,
   "tp1_hit": true,
-  "bars_open": 8
+  "bars_open": 10
  },
  {
   "id": "GBPUSD-5m-1798747800000",
@@ -624173,7 +624176,7 @@
   "edge": false,
   "trail_stop": 1.267489,
   "tp1_hit": false,
-  "bars_open": 6
+  "bars_open": 8
  },
  {
   "id": "XRPUSD-5m-1798749600000",
@@ -624310,6 +624313,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 0.741193,
+  "tp1_hit": false,
+  "bars_open": 2
  }
 ]
