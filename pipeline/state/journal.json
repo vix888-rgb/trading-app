@@ -617932,7 +617932,7 @@
   "edge": false,
   "trail_stop": 1.0583246534330075,
   "tp1_hit": true,
-  "bars_open": 14
+  "bars_open": 13
  },
  {
   "id": "USDCHF-5m-1798711200000",
@@ -620847,7 +620847,7 @@
   "edge": false,
   "trail_stop": 162.703,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 9
  },
  {
   "id": "GBPUSD-1h-1798722000000",
@@ -620984,7 +620984,7 @@
   "edge": false,
   "trail_stop": 1.269922,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 9
  },
  {
   "id": "ETHUSD-5m-1798726200000",
@@ -621834,7 +621834,7 @@
   "edge": false,
   "trail_stop": 0.7514,
   "tp1_hit": true,
-  "bars_open": 11
+  "bars_open": 12
  },
  {
   "id": "EURUSD-5m-1798731600000",
@@ -622799,7 +622799,7 @@
   "edge": false,
   "trail_stop": 0.872487,
   "tp1_hit": false,
-  "bars_open": 19
+  "bars_open": 18
  },
  {
   "id": "USDJPY-15m-1798739100000",
@@ -623075,7 +623075,7 @@
   "edge": false,
   "trail_stop": 1.269187,
   "tp1_hit": false,
-  "bars_open": 18
+  "bars_open": 17
  },
  {
   "id": "XAUUSD-5m-1798740600000",
@@ -623494,7 +623494,7 @@
   "edge": true,
   "trail_stop": 1.055385,
   "tp1_hit": false,
-  "bars_open": 16
+  "bars_open": 15
  },
  {
   "id": "XAUUSD-5m-1798742400000",
@@ -623994,7 +623994,7 @@
    0.81
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.00019146642425663349,
@@ -624049,7 +624049,10 @@
   "edge": false,
   "trail_stop": 1.0545066055194143,
   "tp1_hit": true,
-  "bars_open": 26
+  "bars_open": 26,
+  "R": 0.43,
+  "exit": "trailing stop",
+  "closed_at": "2027-01-01T04:08+01:00"
  },
  {
   "id": "GBPUSD-5m-1798747800000",
@@ -624473,7 +624476,7 @@
   "edge": false,
   "trail_stop": 0.872649,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 1
  },
  {
   "id": "SOLUSD-5m-1798752000000",
@@ -625027,7 +625030,7 @@
   "edge": false,
   "trail_stop": 1584.673,
   "tp1_hit": false,
-  "bars_open": 3
+  "bars_open": 4
  },
  {
   "id": "XRPUSD-5m-1798758600000",
@@ -625584,5 +625587,143 @@
   "R": -1.0,
   "exit": "stop",
   "closed_at": "2027-01-01T03:48+01:00"
+ },
+ {
+  "id": "GBPUSD-5m-1798772400000",
+  "logged": "2027-01-01T04:08+01:00",
+  "bar_t": 1798772400000,
+  "bar_time": "Fri 01 Jan 04:00",
+  "sym": "GBPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -49,
+  "entry": 1.266689,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1.267074,
+  "tp": [
+   1.266303,
+   1.265918,
+   1.265532
+  ],
+  "inv": 1.267524,
+  "votes": [
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   -1
+  ],
+  "weights": [
+   0.94,
+   0.3,
+   0.89,
+   0.58,
+   0.37,
+   0.71,
+   0.73,
+   0.69,
+   0.69,
+   0.76,
+   0.24,
+   0.0,
+   0.64,
+   0.86,
+   0.0,
+   0.0,
+   0.54,
+   0.56,
+   0.64,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.06,
+   0.58,
+   0.53,
+   0.71,
+   0.74
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "MTF top-down pullback",
+   "TSMOM multi-lookback trend"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.00025691558926537746,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 33,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": true,
+    "lo": 1.26660836,
+    "hi": 1.26760387,
+    "src": "5m",
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1.26881675,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 1.26760387,
+    "dl": 1.26660836,
+    "brk": 0,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
