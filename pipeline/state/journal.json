@@ -629737,7 +629737,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 54.08304278341351,
@@ -629792,7 +629792,10 @@
   "edge": false,
   "trail_stop": 48106.56217113366,
   "tp1_hit": true,
-  "bars_open": 12
+  "bars_open": 12,
+  "R": 11.76,
+  "exit": "trailing stop",
+  "closed_at": "2027-01-01T22:31+01:00"
  },
  {
   "id": "XRPUSD-5m-1798836900000",
@@ -629931,8 +629934,143 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7420768862272702,
+  "trail_stop": 0.7411768862272702,
   "tp1_hit": true,
-  "bars_open": 4
+  "bars_open": 6
+ },
+ {
+  "id": "XRPUSD-15m-1798838100000",
+  "logged": "2027-01-01T22:31+01:00",
+  "bar_t": 1798838100000,
+  "bar_time": "Fri 01 Jan 22:15",
+  "sym": "XRPUSD",
+  "tf": "15m",
+  "side": "short",
+  "score": -61,
+  "entry": 0.7384,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.742879,
+  "tp": [
+   0.733921,
+   0.729443,
+   0.724964
+  ],
+  "inv": 0.7536,
+  "votes": [
+   0,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.39,
+   0.48,
+   0.89,
+   0.36,
+   0.37,
+   0.71,
+   1.06,
+   0.94,
+   0.98,
+   0.78,
+   0.0,
+   0.12,
+   0.0,
+   1.16,
+   1.0,
+   0.0,
+   0.85,
+   0.91,
+   1.16,
+   0.0,
+   1.0,
+   0.06,
+   1.0,
+   0.89,
+   0.58,
+   0.53,
+   0.27,
+   1.19
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "TSMOM multi-lookback trend",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.002985686790938327,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 58,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.74972724,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 0.7559,
+    "dl": 0.7416,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": false,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
