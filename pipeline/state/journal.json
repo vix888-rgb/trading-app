@@ -630227,7 +630227,7 @@
   "edge": false,
   "trail_stop": 0.7359255644127092,
   "tp1_hit": true,
-  "bars_open": 15
+  "bars_open": 16
  },
  {
   "id": "BTCUSD-5m-1798847100000",
@@ -633699,7 +633699,7 @@
   "edge": false,
   "trail_stop": 58.39251,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
  },
  {
   "id": "XRPUSD-15m-1798881300000",
@@ -634392,7 +634392,7 @@
   "edge": false,
   "trail_stop": 0.725219,
   "tp1_hit": false,
-  "bars_open": 13
+  "bars_open": 14
  },
  {
   "id": "BTCUSD-15m-1798893000000",
@@ -634529,6 +634529,141 @@
   "edge": false,
   "trail_stop": 47215.067,
   "tp1_hit": false,
-  "bars_open": 4
+  "bars_open": 5
+ },
+ {
+  "id": "BTCUSD-5m-1798898100000",
+  "logged": "2027-01-02T15:04+01:00",
+  "bar_t": 1798898100000,
+  "bar_time": "Sat 02 Jan 14:55",
+  "sym": "BTCUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -82,
+  "entry": 46898.2,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 47008.812,
+  "tp": [
+   46787.588,
+   46676.976,
+   46566.364
+  ],
+  "inv": 47153.0,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.03,
+   0.45,
+   0.93,
+   0.0,
+   0.54,
+   0.9,
+   0.88,
+   0.85,
+   0.68,
+   0.72,
+   0.0,
+   0.0,
+   0.61,
+   1.42,
+   0.32,
+   0.0,
+   0.83,
+   0.81,
+   0.71,
+   0.2,
+   0.1,
+   0.0,
+   0.4,
+   0.07,
+   0.76,
+   0.54,
+   0.66,
+   1.11
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "TSMOM multi-lookback trend",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 73.74125568997151,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 28,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 47370.33936673,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 47228.0,
+    "dl": 46899.0,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
