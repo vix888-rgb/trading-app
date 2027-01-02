@@ -622532,7 +622532,7 @@
   "edge": false,
   "trail_stop": 0.744,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "GBPUSD-5m-1798733400000",
@@ -630084,9 +630084,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7275427471637533,
+  "trail_stop": 0.7263427471637534,
   "tp1_hit": true,
-  "bars_open": 41
+  "bars_open": 42
  },
  {
   "id": "XRPUSD-1h-1798837200000",
@@ -630222,9 +630222,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7375255644127092,
+  "trail_stop": 0.7363255644127092,
   "tp1_hit": true,
-  "bars_open": 9
+  "bars_open": 10
  },
  {
   "id": "BTCUSD-5m-1798847100000",
@@ -630637,7 +630637,7 @@
   "edge": false,
   "trail_stop": 48675.208,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "ETHUSD-1d-1798761600000",
@@ -630910,7 +630910,7 @@
   "edge": false,
   "trail_stop": 60.46116,
   "tp1_hit": false,
-  "bars_open": 1
+  "bars_open": 2
  },
  {
   "id": "SOLUSD-1d-1798761600000",
@@ -631962,7 +631962,7 @@
   "strategies": [
    "TSMOM multi-lookback trend"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0016430907639055396,
@@ -632015,9 +632015,12 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.7221723630556222,
+  "trail_stop": 0.7209723630556222,
   "tp1_hit": true,
-  "bars_open": 46
+  "bars_open": 46,
+  "R": 3.2,
+  "exit": "time exit",
+  "closed_at": "2027-01-02T09:03+01:00"
  },
  {
   "id": "BTCUSD-5m-1798862700000",
@@ -632154,9 +632157,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 47099.29345040192,
+  "trail_stop": 47063.01345040192,
   "tp1_hit": true,
-  "bars_open": 44
+  "bars_open": 46
  },
  {
   "id": "SOLUSD-5m-1798867500000",
@@ -632430,9 +632433,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 1532.921,
-  "tp1_hit": false,
-  "bars_open": 22
+  "trail_stop": 1526.7,
+  "tp1_hit": true,
+  "bars_open": 24
  },
  {
   "id": "SOLUSD-5m-1798869300000",
@@ -632703,8 +632706,279 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 57.73728,
-  "tp1_hit": false,
-  "bars_open": 18
+  "trail_stop": 57.51,
+  "tp1_hit": true,
+  "bars_open": 20
+ },
+ {
+  "id": "ETHUSD-4h-1798862400000",
+  "logged": "2027-01-02T09:03+01:00",
+  "bar_t": 1798862400000,
+  "bar_time": "Sat 02 Jan 05:00",
+  "sym": "ETHUSD",
+  "tf": "4h",
+  "side": "short",
+  "score": -35,
+  "entry": 1522.62,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 1568.756,
+  "tp": [
+   1476.484,
+   1430.348,
+   1384.212
+  ],
+  "inv": 1629.6,
+  "votes": [
+   0,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   0,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1
+  ],
+  "weights": [
+   1.37,
+   0.58,
+   1.21,
+   0.75,
+   0.4,
+   0.71,
+   1.16,
+   0.69,
+   0.76,
+   0.66,
+   0.0,
+   0.35,
+   0.0,
+   1.39,
+   0.1,
+   0.0,
+   0.54,
+   1.23,
+   0.64,
+   0.0,
+   0.66,
+   0.12,
+   0.15,
+   0.53,
+   0.58,
+   0.53,
+   0.89,
+   0.91
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Liquidity Entry Zones",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 30.757433470921754,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 30,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 1585.30496664,
+    "side200": -1,
+    "stack": 0,
+    "st": -1,
+    "dh": 1659.9,
+    "dl": 1525.45,
+    "brk": -1,
+    "sqz": "off",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": true,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
+ },
+ {
+  "id": "XRPUSD-5m-1798876500000",
+  "logged": "2027-01-02T09:03+01:00",
+  "bar_t": 1798876500000,
+  "bar_time": "Sat 02 Jan 08:55",
+  "sym": "XRPUSD",
+  "tf": "5m",
+  "side": "short",
+  "score": -83,
+  "entry": 0.7157,
+  "entry_type": "market",
+  "filled": true,
+  "stop": 0.717682,
+  "tp": [
+   0.713718,
+   0.711735,
+   0.709753
+  ],
+  "inv": 0.7193,
+  "votes": [
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "weights": [
+   1.31,
+   0.61,
+   0.91,
+   0.21,
+   0.45,
+   0.71,
+   0.98,
+   0.69,
+   0.54,
+   0.77,
+   0.0,
+   0.0,
+   0.36,
+   1.48,
+   0.32,
+   0.0,
+   0.98,
+   0.56,
+   0.64,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.06,
+   0.58,
+   0.79,
+   0.35,
+   0.93
+  ],
+  "strategies": [
+   "Turtle 20-bar breakout",
+   "Squeeze momentum breakout",
+   "Donchian-20 breakout + EMA200 + HTF (round 4)",
+   "TTM squeeze fire + EMA200 (round 4)"
+  ],
+  "status": "open",
+  "exit_mode": "chandelier",
+  "trail_atr": 4.0,
+  "atr": 0.0013215928420651861,
+  "filters": {
+   "carry": null,
+   "carryDir": 0,
+   "vol": true,
+   "atrPct": 39,
+   "trend": -1,
+   "htf": -1,
+   "agree": true,
+   "sigRaw": "SELL",
+   "range": {
+    "on": false,
+    "alert": false
+   },
+   "sweep": {
+    "on": false,
+    "blockLong": false,
+    "blockShort": false,
+    "dir": 0,
+    "alert": true
+   },
+   "news": {
+    "on": false,
+    "alert": false
+   },
+   "why": "",
+   "ind": {
+    "e200": 0.72941861,
+    "side200": -1,
+    "stack": -1,
+    "st": -1,
+    "dh": 0.7205,
+    "dl": 0.7144,
+    "brk": -1,
+    "sqz": "fired",
+    "mom": -1,
+    "sess": true,
+    "gate": false,
+    "sgate": false,
+    "d1": -1,
+    "dgate": false,
+    "vx": false,
+    "vxgate": false
+   },
+   "pat": []
+  },
+  "edge": false
  }
 ]
