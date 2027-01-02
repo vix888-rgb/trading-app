@@ -633370,7 +633370,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.14718740547243353,
@@ -633422,7 +633422,10 @@
   "edge": false,
   "trail_stop": 57.72078,
   "tp1_hit": false,
-  "bars_open": 24
+  "bars_open": 24,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2027-01-02T11:24+01:00"
  },
  {
   "id": "SOLUSD-15m-1798876800000",
@@ -633556,7 +633559,7 @@
   "edge": false,
   "trail_stop": 57.74333,
   "tp1_hit": false,
-  "bars_open": 7
+  "bars_open": 8
  },
  {
   "id": "SOLUSD-1h-1798876800000",
@@ -633830,9 +633833,9 @@
    "pat": []
   },
   "edge": false,
-  "trail_stop": 0.723762,
-  "tp1_hit": false,
-  "bars_open": 2
+  "trail_stop": 0.72,
+  "tp1_hit": true,
+  "bars_open": 3
  },
  {
   "id": "ETHUSD-5m-1798882500000",
@@ -633914,7 +633917,7 @@
    0.98
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 2.9655529257204423,
@@ -633966,7 +633969,10 @@
   "edge": false,
   "trail_stop": 1524.78,
   "tp1_hit": true,
-  "bars_open": 6
+  "bars_open": 6,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2027-01-02T11:24+01:00"
  },
  {
   "id": "XRPUSD-5m-1798883700000",
@@ -634050,7 +634056,7 @@
   "strategies": [
    "ICT/SMC sweep + CHoCH"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0012837721192697459,
@@ -634102,7 +634108,10 @@
   "edge": false,
   "trail_stop": 0.719226,
   "tp1_hit": false,
-  "bars_open": 2
+  "bars_open": 2,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2027-01-02T11:24+01:00"
  },
  {
   "id": "BTCUSD-5m-1798884300000",
@@ -634184,7 +634193,7 @@
    1.11
   ],
   "strategies": [],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 75.848081087268,
@@ -634236,6 +634245,11 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 47067.172,
+  "R": -1.0,
+  "exit": "stop",
+  "tp1_hit": false,
+  "closed_at": "2027-01-02T11:24+01:00"
  }
 ]
