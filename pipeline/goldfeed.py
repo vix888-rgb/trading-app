@@ -245,7 +245,7 @@ def _pack(df):
 
 
 
-# Full CME gold holiday closures (New York time). Twelve Data keeps sending
+# CME gold holiday closures and early halts (New York time). Twelve Data keeps sending
 # near-flat hourly bars ($0.2-$1 range) through these, which shrinks ATR by
 # about 4x for the reopen, exactly like the weekend bars did. Extend each year
 # from https://www.cmegroup.com/trading-hours once CME publishes the hours.
@@ -257,7 +257,16 @@ HOLIDAY_CLOSURES = tuple(
         ("2026-04-02 17:00", "2026-04-03 17:00"),
         ("2026-12-24 13:45", "2026-12-25 18:00"),
         ("2026-12-31 17:00", "2027-01-01 18:00"),
+        ("2027-01-18 14:30", "2027-01-18 18:00"),  # Martin Luther King Jr. Day
+        ("2027-02-15 14:30", "2027-02-15 18:00"),  # Presidents' Day
         ("2027-03-25 17:00", "2027-03-26 17:00"),
+        ("2027-05-31 14:30", "2027-05-31 18:00"),  # Memorial Day
+        ("2027-06-18 13:00", "2027-06-18 17:00"),  # Juneteenth (observed)
+        ("2027-07-05 14:30", "2027-07-05 18:00"),  # Independence Day (observed)
+        ("2027-09-06 14:30", "2027-09-06 18:00"),  # Labor Day
+        ("2027-11-25 14:30", "2027-11-25 18:00"),  # Thanksgiving Day
+        ("2027-11-26 14:45", "2027-11-26 17:00"),  # Day after Thanksgiving
+        ("2027-12-23 17:00", "2027-12-24 17:00"),  # Christmas Day (observed)
     )
 )
 

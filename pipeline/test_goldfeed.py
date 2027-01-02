@@ -337,6 +337,29 @@ class WeekendBars(unittest.TestCase):
         t = pd.Series([ms("2026-12-24 18:00:00+00:00"), ms("2026-12-25 12:00:00+00:00")])
         self.assertEqual(goldfeed.session_closed_at(t).tolist(), [False, True])
 
+    def test_2027_gold_holidays(self):
+        windows = [
+            ("2027-01-18 14:30", "2027-01-18 18:00"),
+            ("2027-02-15 14:30", "2027-02-15 18:00"),
+            ("2027-03-25 17:00", "2027-03-28 18:00"),
+            ("2027-05-31 14:30", "2027-05-31 18:00"),
+            ("2027-06-18 13:00", "2027-06-20 18:00"),
+            ("2027-07-05 14:30", "2027-07-05 18:00"),
+            ("2027-09-06 14:30", "2027-09-06 18:00"),
+            ("2027-11-25 14:30", "2027-11-25 18:00"),
+            ("2027-11-26 14:45", "2027-11-28 18:00"),
+            ("2027-12-23 17:00", "2027-12-26 18:00"),
+        ]
+        for a, b in windows:
+            start = pd.Timestamp(a, tz="America/New_York")
+            end = pd.Timestamp(b, tz="America/New_York")
+            times = [start - pd.Timedelta(minutes=5), start, end - pd.Timedelta(minutes=5), end]
+            vals = [int(t.value // 1_000_000) for t in times]
+            self.assertEqual(goldfeed.session_closed_at(pd.Series(vals)).tolist(), [False, True, True, False], a)
+            for v, expected in zip(vals, [False, True, True, False]):
+                self.assertEqual(bool(goldfeed.session_closed_at(pd.Timestamp(v, unit="ms", tz="UTC").tz_convert("America/New_York"))), expected, a)
+        self.assertFalse(goldfeed.session_closed_at(pd.Timestamp("2027-12-31 16:00", tz="America/New_York")))
+
     def test_flat_christmas_bars_do_not_shrink_the_1h_range(self):
         t = pd.date_range("2026-12-23 00:00", "2026-12-28 00:00", freq="1h", tz="UTC")
         v = [int(x.timestamp() * 1000) for x in t]
