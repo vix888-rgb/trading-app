@@ -632942,7 +632942,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 0.0013215928420651861,
@@ -632994,7 +632994,10 @@
   "edge": false,
   "trail_stop": 0.717682,
   "tp1_hit": false,
-  "bars_open": 12
+  "bars_open": 12,
+  "R": -1.0,
+  "exit": "stop",
+  "closed_at": "2027-01-02T10:13+01:00"
  },
  {
   "id": "BTCUSD-5m-1798877100000",
@@ -633083,7 +633086,7 @@
    "Donchian-20 breakout + EMA200 + HTF (round 4)",
    "TTM squeeze fire + EMA200 (round 4)"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 102.41780809268434,
@@ -633135,7 +633138,10 @@
   "edge": false,
   "trail_stop": 46999.06,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2027-01-02T10:13+01:00"
  },
  {
   "id": "ETHUSD-5m-1798877100000",
@@ -633219,7 +633225,7 @@
   "strategies": [
    "Squeeze momentum breakout"
   ],
-  "status": "open",
+  "status": "closed",
   "exit_mode": "chandelier",
   "trail_atr": 4.0,
   "atr": 3.419318227182372,
@@ -633271,7 +633277,10 @@
   "edge": false,
   "trail_stop": 1526.5,
   "tp1_hit": true,
-  "bars_open": 10
+  "bars_open": 10,
+  "R": -0.0,
+  "exit": "breakeven",
+  "closed_at": "2027-01-02T10:13+01:00"
  },
  {
   "id": "SOLUSD-5m-1798877100000",
@@ -633410,7 +633419,7 @@
   "edge": false,
   "trail_stop": 57.72078,
   "tp1_hit": false,
-  "bars_open": 10
+  "bars_open": 12
  },
  {
   "id": "SOLUSD-15m-1798876800000",
@@ -633678,6 +633687,9 @@
    },
    "pat": []
   },
-  "edge": false
+  "edge": false,
+  "trail_stop": 58.39251,
+  "tp1_hit": false,
+  "bars_open": 0
  }
 ]
